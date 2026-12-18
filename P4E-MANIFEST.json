@@ -1,0 +1,58 @@
+{
+  "format": "tidcs-p4e-incremental-v1",
+  "predecessor": "ca0c9d8e8a9dc2944a8968d574af4e65b6eaa62f",
+  "hostImplementation": "8521222b593ccf7d88a98c05050a10f025874975",
+  "formalAcceptance": "BLOCKED",
+  "formalGatesPassed": 0,
+  "publicationBlocked": true,
+  "hostAcceptance": false,
+  "actualAVAttachment": false,
+  "fullAudiovisualAcceptance": false,
+  "releaseReady": false,
+  "providerAuthorized": false,
+  "replacements": {
+    ".github/workflows/studio-ci.yml": {
+      "mode": "100644",
+      "sha256": "c1be763198facf79f17c6cbcdc20f62935dac9e69c3549bd0bf4f52ae6d4f605",
+      "predecessorSha256": "144e00676e6ea03e3e99505d744dbc5b4226b43e9fd1bff798362b6e908a5640"
+    }
+  },
+  "additions": {
+    "CLAUDE-P4E.md": {
+      "mode": "100644",
+      "sha256": "cdb03c933ff8f28fed50113d47c9a7badb4c6dbf07edbc805fed334b0559f572"
+    },
+    "P4E-START.md": {
+      "mode": "100644",
+      "sha256": "6578fc9b96d5ff9cbf01218c636ed4c0bd196d0db35309feef0dba22c985c80f"
+    },
+    "evidence/P4E-LOCAL-COMPONENT-RESULT.json": {
+      "mode": "100644",
+      "sha256": "2d8666b1f03606e9a03451dea0f4e52555e907f885fa2bdf05fa5fc4168cc512"
+    },
+    "scripts/p4e/browser-rehearsal.cjs": {
+      "mode": "100644",
+      "sha256": "8ad5241247477d3e35e96421d25b543845839ab27b7dcabe21e8f437b599594c"
+    },
+    "scripts/p4e/export-preview.py": {
+      "mode": "100644",
+      "sha256": "915434d01dcfe57b4855a1150d176630502e2feeeeb55c90f13d18352b6bb620"
+    },
+    "scripts/p4e/host-contract/lib/errors.ts": {
+      "mode": "100644",
+      "sha256": "bcda0ff0f56faaf20a7220ebb009ed1aa85d9a19b4380e8b7b12c0997a87d299"
+    },
+    "scripts/p4e/host-contract/network/tidcs-av-wire.ts": {
+      "mode": "100644",
+      "sha256": "875dd8ce7cd65b70789e3b04e812831ec9f22c3deeaa480a0333b350f7072a58"
+    },
+    "scripts/p4e/verify.mjs": {
+      "mode": "100644",
+      "sha256": "63ff7ec2dbff75229db3051a0c33bfaab1da8012d73d7d65b11d0303801ed5fd"
+    }
+  },
+  "hostContractBlobs": {
+    "scripts/p4e/host-contract/network/tidcs-av-wire.ts": "7042e5aa82d1b44683197bd291b92be9f51bf1c5",
+    "scripts/p4e/host-contract/lib/errors.ts": "8571ab08bc2fe4cc873b24d38eda3b41e40bea73"
+  }
+}

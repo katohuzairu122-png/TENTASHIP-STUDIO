@@ -1,0 +1,39 @@
+{
+  "status": "PASS_LOCAL_R2_EMULATOR_HTTP_FIXTURE",
+  "profiles": [
+    {
+      "profile": "landscape",
+      "sha256": "913a234af2daf1f064260366204d0efa0e3c0351d7aaa7cca5ef8700ceadc6ec",
+      "durationMs": 60000,
+      "bytes": 2255453,
+      "storage": "PASS_CREATE_ONLY_RETRY_FOREIGN_STALE_CONFLICT",
+      "fixtureHTTP": "PASS"
+    },
+    {
+      "profile": "portrait",
+      "sha256": "3f45ea555d9eb7c5ec9eb733d67e68f1f7a7fb201da804996ca15a56ebb132b3",
+      "durationMs": 120000,
+      "bytes": 3937546,
+      "storage": "PASS_CREATE_ONLY_RETRY_FOREIGN_STALE_CONFLICT",
+      "fixtureHTTP": "PASS"
+    },
+    {
+      "profile": "square",
+      "sha256": "affc1aa1bc64327885417c3a22a9fbd0301feca9075ab70030df826c0c550c39",
+      "durationMs": 60000,
+      "bytes": 1475628,
+      "storage": "PASS_CREATE_ONLY_RETRY_FOREIGN_STALE_CONFLICT",
+      "fixtureHTTP": "PASS"
+    }
+  ],
+  "browser": "BLOCKED_MISSING_EXECUTABLE",
+  "hostAcceptance": false,
+  "actualAVAttachment": false,
+  "fullAudiovisualAcceptance": false,
+  "formalGatesPassed": 0,
+  "publicationBlocked": true,
+  "releaseReady": false,
+  "providerAuthorized": false,
+  "externalCalls": 0,
+  "externalSpendMinor": 0
+}
