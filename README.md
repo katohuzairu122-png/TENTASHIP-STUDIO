@@ -1,3 +1,7 @@
+<!-- Historical source preserved in the P4D archive. -->
+
+**Current repository baseline: P4D.05-08 governed local candidate. See [STUDIO-STATUS.md](STUDIO-STATUS.md) and [MIG-07](docs/migration/MIG-07-BASELINE.md). Native acceptance and publication remain blocked.**
+
 # Tentaship Institutional Design & Communication — isolated design lab
 
 **TIDCS v0.9.2 | Local only | No GitHub writes | No production integration**

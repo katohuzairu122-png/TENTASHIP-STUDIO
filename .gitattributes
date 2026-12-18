@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the imported, hash-bound TIDCS baseline.
+# Do not auto-convert either LF or CRLF (including on Windows checkout).
+* -text

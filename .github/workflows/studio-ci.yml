@@ -1,0 +1,102 @@
+name: Studio baseline CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-baseline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    name: Source, build and Node regression (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.16.0'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/mig07/verify.mjs --build
+      - run: node --test scripts/mig07/verify.test.mjs
+      - shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --test --test-reporter=spec tests/*.test.mjs | tee "${RUNNER_TEMP}/studio-node.log"
+          grep -E '^ℹ tests 647$' "${RUNNER_TEMP}/studio-node.log"
+          grep -E '^ℹ pass 647$' "${RUNNER_TEMP}/studio-node.log"
+          grep -E '^ℹ fail 0$' "${RUNNER_TEMP}/studio-node.log"
+  audiovisual:
+    name: Synthetic audiovisual (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: landscape
+            seconds: 60
+          - profile: portrait
+            seconds: 120
+          - profile: square
+            seconds: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.16.0'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/mig07/verify.mjs --build
+      - name: Install local render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check Pillow==13.0.0
+          ffmpeg -hide_banner -filters | grep -F flite
+          ffprobe -version
+      - name: Current Python contracts
+        if: matrix.profile == 'landscape'
+        run: |
+          python -B tests/p3a-aac-timeline-test.py
+          python -B tests/p3c-library-close-fix-test.py
+          python -B tests/p4c-acceptance-test.py
+      - name: Render and independently verify fixture
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SECONDS_REQUESTED: ${{ matrix.seconds }}
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/tidcs-source-$PROFILE"
+          OUT="$RUNNER_TEMP/tidcs-render-$PROFILE"
+          python -B scripts/p4d-demo.py --profile "$PROFILE" --seconds "$SECONDS_REQUESTED" --output "$SRC"
+          python -B scripts/p4d-render.py --workspace "$SRC/workspace.json" --audio "$SRC/audio.json" --wav "$SRC/narration.wav" --output "$OUT"
+          python -B scripts/p4d-render.py --verify "$OUT"
+          if [ "$PROFILE" = landscape ]; then
+            TIDCS_P4D_RENDER="$OUT" python -B tests/p4d-governed-library-test.py
+          fi
+          node scripts/mig07/verify.mjs --build
+      - name: Retain synthetic receipt (no native acceptance)
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-receipt-${{ matrix.profile }}
+          path: ${{ runner.temp }}/tidcs-render-${{ matrix.profile }}/receipt.json
+          if-no-files-found: error
+          retention-days: 14

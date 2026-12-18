@@ -1,6 +1,6 @@
 {
   "name": "tentaship-tidcs-design-lab",
-  "version": "1.0.0-rc.3-fg.5d-b-candidate",
+  "version": "1.0.0-p4d.8-candidate",
   "private": true,
   "type": "module",
   "scripts": {
