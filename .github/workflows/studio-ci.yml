@@ -28,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
-      - run: node scripts/mig07/verify.mjs --build
+      - run: node scripts/p4e/verify.mjs --build
       - run: node --test scripts/mig07/verify.test.mjs
       - shell: bash
         run: |
@@ -64,7 +64,7 @@ jobs:
           python-version: '3.13'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
-      - run: node scripts/mig07/verify.mjs --build
+      - run: node scripts/p4e/verify.mjs --build
       - name: Install local render dependencies
         run: |
           sudo apt-get update
@@ -92,7 +92,47 @@ jobs:
           if [ "$PROFILE" = landscape ]; then
             TIDCS_P4D_RENDER="$OUT" python -B tests/p4d-governed-library-test.py
           fi
-          node scripts/mig07/verify.mjs --build
+          node scripts/p4e/verify.mjs --build
+      - name: Export closed native preview bundle
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/tidcs-render-$PROFILE"
+          BUNDLE="$RUNNER_TEMP/$PROFILE.tidcsav"
+          python -B scripts/p4e/export-preview.py --source "$OUT" --output "$BUNDLE"
+          sha256sum "$BUNDLE" > "$RUNNER_TEMP/export.sha256"
+          if python -B scripts/p4e/export-preview.py --source "$OUT" --output "$BUNDLE"; then
+            echo 'Exporter unexpectedly permitted overwrite'; exit 1
+          fi
+          sha256sum --check "$RUNNER_TEMP/export.sha256"
+          if [ "$PROFILE" = landscape ]; then
+            cp -a "$OUT" "$RUNNER_TEMP/p4e-tampered"
+            printf 'tampered' >> "$RUNNER_TEMP/p4e-tampered/candidate.txt"
+            if python -B scripts/p4e/export-preview.py --source "$RUNNER_TEMP/p4e-tampered" --output "$RUNNER_TEMP/tampered.tidcsav"; then
+              echo 'Exporter accepted modified source'; exit 1
+            fi
+            test ! -e "$RUNNER_TEMP/tampered.tidcsav"
+          fi
+      - name: Test frozen host wire in local R2 emulator and real Chromium
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          DEPS="$RUNNER_TEMP/p4e-deps"
+          COMPILED="$RUNNER_TEMP/p4e-wire"
+          npm install --prefix "$DEPS" --no-audit --no-fund --save-exact miniflare@4.20260714.0 playwright@1.61.1
+          node "$DEPS/node_modules/playwright/cli.js" install --with-deps chromium
+          node node_modules/typescript/bin/tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module commonjs --lib es2022,dom,dom.iterable --outDir "$COMPILED" scripts/p4e/host-contract/network/tidcs-av-wire.ts scripts/p4e/host-contract/lib/errors.ts
+          node scripts/p4e/browser-rehearsal.cjs "$RUNNER_TEMP/$PROFILE.tidcsav" "$PROFILE" "$DEPS" "$COMPILED" | tee "$RUNNER_TEMP/p4e-browser-$PROFILE.json"
+          node scripts/p4e/verify.mjs --build
+      - name: Retain bounded component evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: p4e-browser-fixture-${{ matrix.profile }}
+          path: ${{ runner.temp }}/p4e-browser-${{ matrix.profile }}.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain synthetic receipt (no native acceptance)
         uses: actions/upload-artifact@v4
         with:
