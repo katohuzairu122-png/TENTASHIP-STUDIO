@@ -1,0 +1,9 @@
+Host repository: katohuzairu122-png/ECHOGRID-FEEDBACK-APP
+Read-only main ref checked: 050d269a414fd70acb62f992273234fe847c555b (matches v0.9.1 inspected baseline).
+Composer: apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx
+Blob: 037bb1d36634657f8a5380cfd25ba6c3586b2bfa
+All three exact overlay insertion anchors occur exactly once. No previous TIDCS import found.
+Official draft and access routes: apps/api/src/platform/network-moderation.routes.ts
+Locale authority: apps/api/src/db/schema/network-posts.ts and apps/web/src/app/platform/network-moderation/moderation.ts: en, fr, es, ar.
+Existing composer explicitly disables scheduling and audience targeting. Existing auth/action remains authoritative.
+No host source writes. Full checkout and integrated compile not available here. No actual PostgreSQL server or pg runtime available; migration rehearsal pending.

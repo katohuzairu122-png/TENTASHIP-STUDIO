@@ -1,0 +1,37 @@
+{
+  "mode": "READ_ONLY",
+  "root": "/mnt/data/tidcs-v09-build/TENTASHIP-TIDCS",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "head": null,
+  "clean": false,
+  "stagingRef": null,
+  "missing": [
+    "apps/api/package.json",
+    "apps/web/package.json",
+    "apps/api/drizzle/meta/_journal.json",
+    "apps/api/src/db/client.ts",
+    "apps/api/src/middleware/require-platform-role.ts",
+    "apps/api/src/platform/network-authority.ts",
+    "apps/api/src/platform/network-moderation.routes.ts",
+    "apps/api/src/platform/governance.routes.ts",
+    "apps/web/src/lib/platform-console.ts",
+    "apps/web/src/lib/brand-mark.ts",
+    "apps/web/src/app/globals.css"
+  ],
+  "migration": null,
+  "collisions": [],
+  "brand": false,
+  "authority": false,
+  "blockers": [
+    "Host approval of schema, product/authority mapping and target required",
+    "Actual host build, migration rehearsal and interactive acceptance required",
+    "Live publishing and scheduling not authorized",
+    "Missing required host files",
+    "Host differs from inspected revision: reconcile before integration",
+    "Host worktree not verified clean",
+    "No locally resolved staging branch; confirm actual target",
+    "Brand or authority contract differs from inspected baseline"
+  ],
+  "releaseReady": false,
+  "publicationBlocked": true
+}

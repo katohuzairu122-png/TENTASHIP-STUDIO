@@ -1,0 +1,8 @@
+TIDCS RC2-CSP-01 — route-specific security-header repair
+
+Apply only to the extracted RC2 package and its isolated host copy.
+Changes: later Next.js header rule for /platform/network-moderation/publishing/tidcs/studio/:path*; same strict policy as the route response; no-store and no-referrer. Existing wildcard and camera policies are not changed. The eight-file overlay receipt and browser harness now verify the host config. A fresh RC2 rehearsal also installs this rule.
+Standalone tests: 157/157 passed (Node 22.16.0, TypeScript 5.8.3). The actual Windows host build and browser acceptance have not been rerun here.
+After extraction of this patch into D:/TIDCS-RC2-CLEAN/TENTASHIP-TIDCS, run:
+node scripts/repair-rc2-csp.mjs D:/TIDCS-HOST-RC2 D:/TIDCS-HOST-BASELINE
+Then rebuild the web host and rerun scripts/tidcs-rc2-browser.mjs. No dependency reinstall or shared database changes.

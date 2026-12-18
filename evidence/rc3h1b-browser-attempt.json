@@ -1,0 +1,1 @@
+{"status":"BLOCKED","mode":"STANDALONE_CHROMIUM","reason":"Navigation to local loopback was refused by browser: net::ERR_BLOCKED_BY_ADMINISTRATOR","actualHostBrowserAcceptance":false,"note":"No browser journey success claimed. Owner local runner prepared."}

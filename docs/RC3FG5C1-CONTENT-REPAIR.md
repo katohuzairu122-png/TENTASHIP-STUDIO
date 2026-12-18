@@ -1,0 +1,5 @@
+# RC3FG5C.1 — Deterministic official draft fixtures
+
+Owner-reported execution passed the persisted JSONB composition digest check and then failed with `Official content rule failed: personal_data.` The previous fixture inserted a random UUID directly in the official post body. The pinned shared validator (`90c81f314daa2829e664cd04d743e4888ddd7350`) rejects seven or more digits, including permitted phone separators. Some random UUIDs match that rule. Actual rejected bytes were not logged, so the exact matching substring is not verified.
+
+Use unique deterministic alphabetic labels in synthetic German draft copy, leaving UUIDs only in structural identifiers. Validate all 26 fixtures with the actual host official normalizer and confirm a synthetic numeric sentinel is still rejected. Preserve the earlier persisted JSONB repair. No production content validator, publication gate, host overlay, migration, storage or authority check is changed. The same isolated rollback rehearsal must still pass before FG5C.1 acceptance. No real provider is authorized.

@@ -1,0 +1,17 @@
+# RC3H1-C foreign access-denial diagnostic candidate
+
+## Owner evidence (17 December 2026)
+Retry04: ZIP integrity and 556 manifest hashes passed; 7 interruption tests and 446 full standalone tests passed. Prior interrupted source and build restored. Fresh 181 migrations, native Next build/type validation, H1B speech and private encrypted capsule, server custody save/reload, wrong scope denial, publication denial and foreign document scope passed. Foreign request did not produce an observed HTTP status before the 20-second browser AbortSignal deadline. The worker exited 1, supervisor blocked; owned Next stopped, original build and H1B source restored, environment restored. No final native receipt. Subsequent revocation, stale and archive stages were not reached. This is evidence of an incomplete check, not proof of a permission breach or correct denial. Underlying transport/server cause is unverified.
+
+## Changes
+- Only the rehearsal browser harness, exact disposable database selection, associated tests and package metadata/documentation are changed. Host route, custody registry, migrations, accepted overlay bytes and release gates are unchanged.
+- New independent empty DB: `tidcs_rc3h1c_studio_retry05`; old DBs are denied, including retry04. No reset or destructive operation.
+- Foreign fetch gets one 90-second deadline to distinguish a slow real response from the previous 20-second client abort. All other denial probes keep 20 seconds. No retries. A timeout, transport error, wrong HTTP status, wrong body, wrong cache policy, oversize response or missing real backend evidence blocks acceptance.
+- Require exactly one observed foreign request and Hono handler response bound to the expected signed foreign actor and exact project/asset; HTTP 404 required at both layers. Browser checks exact private JSON error envelope without consuming a successful WAV. Diagnostics use fixed route labels, phase, elapsed time, status and bound boolean; never output URL, user/asset IDs, credentials or payloads. This is a diagnostic candidate, not a verified root-cause repair.
+- Existing ordered durable checkpoints, final 14 checks, 181-entry ledger, restoration and release-blocking rules remain unchanged. The new instrumentation is separate from the signed acceptance sequence.
+
+## Diagnostic interpretation
+No auth/access/audio events: inspect browser/Next connection and pre-route policy. Auth/access events without audio: inspect native session/permission gateway progression. Audio received without handler-return: inspect API middleware, database and registry transaction. Handler-return without body-read/tasks-complete: inspect response stream or awaited background tasks. Complete backend 404 but no correct browser response: inspect native Next response forwarding and browser transport. These are investigation directions, not diagnoses. If slow but real exact denial arrives, report measured latency; the longer test bound is not a production SLO. A successful full receipt is still required before Group 07B native integration.
+
+## Validation
+450/450 Node standalone tests passed in the packaging environment (446 prior checks plus four new regression tests). Actual Windows host, native Next browser, PostgreSQL and Miniflare integration not executed in this environment. Use RC3H1-C-STUDIO-START.txt. Preserve previous evidence and databases. No production/provider/publication/expenditure authorization.

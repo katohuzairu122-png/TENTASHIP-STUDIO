@@ -1,0 +1,13 @@
+TENTASHIP TIDCS v1.0.0-rc.3-a — LOCAL BACKEND INCREMENT
+Preserve D:/TIDCS-HOST-RC2 and D:/TIDCS-HOST-BASELINE.
+Extract into D:/TIDCS-RC3A/TENTASHIP-TIDCS.
+From that folder:
+node scripts/rehearse-rc3.mjs "D:/TIDCS-HOST-BASELINE" "D:/TIDCS-HOST-RC2" "D:/TIDCS-HOST-RC3"
+From D:/TIDCS-HOST-RC3:
+pnpm install --frozen-lockfile --prefer-offline
+pnpm --filter @echo-grid-feedback/api run typecheck
+pnpm --filter @echo-grid-feedback/web run typecheck
+From the RC3A package:
+node scripts/rc3-db-rehearsal.mjs generate "D:/TIDCS-HOST-RC3" "D:/TIDCS-HOST-BASELINE"
+Stop if any command fails. See docs/RC3A-BACKEND.md for guarded migration and real API acceptance.
+No new UI installation: the verified RC2 studio is deliberately unchanged. No deployment or remote writes.

@@ -1,0 +1,6 @@
+TIDCS v0.6.0 isolated acceptance record
+npm test: 89 passed, 0 failed (70 previous + 19 governance tests); compilation passed.
+Node syntax check: all preview/*.mjs passed.
+HTTP smoke: local server on port 4186; /, /preview/app.mjs, /preview/production.mjs, /dist/04-policy/governance.js, /dist/07-application/governance-service.js HTTP 200; header v0.6.0.
+Playwright: browser launched but navigation failed ERR_BLOCKED_BY_ADMINISTRATOR. Interactive acceptance pending; no claim of browser validation.
+No actual database, authentication, moderation or publish integration tested. No remote changes.

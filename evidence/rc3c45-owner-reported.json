@@ -1,0 +1,203 @@
+{
+  "gate": "RC3C45-BROWSER",
+  "mode": "LOCAL_NEXT_REAL_PROJECT_AND_ASSET_ROUTERS_POSTGRESQL_MINIFLARE_R2_READ_ADAPTERS",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "publicationBlocked": true,
+  "releaseReady": false,
+  "results": [
+    {
+      "name": "authorized studio and same-origin gateway load",
+      "result": "PASS"
+    },
+    {
+      "name": "create a server concept through browser and real SQL",
+      "result": "PASS"
+    },
+    {
+      "name": "reload and recover the server project in a second tab",
+      "result": "PASS"
+    },
+    {
+      "name": "save explicit revision and reject stale concurrent edit",
+      "result": "PASS"
+    },
+    {
+      "name": "history recovery appends a revision instead of overwriting history",
+      "result": "PASS"
+    },
+    {
+      "name": "cancelled open retains unsaved local design",
+      "result": "PASS"
+    },
+    {
+      "name": "different administrator sees no projects and cannot read the other author",
+      "result": "PASS"
+    },
+    {
+      "name": "stale account scope, unauthorized path and cross-site headers are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "current role revocation denies an already-open studio",
+      "result": "PASS"
+    },
+    {
+      "name": "database head, preserved historical contents and transactional audit match expected writes",
+      "result": "PASS"
+    },
+    {
+      "name": "private asset library selects the existing authoritative project",
+      "result": "PASS"
+    },
+    {
+      "name": "browser issues an opaque intent without storing an object",
+      "result": "PASS"
+    },
+    {
+      "name": "unsupported and oversized raster requests do not mutate intent or R2",
+      "result": "PASS"
+    },
+    {
+      "name": "browser upload passes existing MEDIA preflight and real local R2 custody",
+      "result": "PASS"
+    },
+    {
+      "name": "second browser tab recovers metadata only and exposes no byte route",
+      "result": "PASS"
+    },
+    {
+      "name": "repeat upload cannot replace existing object or duplicate audit",
+      "result": "PASS"
+    },
+    {
+      "name": "ambiguous R2 write is recovered by explicit reconciliation without duplicate writes",
+      "result": "PASS"
+    },
+    {
+      "name": "foreign author, stale account scope, revoked permission and publication are denied",
+      "result": "PASS"
+    },
+    {
+      "name": "final asset registry, R2 evidence and audit are exact; project history and network posts unchanged",
+      "result": "PASS"
+    }
+  ],
+  "hostFiles": [
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx",
+      "sha256": "6c12dcd019e906902c8b725b0e5639c418350c8e237d06b292977371cb302f3f"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/page.tsx",
+      "sha256": "b8c7db8e8c5b02a38eb6b4e251fe34a2c3bc7a1935584c885e1ba726e371e143"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs-draft-handoff.ts",
+      "sha256": "75255a28138c02b0dd84f8ad23127490c2617912f9f371ceac00d6d0e81884a6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-response.ts",
+      "sha256": "a0afb7c8fd97784fe09fe5d9ecbdff5db2a0d643867e219a2a8c9887e5f4fb32"
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "sha256": "e0a70dc78028762843275974d66c4df632fe0a5c05a2ec3860b69bf951a9a886"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-projects.ts",
+      "sha256": "c7bc6727b2352496a872fb0ea19b522f84656ec620063d51cc6c3cd03b6bcb4b"
+    },
+    {
+      "path": "apps/api/src/tidcs/projects.routes.ts",
+      "sha256": "3ebab7229f6e3e0cc7cd9788e4d7da13eee7fa83630631ef35e77169111ff9fd"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-projects.integration.test.ts",
+      "sha256": "6fb08a6467458fd3cd7a4518e8899ae5736a4e61930e4a510cea301e812a92b6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/projects-api/[[...parts]]/route.ts",
+      "sha256": "930f7898b733bd34d4e420a74895baced68dcfb7a1c612e26e1bdc6d466986a9"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/projects-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "af42364584b3d826dce255e7e40438893ffc387808648ee4ca3e971d9c81bf67"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-private-assets.ts",
+      "sha256": "e66edc2437feb7dc96dd59314a9bfa3789f4519945036dcd14eb828e7dfafb6c"
+    },
+    {
+      "path": "apps/api/src/tidcs/assets.routes.ts",
+      "sha256": "d2c464eb5d65343ff4d07e9ea00ea059b96ff29dd52f072f35f85df16a431276"
+    },
+    {
+      "path": "apps/api/src/tidcs/registry.ts",
+      "sha256": "921ec4a664080d740c8320fe8b8c0b7399e14e2146494fdb40543ebceb62fc33"
+    },
+    {
+      "path": "apps/api/src/tidcs/private-media-custody.ts",
+      "sha256": "0e287c2373ede0a6e0c417f199880db76001d77274fa44d7bd5b3b9a996f6ba7"
+    },
+    {
+      "path": "apps/api/src/tidcs/asset-contract.ts",
+      "sha256": "576dcd3b8da9c2758b27125a35632f4d5df93aa869396a46b9dab279b6cbdc0e"
+    },
+    {
+      "path": "apps/api/src/tidcs/r2-adapter.ts",
+      "sha256": "c0f72e9462ccc61e0cb9d0cd7582866d45aee449d0a5c3d8f1bd56d66b71154c"
+    },
+    {
+      "path": "apps/api/src/tidcs/preflight-adapter.ts",
+      "sha256": "bfdae339e92012c20e1cb4edff15127f22d4992a5c34d76cd7dd2517655d393b"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-assets.integration.test.ts",
+      "sha256": "0fe119410972b095db2ac9f735d0f773a6e0c8b1aa2268b642d2866645905149"
+    },
+    {
+      "path": "apps/api/src/index.ts",
+      "sha256": "433db4922d8f05cc99f550028a67fa4d160528feeb0612af40ee17b2013f5c82"
+    },
+    {
+      "path": "apps/api/src/config/env.ts",
+      "sha256": "fb31cb5e25b414169c73d451c73d12a2e1ee0413dd5ff24671929bd020094adc"
+    },
+    {
+      "path": "apps/api/src/db/schema/index.ts",
+      "sha256": "c1508cdb20a0cef56a5a33e02f6d003faeec3e6cdf930aea3f5b83615fdd9ac1"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-bundle.ts",
+      "sha256": "806e0d5a87af9cb65f37cbe66575008d085f135b4468fb2452159ed8f6846e13"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/route.ts",
+      "sha256": "ef361e2d303d929ce5d88b68ebac9d0aef9be3700b0b54a91029f272f8d9df16"
+    },
+    {
+      "path": "apps/api/src/tidcs/project-contract.ts",
+      "sha256": "2fd315258219826dc4814b8fb6894196e22367bb870f6d82626d0173f13d2fdb"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/page.tsx",
+      "sha256": "df6b922177f2d6dd0daa480627542cc399f82fb7f9dffedc2838b818b3bf0a68"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/assets-api/[[...parts]]/route.ts",
+      "sha256": "ae1d0a8f3a7d5866ca5a996551eccaf80dbe10e20e1e6dc91a1c4b76648ccef0"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/assets-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "ae9155a11a4e2af1fdb9eb4398bd75b885d7594c8831d2e5739ac3a2469f8470"
+    }
+  ],
+  "migrationSha256": "3d524d1f2f8c49f2fc70ac2039d1bf677c17d234b9e3ca5cf1ada8365ebc66d6",
+  "assetIds": [
+    "f75e005e-5ae1-4c2a-bc15-f8745ea8739f",
+    "6fed3a73-1e6d-45b7-808e-1c3e49acbfad"
+  ],
+  "projectId": "9e3ab14a-6e2e-4055-97bc-1da90e0be4cd",
+  "status": "PASS",
+  "unexpectedWrite": false
+}

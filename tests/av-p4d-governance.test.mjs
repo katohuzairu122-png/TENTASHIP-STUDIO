@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {copy,catalogueFixture,inspectNativeVideo} from '../scripts/p4d-governed-contract.mjs';
+const id=(n)=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'), hash=n=>n.repeat(64);
+const registration={projectId:id(1),projectRevision:1,compositionDigest:hash('a'),assetId:id(2),officialRevisionId:id(3),officialContentDigest:hash('b')};
+const ref={registration,originDigest:hash('c'),copyDigest:hash('d'),durationFrames:3600,byteSize:3935724,contentType:'video/mp4'};
+const scope={...registration,authorAuthorized:true,officialState:'draft',originDigest:ref.originDigest,copyDigest:ref.copyDigest,durationFrames:3600,byteSize:ref.byteSize,contentType:'video/mp4',current:true,archived:false,candidateMarked:true};
+const ports=(s=scope,c=null)=>({resolveCurrent:async()=>s,readVideoCapability:async()=>c});
+const input={format:'tidcs-media-draft-v1',title:'Private draft',body:'Illustrative only.',contentLocale:'en',publicationBlocked:true};
+test('reuses eight institutional draft templates and ten unverified products',()=>{const c=catalogueFixture();assert.equal(c.templates.length,8);assert.equal(c.products.length,10);assert.ok(c.products.every(p=>p.availability==='unverified'));assert.equal(c.availabilityVerified,false)});
+test('governed copy is exact and has no approval or extra authority fields',()=>{assert.deepEqual(copy(input),input);for(const x of [{...input,title:' Private draft'},{...input,publicationBlocked:false},{...input,providerAuthorized:true},{...input,contentLocale:'ur'}])assert.throws(()=>copy(x));});
+test('120 second typed candidate fails safely when native capability unavailable',async()=>{const r=await inspectNativeVideo(ports(),ref);assert.equal(r.reason,'HOST_TYPED_VIDEO_CAPABILITY_UNAVAILABLE');assert.equal(r.actualAVAttachment,false);assert.equal(r.publicationBlocked,true)});
+test('compatible read-only capability never grants actual attachment authority',async()=>{const r=await inspectNativeVideo(ports(scope,{kind:'existing-media-typed-av',isolated:true,previewOnly:true,publicationBlocked:true}),ref);assert.equal(r.reason,'HOST_TYPED_VIDEO_ADAPTER_UNMOUNTED');assert.equal(r.hostAcceptance,false)});
+test('foreign, stale, edited, archived, or unmarked scope rejects typed AV',async()=>{for(const change of [{projectId:id(9)},{authorAuthorized:false},{current:false},{officialState:'published'},{assetId:id(9)},{archived:true},{candidateMarked:false},{copyDigest:hash('e')},{byteSize:1},{durationFrames:1799}])await assert.rejects(()=>inspectNativeVideo(ports({...scope,...change}),ref),/MEDIA_SCOPE/);});
+test('unverified or forged capability and client authority denied',async()=>{assert.equal((await inspectNativeVideo(ports(scope,{kind:'raster'}),ref)).reason,'HOST_TYPED_VIDEO_CAPABILITY_UNVERIFIED');for(const change of [{publicationBlocked:true},{contentType:'image/png'},{durationFrames:3601},{byteSize:0},{originDigest:'x'}])await assert.rejects(()=>inspectNativeVideo(ports(),{...ref,...change}));});
+test('rechecks source and official revision after capability inspection',async()=>{let n=0;await assert.rejects(()=>inspectNativeVideo({resolveCurrent:async()=>++n===1?scope:{...scope,officialRevisionId:id(9)},readVideoCapability:async()=>null},ref),/MEDIA_SCOPE_CHANGED/)});

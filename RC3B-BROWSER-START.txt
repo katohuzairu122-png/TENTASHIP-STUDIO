@@ -1,0 +1,6 @@
+RC3B browser-to-PostgreSQL acceptance harness (local only).
+Extract into the existing RC3B package, not the host. It does not change host source or migrations.
+Requires the compiled RC3B.1 host, accepted 175-migration RC3 database, and existing Playwright Chromium or Edge.
+The harness starts the real compiled Next.js host, exposes the actual Hono project router with real signed JWTs and Drizzle/Postgres, and supplies three local read adapters for auth/me, access/me and businesses. It does not run the entire Worker or call production services. It seeds three new synthetic accounts and preserves their fixtures in the disposable database for evidence. It does not publish or delete data. No new migration is required.
+Run with TIDCS_ALLOW_RC3_DB_REHEARSAL=yes and TIDCS_RC3_DB_URL set only to the existing 127.0.0.1:55432/tidcs_rc3_rehearsal database, then node scripts/tidcs-rc3b-browser.mjs D:/TIDCS-HOST-RC3.
+Verification in packaging environment: node --check passed; missing authorization/host and nonlocal URL guards passed; pre-existing 179 standalone tests passed with Node 22's --experimental-strip-types. Actual browser-to-database execution has not been performed here.

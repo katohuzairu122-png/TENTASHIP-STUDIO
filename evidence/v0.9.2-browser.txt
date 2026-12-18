@@ -1,0 +1,4 @@
+BROWSER ACCEPTANCE NOT PASSED: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4192/
+Call log:
+  - navigating to "http://127.0.0.1:4192/", waiting until "domcontentloaded"
+

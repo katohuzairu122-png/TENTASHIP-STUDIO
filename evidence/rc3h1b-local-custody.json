@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "mode": "REAL_ESPEAK_PCM_ENCRYPTED_LOCAL_CUSTODY",
+  "locale": "en",
+  "engine": "espeak",
+  "seconds": 6.873877551020408,
+  "audioSha256": "9a697fe86e0229eb7f2e8a889d8cef337b394a3651dcbd08fdba60f6b7e263a8",
+  "capsuleBytes": 304438,
+  "roundtripExact": true,
+  "providerAuthorized": false,
+  "publicationBlocked": true,
+  "releaseReady": false
+}

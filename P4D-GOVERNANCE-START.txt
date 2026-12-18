@@ -1,0 +1,24 @@
+TIDCS P4D.05–08 — immutable governed integration candidate
+Windows Git Bash, fresh extraction (do not overlay older package):
+  (
+    set -euo pipefail
+    ZIP="/d/TIDCS-P4D-GOVERNED-INTEGRATION.zip"
+    [ -f "$ZIP" ] || ZIP="$HOME/Downloads/TIDCS-P4D-GOVERNED-INTEGRATION.zip"
+    unzip -tq "$ZIP"
+    mkdir /d/TIDCS-P4D-GOVERNED-INTEGRATION
+    unzip -q "$ZIP" -d /d/TIDCS-P4D-GOVERNED-INTEGRATION
+    cd /d/TIDCS-P4D-GOVERNED-INTEGRATION/TENTASHIP-TIDCS
+    source /d/TIDCS-PYTHON-ENV/Scripts/activate
+    node scripts/verify-p4d-governance-package.mjs
+    python -B scripts/p4d-governed-rehearse.py \
+      --prior-evidence D:/TIDCS-P4D-LOCAL-EVIDENCE-01 \
+      --host-root D:/TIDCS-HOST-RC3 \
+      --output D:/TIDCS-P4D-GOVERNED-EVIDENCE-01
+  )
+Prerequisites: Node 24, Python 3.13/Pillow, FFmpeg/FFprobe, existing
+three-profile P4D evidence (the original 16-stage Windows run), exact font
+used by that run. Optional --font PATH if explicitly set in previous run.
+Optional Python Playwright and local installed Chromium/Chrome:
+add --browser-executable 'C:/path/to/chrome.exe' to command; no browser download
+is attempted by the runner. Browser fixture is NOT native host acceptance.
+Do not reuse any failed output directory. No formal acceptance is claimed.

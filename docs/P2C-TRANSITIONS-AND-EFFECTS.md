@@ -1,0 +1,23 @@
+# TIDCS P2C — Transitions and Visual Effects
+
+Status: partial implementation candidate; local synthetic only. INFINICUS LLC, 17 December 2026. Group 07B.06 specification remains authoritative for full acceptance. This is not a release, host overlay, approved artwork, production compositor or moderation certificate.
+
+## Evidence and baseline
+
+Predecessor P2B: workstation reported 550 tests, 550 pass, zero fail/skip, and preview startup on 4175. Screenshot shows square canvas, large bottom caption style, hidden captions, retained transcript, terminal frame 300, and prepared WebVTT SHA-256. This does not independently verify downloaded bytes, all UI controls, browser suite, package verification or P0 receipt readback. Preserve the successful P0 receipt and all existing host/database resources. In this package 638 inherited manifest entries are verified unchanged. TypeScript build succeeds and 563 tests pass (550 inherited, 13 new). No actual native host or shared database write. Browser test attempted in preparation environment: local HTTP readiness succeeded, Chromium navigation returned ERR_BLOCKED_BY_ADMINISTRATOR. Browser acceptance not run to completion.
+
+## Implementation
+
+- `av-effects.ts`: closed versioned synthetic plane capture, digest binding, adjacent boundary selection, strict cut or 2–30-frame transition validation with at least one ordinary incoming frame, exact rational interpolation at frame starts, crossfade weights and directional pixel offsets. No time added or removed. Static synthetic geometry only; captured scenes must be fully covered by their exact visual clips. Compatible context/plate/underlay digests must match for animated transitions. Such digests are synthetic identity references, not rights/approval evidence.
+- `av-effects-fixture.ts`: two 10-second static scenes (600 frames, 441000 samples), existing verified synthetic tone fixture shifted by five seconds. Signal A [5,8) s; signal B [9,13) s; 10-second boundary occurs during B; tone source ends at 14 seconds, visual ends at 20. Existing composeCaptions returns the exact same cue mapping and sidecar hashes across effect changes. No spoken narration. The protected top and caption bottom plates remain separate from the clipped opaque central decorative viewport.
+- `highlight-outline-v1` and `focus-marker-v1`: bounded static exterior overlays targeting only SYNTHETIC_TARGET; no protected target or simultaneous overlap, no overlay during transition. Fixed white geometry and 2–8 px outline stroke; actual approved style/contrast/moving-object checks pending.
+- `preview/av-effects`: explicit commit, frame selection, three HD profiles, direct cut default, three animated choices, two static annotations, immutable candidate digest, caption/transcript continuity, explicit shared audio-clock playback, reduced-motion opt-in and visibility cancellation. No actual project save, publishing, provider, remote data or video output. Profile changes rebuild a new local synthetic fixture and revalidate previously committed effects; local revisions restart for each new profile. No undo/redo of effects yet; no shared editing authority. The preview's text uses system fonts and does not establish typography or production pixel equivalence.
+- `scripts/p2c-browser-check.py`: actual browser test for transitions, frame/weight checks, annotation, caption continuity, profile changes, rejected duration, mobile, reduced motion and terminal behavior. Requires installed Python Playwright and Chromium. Run separately. No production host needed.
+
+## Acceptance boundary
+
+13 new tests cover E02–E07, E09–E10, E12/E14 in restricted synthetic domain scope; inherited tests preserve E01. Not all criteria within those gates are satisfied. E08 live characters, E11 combined motion safety, E13 compositor resource tests, E15 actual revocation/transport acceptance, E16 native accessibility and E17 encoded-renderer equivalence remain pending. E18 no live providers or publication in this slice; final governance acceptance outstanding. Native 07B.01–06 integration, real source partition/rights approval, actual Tentabot, authorized speech, motion/caption layout interoperability, frame-compositor limits and font/pixel verification still required. Do not treat the isolated browser page as the finished unified Studio.
+
+## Workstation use
+
+Verify this package, verify existing P0 receipt, run all tests, then launch local server on 4176. See P2C-START.txt. No Docker required for this slice. Preserve preceding packages. Next development is P3A (07B.07) initial local rendering, consuming the deterministic candidate evaluator, subject to actual rendering, independent media validation, licensing and resource gates. Do not publish or activate paid services.

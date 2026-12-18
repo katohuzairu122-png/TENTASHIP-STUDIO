@@ -1,0 +1,21 @@
+P4D.01–P4D.04 — Consolidated local production engine candidate
+Requires the already installed Python environment (Pillow), Node 22+,
+FFmpeg/FFprobe with libx264/AAC and flite speech filter, and a local TTF.
+No deployment, host source edits, external providers or migration.
+
+1. Verify package:
+   node scripts/verify-p4d-package.mjs
+
+2. Combined Windows rehearsal (new output directory only):
+   python -B scripts/p4d-acceptance.py --host-root D:/TIDCS-HOST-RC3 --output D:/TIDCS-P4D-LOCAL-EVIDENCE-01 --square
+
+3. Interactive source workspace (separate terminal, unused port):
+   TIDCS_PORT=4178 node preview/server.mjs
+   Open http://127.0.0.1:4178/preview/av-production/index.html
+
+Optional browser automation (Playwright and installed Chromium):
+   python -B scripts/p4d-browser-check.py [path-to-Chromium]
+
+Read docs/P4D-PRODUCTION-ENGINE.md for real local source and WAV inputs.
+The predecessor verifier is intended for the original P4C archive; use
+the P4D verifier for this additive package. No P4C gate promoted.

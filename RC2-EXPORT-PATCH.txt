@@ -1,0 +1,6 @@
+TIDCS RC2-EXPORT-01 — browser acceptance assertion correction
+Prerequisite: RC2-CSP-01 is already applied to the clean RC2 package and host.
+Scope: browser test runner and associated regression tests only; no host changes.
+The SVG renderer wraps the headline into separate tspan elements, so raw XML substring matching can reject valid output. The revised test parses the downloaded SVG in the browser, requires the exact full headline in one text element and the concept watermark, and verifies PNG signature/IHDR dimensions against SVG. No acceptance checks skipped.
+Install into D:/TIDCS-RC2-CLEAN/TENTASHIP-TIDCS and rerun scripts/tidcs-rc2-browser.mjs against D:/TIDCS-HOST-RC2. No rebuild needed solely for this test correction.
+Local tests: 160/160 PASS (includes three new tests). Actual integrated browser result remains unverified until rerun. No release or publication authorization.

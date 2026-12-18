@@ -1,0 +1,1 @@
+PASS: generated route, browser bundle and response boundary typecheck against minimal inspected host interface stubs. Not actual Next.js host compilation.

@@ -1,0 +1,8 @@
+TIDCS P2A SYNCHRONIZATION CANDIDATE — LOCAL ONLY
+node scripts/verify-p2a-package.mjs
+node --input-type=module -e 'import {verifyFinished} from "./scripts/p0-combined-trace.mjs"; console.log("P0 VERIFIED:", await verifyFinished("D:/TIDCS-HOST-RC3","b8e2f5bfdfda21c9e804aef6e8e9fb97"));'
+node --experimental-strip-types --test tests/*.test.mjs
+TIDCS_PORT=4174 node preview/server.mjs
+Open http://127.0.0.1:4174/preview/av-sync/index.html
+Optional installed Python Playwright Chromium: python scripts/p2a-browser-check.py
+Expected 529 automated tests; synthetic tones only, not actual speech. No production authority.

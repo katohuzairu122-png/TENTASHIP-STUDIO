@@ -1,0 +1,5 @@
+TIDCS RC3FG.5D-B — local candidate
+Extract under D:/TIDCS-RC3FG5DB; use accepted D:/TIDCS-HOST-RC3 unchanged except the verified overlay.
+Run: bash scripts/run-rc3fg5db-local.sh
+Read docs/RC3FG5DB-FULL-PUBLISHER-ACCEPTANCE.md for scope and limitations.
+No remote push, shared migration, deployment, provider activation or publication.

@@ -1,0 +1,24 @@
+# RC3H1-A — Local narration foundation
+
+Status: implemented and locally tested; Windows/host browser acceptance pending. This is cumulative through FG5DB and its streamed-denial repair. No host file, database, remote branch, provider account or release setting is modified. PSC-01 remains enforced.
+
+## Scope
+
+- Closed, twelve-locale narration plan with explicit installed engine/voice, bounded segments, editable captions, pronunciation overrides, speed, pauses and revision number. No fallback between locales. Language selection does not translate text.
+- Import a local composition, portable workspace backup, project snapshot (`id`, `revision`, `composition`), or video frames JSON. Source SHA-256 is the digest of the exact imported bytes, not a live server authorization or a proof of approved copy. Local edits intentionally remain possible. The generator requires the same source file when a source is bound.
+- Offline eSpeak and Windows System.Speech adapters. Real speech synthesis (not a cloud AI provider), explicit inventory, no network request, no credential or provider selection. eSpeak is tested in the build environment. Windows adapter and installed voice availability must be rehearsed on the owner's host.
+- Actual PCM16 mono WAV at 22,050 Hz, max 120 seconds, segment durations measured from audio samples, explicit silence between segments. SRT/WebVTT use measured segment boundaries, not word-level forced alignment. Receipts bind the exact plan and audio digest; these are unsigned local integrity records, not authenticated provenance or evidence of speech accuracy.
+- Local browser workbench at `/preview/narration/index.html` with import/export, ordering, voice selection, estimates, verified playback, caption display and SRT/VTT downloads. It does not auto-upload audio or expose the output path through the preview server.
+- New output directory outside the package, exclusive writes, cleanup on failure, restrictive POSIX permission requests. Windows filesystem ACLs are inherited, not verified or hardened; choose an owner-controlled folder. Do not put narration output under a shared/synced directory. There is no R2/SQL audio custody yet.
+
+## Local acceptance (Git Bash)
+
+From the extracted package run `bash scripts/run-rc3h1-local.sh`. It checks prior source overlays and exact FG5DB receipt read-only, runs the cumulative tests, enumerates the installed Windows System.Speech voices, generates real audio for each available supported locale, verifies the generated PCM/captions, starts an isolated loopback workbench, and rehearses actual Chromium playback using the existing local host Playwright installation. It removes temporary audio and shuts down the local browser/server. No Docker, migration, Next.js build or host environment-file move is required. A missing installed voice engine or missing browser dependency blocks acceptance; no downloading or installing engines automatically. If eSpeak is already installed and on PATH, `bash scripts/run-rc3h1-local.sh espeak` uses that engine instead. A generated locale list is not a translation quality review.
+
+## Workbench use
+
+Run `node preview/server.mjs` from the package, then open `http://127.0.0.1:4173/preview/narration/index.html`. In a second Git Bash terminal in the package, run `node scripts/rc3h1-narrate.mjs voices windows-sapi > voices.json` (or `voices espeak` for a locally installed eSpeak). Import that inventory into the workbench, choose a language and exact installed voice, enter script segments, and export a narration plan. To generate, use `node scripts/rc3h1-narrate.mjs generate "$HOME/Downloads/narration-plan.json" /d/TIDCS-AUDIO-001` (choose a new destination directory). Append the exact source JSON path for a source-bound plan. Import the resulting `receipt.json` and `narration.wav` to verify and preview. Captions can be downloaded or obtained directly from the output directory. Stop the preview with Ctrl+C. Never point generation at existing folders. If the Windows execution policy or System.Speech assembly blocks the adapter, report the error; do not bypass machine policy.
+
+## Evidence and boundaries
+
+`evidence/rc3h1-a-standalone-tests.txt`: complete 369-test run. `evidence/rc3h1-a-local-engine.json`: real eSpeak output and hashes for nine available languages; ar, ur, tl absent in this environment. `evidence/rc3h1-a-http.json`: loopback HTTP/CSP and file-access checks. Prior publisher gate is owner-reported and the host runner must verify the actual receipt. No claim of actual local Windows SAPI/browser completion, native-speaker quality, automatic AI translation/script generation, word-level alignment, pitch/MP3 support, institutional voice identity profiles, server audio custody or publication. Native host Studio navigation and durable authenticated provenance belong to subsequent H1 increments. Preserve TIDCS-ERR-01 for Group 08A.

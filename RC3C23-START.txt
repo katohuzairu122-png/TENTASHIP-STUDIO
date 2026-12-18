@@ -1,0 +1,10 @@
+TENTASHIP RC3C.2/3 grouped backend integration
+Extract to a NEW D:/TIDCS-RC3C23 directory. From its TENTASHIP-TIDCS folder:
+ node scripts/prepare-rc3c23.mjs "D:/TIDCS-HOST-RC3"
+ cd /d/TIDCS-HOST-RC3
+ pnpm --filter @echo-grid-feedback/api run typecheck
+ cd /d/TIDCS-RC3C23/TENTASHIP-TIDCS
+ node scripts/rc3c-db.mjs generate "D:/TIDCS-HOST-RC3" "D:/TIDCS-HOST-BASELINE"
+ cd /d/TIDCS-HOST-RC3
+ pnpm --filter @echo-grid-feedback/api run db:check
+Only after all pass, create a new empty tidcs_rc3c_rehearsal DB in the local Docker container on 127.0.0.1:55432. Use TIDCS_ALLOW_RC3C_DB_REHEARSAL=yes and TIDCS_RC3C_DB_URL with exact local DB; run scripts/rc3c-db.mjs rehearse HOST BASELINE; then the targeted tidcs-assets.integration.test.ts suite. Finally node --experimental-strip-types scripts/rc3c-r2-local.mjs HOST from the package. Never point at another DB. No deploy. No new dependencies expected. See docs/RC3C23-REGISTRY-API.md.

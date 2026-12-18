@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {families,defaultFamily,makeFamilyComposition,presets} from '../dist/03-design/families.js';
+import {proposedProducts} from '../dist/02-catalogue/products.js';
+import {templates} from '../dist/03-design/templates.js';
+import {boundedRect,isColor} from '../dist/03-design/composition.js';
+import {candidateUrl,qrGeometry,qrSvg} from '../preview/qr-preview.mjs';
+import {outputSize,qrRect} from '../preview/export.mjs';
+const p=proposedProducts[0],t=templates[0];
+test('eight design families cover all products, dimensions and valid geometries',()=>{assert.equal(families.length,8);for(const p of proposedProducts){assert(families.some(f=>f.id===defaultFamily(p)));for(const t of templates)for(const f of families){const c=makeFamilyComposition(p,t,f.id);assert.equal(c.family,f.id);assert.equal(c.layers.length,8);for(const l of c.layers){assert.deepEqual(l.rect,boundedRect(l.rect));assert(isColor(l.color));}}}});
+test('layout families have differing hero and headline positions',()=>{const a=makeFamilyComposition(p,t,'lifestyle'),b=makeFamilyComposition(p,t,'product');assert.notDeepEqual(a.layers[0].rect,b.layers[0].rect);assert.notDeepEqual(a.layers.find(l=>l.id==='headline').rect,b.layers.find(l=>l.id==='headline').rect)});
+test('Arabic starter copy and mirrored RTL positions',()=>{const a=makeFamilyComposition(p,t,'lifestyle','en'),b=makeFamilyComposition(p,t,'lifestyle','ar');assert.match(b.layers.find(l=>l.id==='headline').text,/قيمة/);for(let i=0;i<a.layers.length;i++){assert.equal(b.layers[i].rect.x,100-a.layers[i].rect.x-a.layers[i].rect.width);if(b.layers[i].kind==='text')assert.equal(b.layers[i].align,'right');}});
+test('Urdu uses RTL layout, manual copy remains editable',()=>{const c=makeFamilyComposition(p,t,'lifestyle','ur');assert.equal(c.locale,'ur');assert.equal(c.layers.find(l=>l.id==='headline').align,'right')});
+test('invalid family rejected and concept presets are valid',()=>{assert.throws(()=>makeFamilyComposition(p,t,'bogus'));for(const p of Object.values(presets))assert(Object.values(p).every(isColor))});
+test('QR preview only accepts configured candidate HTTPS host',()=>{assert.equal(candidateUrl('https://echo-grid.uk/'),'https://echo-grid.uk/');for(const s of ['http://echo-grid.uk/','https://example.com/','https://echo-grid.uk.evil.com/','https://echo-grid.uk@evil.com/','https://echo-grid.uk:444/','https://echo-grid.uk/?next=x','https://echo-grid.uk/#x','https://echo-grid.uk/%2f'])assert.throws(()=>candidateUrl(s));});
+test('QR geometry deterministic with quiet zone and valid module path',()=>{const q=qrGeometry('https://echo-grid.uk/');assert(q.size>=29);assert(q.path.startsWith('M4 4h1v1h-1z'));assert.deepEqual(q,qrGeometry(q.url));assert.match(qrSvg(q.url),/shape-rendering="crispEdges"/)});
+test('300 DPI leaflet and exact pixel media dimensions',()=>{assert.deepEqual(outputSize(t),{width:1169,height:2480});assert.deepEqual(outputSize(templates[1]),{width:1080,height:1350})});
+test('QR bounds and RTL alignment in every format',()=>{for(const t of templates){const a=makeFamilyComposition(p,t,'lifestyle'),b=makeFamilyComposition(p,t,'lifestyle','ar');for(const c of [a,b]){const r=qrRect(c);assert(r.x>=0&&r.y>=0&&r.x+r.size<=c.width&&r.y+r.size<=c.height)}assert(qrRect(b).x<qrRect(a).x)}});

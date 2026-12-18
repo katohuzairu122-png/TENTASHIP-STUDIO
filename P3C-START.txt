@@ -1,0 +1,1 @@
+TIDCS P3C local synthetic AV custody. Run only on trusted local self-produced P3A AAC-fix v2 output. Read docs/P3C-LOCAL-AV-CUSTODY.md. No Docker, host or production writes. New directories only.

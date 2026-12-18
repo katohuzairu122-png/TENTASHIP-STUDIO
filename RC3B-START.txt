@@ -1,0 +1,11 @@
+TIDCS RC3B.1 — local project library integration increment
+Accepted RC3A remains the baseline; no production access.
+1. Extract archive into a NEW package folder (e.g. D:/TIDCS-RC3B).
+2. From TENTASHIP-TIDCS run: node scripts/prepare-rc3b.mjs "D:/TIDCS-HOST-RC3"
+   Applies exactly six host files. Four originals are backed up in the host's TIDCS-RC3A-PRESERVED folder. Original RC3A overlay receipt and 175 migrations are not rewritten. Script refuses existing RC3B receipt or backup directory.
+3. Compile host API and web, lint the new gateway, check migrations, then build web with TIDCS_PROJECTS_WEB_ENABLED=true scoped to the local build command.
+4. Do not run a production deployment or use production API/database URLs. Actual browser-to-gateway-to-Postgres acceptance still required. This package does not supply the real local browser fixture harness yet.
+
+The new library uses the existing author permission and signed staff session. A scope digest ties the browser document to the current account. Only six existing project API operations are mapped, with same-origin browser requests, local backend URL, explicit write actions, strict JSON body size/encoding and no browser token exposure. With the feature flag off the original restrictive CSP remains; with it on the studio-only connect-src becomes self. Other routes retain their existing CSP. The server project library is hidden if the flag is off. Server authority remains in the RC3A API. Images, QR destinations, collaboration, assets, scheduling, publishing and production readiness remain out of scope. Binding is deliberately in-memory; reopening is explicit after reload. Network uncertainty does not cause automatic write retries. Loading server content can replace the corresponding local design slot only after confirmation and successful local flush; use portable backup to retain earlier local content.
+
+Verification: 179 standalone tests passed, including 11 new gateway/client contract tests. Policy typecheck and JS syntax checks passed. No actual host compilation or browser UI run performed in archive environment. Do not declare release ready on this evidence alone.

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "gate": "RC3H1C-LOCAL-SPEECH-ORIGIN",
+  "engine": "espeak",
+  "locale": "en",
+  "durationSeconds": 3.160498866213152,
+  "bytes": 139422,
+  "originDigest": "0a4cba03ff43e0a393ab6b004b51d2ad0783ba97c0fa2d481c171dbbe759f48e",
+  "publicationBlocked": true,
+  "providerAuthorized": false,
+  "serverCustodyVerified": false
+}

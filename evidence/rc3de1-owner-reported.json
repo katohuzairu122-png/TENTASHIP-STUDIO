@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "provenance": "Owner terminal transcript, not independently fetched receipt",
+  "candidateReceipt": "TIDCS-RC3DE-CANDIDATE-1797351381645.json",
+  "standaloneTests": 10,
+  "candidateChecks": 10,
+  "migrations": 176,
+  "hostFiles": 27,
+  "products": 10,
+  "publishedPolicyVersions": 0,
+  "communityPolicyBundlePresent": false,
+  "publicationBlocked": true,
+  "releaseReady": false
+}

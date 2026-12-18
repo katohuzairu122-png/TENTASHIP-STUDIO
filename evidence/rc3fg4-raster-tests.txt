@@ -1,0 +1,19 @@
+test_animation (__main__.RasterTests.test_animation) ... ok
+test_jpeg_metadata (__main__.RasterTests.test_jpeg_metadata) ... ok
+test_large_dimensions (__main__.RasterTests.test_large_dimensions) ... ok
+test_no_scanner (__main__.RasterTests.test_no_scanner) ... ok
+test_oversize (__main__.RasterTests.test_oversize) ... ok
+test_png_pixels_and_metadata (__main__.RasterTests.test_png_pixels_and_metadata) ... ok
+test_scanner_block (__main__.RasterTests.test_scanner_block) ... ok
+test_scanner_error (__main__.RasterTests.test_scanner_error) ... ok
+test_scanner_pass_does_not_approve (__main__.RasterTests.test_scanner_pass_does_not_approve) ... ok
+test_small_dimensions (__main__.RasterTests.test_small_dimensions) ... ok
+test_truncated (__main__.RasterTests.test_truncated) ... ok
+test_webp_decode (__main__.RasterTests.test_webp_decode) ... ok
+test_wrong_digest (__main__.RasterTests.test_wrong_digest) ... ok
+test_wrong_format (__main__.RasterTests.test_wrong_format) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.072s
+
+OK

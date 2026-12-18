@@ -1,0 +1,5 @@
+RC3A — CORRECTED SOURCE PRESERVATION
+Both TypeScript corrections match the owner-tested source hashes. Existing host already patched: do not reinstall or rerun migration.
+Actual host-generated migration 0174, its snapshot, journal and receipts reside on the owner computer and are NOT included in this source archive.
+The 175-migration and nine integration-test PASS results are owner-reported evidence; no production release is authorized.
+Final RC3A host security regressions and Worker dry-run build remain pending.

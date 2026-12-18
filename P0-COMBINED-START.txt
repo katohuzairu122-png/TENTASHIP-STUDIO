@@ -1,0 +1,13 @@
+TIDCS P0 — Combined native publisher and narration regression
+
+Predecessor: retry06 native audio acceptance PASS; original receipt and durable trace readback reported VERIFIED by Owner.
+Fresh isolated database: tidcs_rc3h1c_combined01. Never reset or reuse retry06 or prior databases.
+Requires the stopped isolated Windows host D:/TIDCS-HOST-RC3, Docker Desktop, installed host dependencies, and the already accepted local Pillow environment at D:/TIDCS-RC3FG4/TENTASHIP-TIDCS/.venv-portable/Scripts/python.exe. If any are absent, stop; do not install or alter production services.
+
+From this new package directory in Git Bash:
+  node scripts/verify-rc3h1c-package.mjs
+  bash scripts/run-p0-combined.sh
+
+The runner checks the exact predecessor receipt and source, blocks prior unresolved native overlays or combined temporary modules, verifies the package and tests, isolates environment files, requires an empty fresh loopback PostgreSQL database, replays the exact 181-entry historical ledger, and starts one temporary native Next build. Both narration and the existing full publisher draft/attachment journeys use that build, the same author and isolated database. Narration and publisher fixtures use distinct projects. The existing publisher's 12 language draft journeys, reviewed copy denial, raster attachment processing/cancellation and stale/revoked access remain required. No real moderation or publication; synthetic raster fixture only. Final narration continuity checks exact archived WAV digest. Original API files are unchanged; exact local DB guards are retargeted in an isolated temporary module copy. Source/build restoration, local storage cleanup, ledger verification, all 37 named checks and ordered checkpoints must pass; the supervisor rejects partial evidence. Shell must additionally report PASS: P0 environment restored.
+
+Return the terminal output. If stopped or blocked, preserve the trace, retained DB, and any backups; do not rerun into a nonempty DB or delete modules. No production release, publication, provider authorization or spending. Full programme browser acceptance remains false. Native Windows rehearsal is pending.

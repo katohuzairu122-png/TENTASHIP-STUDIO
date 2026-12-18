@@ -1,0 +1,16 @@
+/** Offline per-scene speech synthesis. Optional local dependencies: eSpeak, FFmpeg, FFprobe. No network or AI provider. */
+import {readFile,stat,mkdtemp,rm} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {parseVideoPackage,renderFile} from './render-video.mjs';
+export const voices=['en','fr','es','de','hi','bn','sw','tr','zh'];// only codes supported by local eSpeak installation; Arabic/Urdu require supplied WAV or another approved engine
+function invoke(exe,args,options={}){const r=spawnSync(exe,args,{encoding:'utf8',maxBuffer:1024*1024,timeout:90000,windowsHide:true,...options});if(r.error||r.status!==0)throw Error(`${exe} failed: ${r.error?.message??String(r.stderr).slice(0,300)}`);return r.stdout;}
+export function speechPlan(raw,voice){if(!voices.includes(voice))throw Error('UNSUPPORTED_OFFLINE_VOICE');const plan=parseVideoPackage(raw);return raw.scenes.map((s,i)=>{if(typeof s.narration!=='string'||s.narration.length>2000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(s.narration))throw Error('INVALID_NARRATION');return {index:i,duration:plan.scenes[i].duration,text:s.narration.trim()};});}
+export async function renderNarrated(input,output,voice='en'){
+ const source=resolve(input);const file=await stat(source);if(!file.isFile()||file.size>100*1024*1024)throw Error('VIDEO_PACKAGE_LIMIT');const raw=JSON.parse(await readFile(source,'utf8'));const scenes=speechPlan(raw,voice);const dir=await mkdtemp(join(tmpdir(),'tidcs-speech-'));
+ try{const args=['-nostdin','-hide_banner','-loglevel','error','-n'];const filters=[];const labels=[];for(const s of scenes){const wav=join(dir,`voice-${s.index}.wav`);if(s.text){invoke('espeak',['-v',voice,'-s','150','-w',wav,'--stdin'],{input:s.text});const length=Number(invoke('ffprobe',['-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',wav]).trim());if(!Number.isFinite(length)||length<=0||length>s.duration+0.005)throw Error(`Scene ${s.index+1}: narration exceeds scene duration. Lengthen scene or shorten narration.`);args.push('-i',wav);}else args.push('-f','lavfi','-t',String(s.duration),'-i','anullsrc=r=48000:cl=mono');filters.push(`[${s.index}:a]aformat=sample_fmts=s16:sample_rates=48000:channel_layouts=mono,apad,atrim=duration=${s.duration},asetpts=PTS-STARTPTS[a${s.index}]`);labels.push(`[a${s.index}]`);}
+ const track=join(dir,'narration.wav');filters.push(`${labels.join('')}concat=n=${labels.length}:v=0:a=1[out]`);invoke('ffmpeg',[...args,'-filter_complex',filters.join(';'),'-map','[out]','-c:a','pcm_s16le',track]);return {...await renderFile(source,output,track),voice,syntheticSpeech:true,publicationBlocked:true};}finally{await rm(dir,{recursive:true,force:true});}
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{const [input,output,voice='en',...rest]=process.argv.slice(2);if(!input||!output||rest.length)throw Error('Usage: node scripts/render-narrated-video.mjs frames.json output.mp4 [en|fr|es|de|hi|bn|sw|tr|zh]');console.log(JSON.stringify(await renderNarrated(input,output,voice),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}

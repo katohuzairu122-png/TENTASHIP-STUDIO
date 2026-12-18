@@ -1,0 +1,10 @@
+RC3H1-C — Gateway denial response fix candidate (retry06)
+Stop original isolated host processes. Do not reset or drop any database.
+Extract into NEW directory D:/TIDCS-RC3H1C-STUDIO-DENIAL-FIX.
+
+cd /d/TIDCS-RC3H1C-STUDIO-DENIAL-FIX/TENTASHIP-TIDCS
+node scripts/verify-rc3h1c-package.mjs
+node scripts/recover-rc3h1c-studio-interruption.mjs 'D:/TIDCS-HOST-RC3' --restore-stopped-isolated-host
+bash scripts/run-rc3h1c-studio.sh
+
+Uses exact empty isolated database tidcs_rc3h1c_studio_retry06 only; preserves retry05 and older databases. Gateway returns sanitized denial without waiting for upstream body cancellation; exact browser JSON 404 and backend foreign identity/asset evidence remain mandatory. No automatic retry, production or publication authorization. If recovery detects unknown retained bytes, stop and preserve evidence. Return output including H1C_FOREIGN_TRANSPORT and final supervisor result.

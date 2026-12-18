@@ -1,0 +1,8 @@
+TENTASHIP TIDCS — RC3DE.3 local campaign workspace
+Run only after successful RC3DE2 acceptance against the existing exact loopback rehearsal database.
+From extracted TENTASHIP-TIDCS:
+  node --experimental-strip-types --test tests/rc3de-campaign-library.test.mjs
+  node scripts/prepare-rc3de3.mjs "D:/TIDCS-HOST-RC3"
+  bash scripts/run-rc3de3-local.sh
+The overlay is idempotent and preserves the 177 applied migrations and prior source backups. Five changed/new files, 40 total host source hashes, 41 browser assets. No migration or external cloud action.
+Browser harness exercises real built Next routes, Hono project/campaign subrouters, signed JWT, local PostgreSQL, with three read adapters for auth/me, businesses, access/me. Creates synthetic actors/projects/campaigns in the existing DE rehearsal database. No deletion or reset. Asset custody is disabled in this campaign rehearsal (previous RC3C acceptance retained). Publication and automatic execution are prohibited. The UI readiness display is advisory; the authoritative API rechecks project and catalogue evidence before recording a schedule intention. No independent approval or trusted executor exists. Actual host compilation and 17 browser checks remain unverified until the owner runs the harness.

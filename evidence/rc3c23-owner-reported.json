@@ -1,0 +1,21 @@
+{
+  "scope": "Owner-reported terminal evidence, not independently repeated",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "status": "PASS",
+  "apiTypecheck": "PASS",
+  "migrationDrift": "PASS",
+  "applied": 176,
+  "last": "0175_tidcs_private_assets",
+  "migrationSha256": "3d524d1f2f8c49f2fc70ac2039d1bf677c17d234b9e3ca5cf1ada8365ebc66d6",
+  "apiIntegrationTests": 11,
+  "r2Mode": "LOCAL_MINIFLARE_R2_BINDING_ONLY",
+  "r2Checks": [
+    "conditional create",
+    "no overwrite",
+    "metadata",
+    "bytes",
+    "missing key"
+  ],
+  "publicationBlocked": true,
+  "releaseReady": false
+}

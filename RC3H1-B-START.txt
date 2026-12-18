@@ -1,0 +1,6 @@
+TENTASHIP TIDCS — RC3H1-B (native narration and local encrypted custody)
+Extract into new D:/TIDCS-RC3H1-B folder.
+cd /d/TIDCS-RC3H1-B/TENTASHIP-TIDCS
+bash scripts/run-rc3h1b-local.sh
+Optional engine argument: espeak (only if installed). Default Windows SAPI.
+First application validates H1-A, preserves FG5DB, applies exact 3-file local web overlay, rebuilds web and runs combined browser acceptance. 180 migrations unchanged. No production, provider calls or publishing. See docs/RC3H1-B-NATIVE-NARRATION.md.

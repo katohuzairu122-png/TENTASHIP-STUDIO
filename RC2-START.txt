@@ -1,0 +1,17 @@
+TENTASHIP TIDCS v1.0.0-RC2 — LOCAL FULL-STUDIO INTEGRATION INCREMENT
+
+1. Preserve RC1 and the existing clean host baseline. Back up local compositions via Project Library. Extract this archive to D:\TIDCS-RC2 (do not overwrite RC1).
+2. Stop the previous preview with Ctrl+C; launch the new standalone preview from Git Bash:
+   cd /d/TIDCS-RC2/TENTASHIP-TIDCS && node preview/server.mjs
+   Open http://127.0.0.1:4173 (Ctrl+F5). Same standalone browser storage origin.
+3. In a separate Git Bash terminal, create a NEW local integrated host:
+   cd /d/TIDCS-RC2/TENTASHIP-TIDCS && node scripts/rehearse-rc2.mjs "D:/TIDCS-HOST-BASELINE" "D:/TIDCS-HOST-RC2"
+   Destination must not exist. Do not overwrite or rerun into a partially created copy.
+4. Install and build the web application (existing frozen dependencies; no deployment):
+   cd /d/TIDCS-HOST-RC2 && pnpm install --frozen-lockfile --prefer-offline && pnpm --filter @echo-grid-feedback/web run typecheck && pnpm exec eslint apps/web/src/app/platform/network-moderation/publishing/tidcs && pnpm --filter @echo-grid-feedback/web run build
+5. Run synthetic local browser acceptance (automatically starts the compiled web host and synthetic API on loopback):
+   cd /d/TIDCS-RC2/TENTASHIP-TIDCS && node scripts/tidcs-rc2-browser.mjs "D:/TIDCS-HOST-RC2"
+   If a Playwright browser is unavailable, install it from the new host using pnpm --filter @echo-grid-feedback/web exec playwright install chromium. No live login, production API, or real publication.
+6. Send the build and browser output. Separate host-database rehearsal instructions are in docs/RC2-INTEGRATION.md; do not use the production database.
+
+Important: the full host studio is a LOCAL concept workspace, not production persistence. The flags TIDCS_DRAFT_HANDOFF_WEB_ENABLED and TIDCS_STUDIO_WEB_ENABLED remain unset/false outside the synthetic rehearsal. The route also checks a loopback Host header. Do not enable a remote service. The user-specific browser namespace is not a security boundary on a shared device. Use synthetic content only. No staging deployment, remote pushes, pull requests or shared migrations.

@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {videoTimeline,segmentAt} from '../dist/11-production/video-timeline.js';
+import {presets,makeFamilyComposition} from '../dist/03-design/families.js';
+import {proposedProducts} from '../dist/02-catalogue/products.js';import {templates} from '../dist/03-design/templates.js';
+import {applyPalette} from '../dist/03-design/composition.js';import {evidenceIssues} from '../dist/04-policy/governance.js';
+const doc=makeFamilyComposition(proposedProducts[0],templates[0],'lifestyle');const scene=(id,duration)=>({id,title:id,duration,narration:'',visual:'',doc});
+test('video timeline follows captured scene durations exactly',()=>{const t=videoTimeline([scene('a',2),scene('b',3)]);assert.equal(t.totalMs,5000);assert.deepEqual(t.segments,[{id:'a',start:0,end:2000},{id:'b',start:2000,end:5000}]);assert.equal(segmentAt(t.segments,1999),0);assert.equal(segmentAt(t.segments,2000),1);assert.equal(segmentAt(t.segments,5000),-1);});
+test('video rejects missing frames, duplicate ids, invalid durations, oversized runs',()=>{for(const scenes of [[],[{...scene('a',1),doc:undefined}],[scene('a',2),scene('a',1)],[scene('a',0)],[scene('a',90),scene('b',31)]])assert.throws(()=>videoTimeline(scenes));});
+test('host palette matches inspected workspace tokens without altering prior designs',()=>{assert.equal(presets['host-dark'].accent,'#25e9b0');assert.equal(presets['host-light'].accent,'#047857');const next=applyPalette(doc,presets['host-dark']);assert.equal(next.palette.base,'#031824');assert.notEqual(doc.palette.base,next.palette.base);});
+test('bundled vector preserves repository geometry and colours',()=>{const svg=readFileSync(new URL('../preview/brand/mark.svg',import.meta.url),'utf8');assert.match(svg,/M20 5C11\.716 5 5 10\.82 5 18/);assert.match(svg,/#06b6d4/);assert.match(svg,/#10b981/);assert.equal((svg.match(/<circle/g)||[]).length,5);});
+test('candidate SQL rejects null JSON identity comparisons by explicit true checks',()=>{const sql=readFileSync(new URL('../integration/candidates/UNNUMBERED-preparation-schema.sql',import.meta.url),'utf8');assert.equal((sql.match(/IS TRUE/g)||[]).length,8);});
+test('malformed asset list is rejected instead of throwing property access error',()=>{const x={assets:[null]};assert.ok(evidenceIssues(x).includes('ASSETS_NOT_APPROVED'));});
+test('video renderer always includes immutable concept notice and uses no audio capture',()=>{const s=readFileSync(new URL('../preview/video.mjs',import.meta.url),'utf8');assert.match(s,/LOCAL CONCEPT · NOT APPROVED FOR PUBLICATION/);assert.doesNotMatch(s,/getUserMedia/);});

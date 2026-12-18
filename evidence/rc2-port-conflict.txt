@@ -1,0 +1,1 @@
+PASS: occupied preview port returns clear stop-previous-server message and nonzero exit.

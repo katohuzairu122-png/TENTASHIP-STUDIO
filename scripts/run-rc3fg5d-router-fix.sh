@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Execute in Git Bash for FG5D-A router assembly repair and browser-only revalidation. Preserve original env files even on failure.
+set -euo pipefail
+shopt -s nullglob
+ROOT=/d/TIDCS-HOST-RC3
+PKG="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -d "$ROOT/apps/web" ]
+HOLD="$(mktemp -d /d/TIDCS-RC3FG5D-ENV-HOLD.XXXXXXXX)"
+ORIGINALS=(); BACKUPS=()
+restore_env(){
+ for i in "${!ORIGINALS[@]}"; do
+  if [ -e "${ORIGINALS[$i]}" ]; then echo "RESTORE CONFLICT: ${ORIGINALS[$i]}; original backup: ${BACKUPS[$i]}" >&2
+  elif mv "${BACKUPS[$i]}" "${ORIGINALS[$i]}"; then echo "RESTORED: ${ORIGINALS[$i]}"
+  else echo "Backup preserved: ${BACKUPS[$i]}" >&2; fi
+ done
+ rmdir "$HOLD" 2>/dev/null || true
+}
+trap restore_env EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+for DIR in "$ROOT" "$ROOT/apps/api" "$ROOT/apps/web"; do
+ for FILE in "$DIR"/.env "$DIR"/.env.* "$DIR"/.dev.vars "$DIR"/.dev.vars.*; do
+  case "$FILE" in *example|*sample|*template) continue;; esac
+  [ -f "$FILE" ] || continue
+  BACKUP="$HOLD/${#ORIGINALS[@]}"; mv "$FILE" "$BACKUP"; ORIGINALS+=("$FILE"); BACKUPS+=("$BACKUP"); echo "ISOLATED: $FILE"
+ done
+done
+# Exact local host and NEW disposable database only. Inherited credentials are removed.
+(
+ for name in $(compgen -e); do
+  case "$name" in PATH|PATHEXT|SYSTEMROOT|SystemRoot|WINDIR|windir|SYSTEMDRIVE|SystemDrive|COMSPEC|ComSpec|TEMP|TMP|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|PROGRAMFILES|ProgramFiles|PROGRAMDATA|HOMEDRIVE|HOMEPATH|MSYSTEM|MSYS|SHELL|USERNAME|TERM|LANG|LC_ALL|PNPM_HOME|PWD|OLDPWD|SHLVL|_) ;; *) unset "$name";; esac
+ done
+ cd "$PKG"
+ node --experimental-strip-types --test tests/rc3fg5d.test.mjs tests/rc3fg5d-copy-fixture.test.mjs tests/rc3fg5d-router.test.mjs
+ # Source and migration verification is performed by the host check. Reuse the successful Next build.
+ [ -f "$ROOT/apps/web/.next/BUILD_ID" ]
+ docker start tidcs-rc1-postgres
+ [ "$(docker port tidcs-rc1-postgres 5432/tcp | tr -d '\r')" = '127.0.0.1:55432' ]
+ DB=tidcs_rc3fg5c2_rehearsal
+ [ "$(docker exec tidcs-rc1-postgres psql -U tidcs -d postgres -Atc "select 1 from pg_database where datname='tidcs_rc3fg5c2_rehearsal'" | tr -d '\r')" = 1 ]
+ export TIDCS_DB_PASSWORD="$(docker exec tidcs-rc1-postgres printenv POSTGRES_PASSWORD | tr -d '\r')"
+ export TIDCS_ALLOW_RC3FG5C2_DB_REHEARSAL=yes
+ export TIDCS_RC3FG5C2_DB_URL="postgresql://tidcs:$(node -p 'encodeURIComponent(process.env.TIDCS_DB_PASSWORD)')@127.0.0.1:55432/$DB"
+ unset TIDCS_DB_PASSWORD DATABASE_URL NODE_OPTIONS
+ PYTHON_EXE="/d/TIDCS-RC3FG4/TENTASHIP-TIDCS/.venv-portable/Scripts/python.exe"
+ [ -f "$PYTHON_EXE" ]
+ "$PYTHON_EXE" -c "import PIL; print('Pillow:', PIL.__version__)"
+ export TIDCS_PYTHON="$(cygpath -w "$PYTHON_EXE")"
+ node scripts/rc3fg5d-host-check.mjs 'D:/TIDCS-HOST-RC3'
+)

@@ -1,0 +1,35 @@
+{
+  "seconds": 6,
+  "output": "/mnt/data/tidcs-v092-build/TENTASHIP-TIDCS/evidence/v0.9.2-spoken-fixture.mp4",
+  "narrated": true,
+  "voice": "en",
+  "syntheticSpeech": true,
+  "publicationBlocked": true
+}
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "duration": "6.000000",
+            "nb_frames": "144"
+        },
+        {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "duration": "6.000000",
+            "nb_frames": "283"
+        }
+    ],
+    "format": {
+        "duration": "6.000000"
+    }
+}

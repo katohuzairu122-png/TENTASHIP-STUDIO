@@ -1,0 +1,7 @@
+# RC3H1-C — isolated Studio database retry03
+
+Owner host evidence, 17 December 2026: original build restored and failed candidate preserved; no unresolved native overlay or build backup; package 547 hashes; 437/437 tests; H1B verification and prior numbered acceptance receipt passed. The isolated database guard rejected retry02 with `New H1C Studio database must be empty` before migration replay in this attempt. The exact contents of retry02 have not been examined. Do not delete or modify that database.
+
+This candidate advances the exact database allowlist from retry02 to retry03 in the shell runner, host URL gate and temporary API route substitution. It adds a separate read-only emptiness probe in the runner (psql ignores startup configuration and stops on SQL errors). The original independent host database check remains intact. Existing empty retry03 may be used; populated retry03 must block. All previous database identities are rejected by the Studio host gate. No migration, application implementation, CSP, accepted overlay or browser journey has changed. Historical recovery documentation describes the previous packages, not the current database identity.
+
+Validation: 439/439 cumulative automated tests on Linux with Node 22.16.0, including two new focused database identity/order regression tests. Bash syntax passed. Windows/PostgreSQL replay and native browser playback are not verified by these tests. No production, publication, provider activation or Group 07B work.

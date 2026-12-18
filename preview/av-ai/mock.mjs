@@ -1,0 +1,17 @@
+import {MockGenerationCoordinator} from '../../dist/11-production/ai-generation-job.js';
+import {makeBrief} from '../../dist/11-production/ai-generation-contract.js';
+const $=id=>document.getElementById(id);
+const fixture=Object.freeze({actorId:'synthetic-author',scopeId:'synthetic-scope',projectId:'synthetic-project',projectRevision:1,compositionDigest:'a'.repeat(64),active:true,author:true,synthetic:true,impersonating:false});
+const c=new MockGenerationCoordinator(()=>fixture);let q=null,j=null,busy=false,url=null;
+function clearPreview(){if(url){URL.revokeObjectURL(url);url=null;}$('result-img').hidden=true;$('result-img').removeAttribute('src');$('result-text').textContent='';$('result-digest').textContent='—';}
+function update(){const enabled=c.describe().mode==='mock';$('enable').disabled=busy;$('cap').disabled=busy||!!q||!!j;$('quote').disabled=busy||!enabled||!!q||!!j;$('consent').disabled=busy||!enabled||!q||!!j;$('reserve').disabled=busy||!enabled||!q||!!j||!$('consent').checked;$('dispatch').disabled=busy||!enabled||j?.state!=='reserved';$('fault').disabled=busy||j?.state!=='reserved';$('cancel').disabled=busy||j?.state!=='reserved';$('reconcile').disabled=busy||j?.state!=='outcome-unknown';$('reset').disabled=busy||(!q&&!j)||['reserved','dispatching','outcome-unknown'].includes(j?.state);$('job-state').textContent=j?.state??'—';$('accounting').textContent=j?.accounting??'—';}
+async function action(fn){if(busy)return;busy=true;update();try{await fn();}catch(e){$('status').textContent=/^[A-Z_]+$/.test(e?.message??'')?e.message:'MOCK_ACTION_FAILED';}finally{busy=false;update();}}
+$('enable').addEventListener('change',()=>action(()=>{c.setMockEnabled($('enable').checked);clearPreview();if(j)j=c.inspect(j.id);$('status').textContent=$('enable').checked?'Mock mode enabled. External generation remains disabled.':'Disabled; no new mock work.';}));
+$('quote').addEventListener('click',()=>action(async()=>{q=await c.quote(makeBrief($('cap').value));$('quote-details').textContent=`USD 0.00 maximum · ${q.disclosure} · expires in 60 seconds`; $('status').textContent='Quote prepared; approval required.';}));
+$('consent').addEventListener('change',update);
+$('reserve').addEventListener('click',()=>action(()=>{j=c.reserve(q.id,q.requestDigest,$('consent').checked);$('status').textContent='Mock attempt reserved. Dispatch requires a separate action.';}));
+$('dispatch').addEventListener('click',()=>action(async()=>{j=await c.dispatch(j.id,j.version,$('fault').value);$('status').textContent=`Mock outcome: ${j.state}. No external call made.`;if(j.state==='quarantined'){const r=c.preview(j.id);$('result-digest').textContent=r.sha256;if(r.mime==='image/png'){url=URL.createObjectURL(new Blob([r.bytes],{type:r.mime}));$('result-img').src=url;$('result-img').hidden=false;}else $('result-text').textContent=new TextDecoder().decode(r.bytes);}}));
+$('cancel').addEventListener('click',()=>action(()=>{j=c.cancel(j.id,j.version);$('status').textContent='Mock reservation cancelled.';}));
+$('reconcile').addEventListener('click',()=>action(async()=>{j=await c.reconcile(j.id,j.version);$('status').textContent='Synthetic outcome reconciled; no second dispatch.';}));
+$('reset').addEventListener('click',()=>action(()=>{clearPreview();q=null;j=null;$('consent').checked=false;$('quote-details').textContent='No quote prepared.';$('status').textContent='Select a new synthetic request.';}));
+window.addEventListener('pagehide',clearPreview);update();

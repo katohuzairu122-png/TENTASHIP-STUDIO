@@ -1,0 +1,37 @@
+RC3FG.2 — durable translation submissions and independent copy review
+Precondition: accepted RC3DE3 overlay and RC3FG1 receipt. PSC-01 local only.
+Run in Git Bash. The host remains D:/TIDCS-HOST-RC3. Existing databases untouched.
+
+(
+set -e
+ZIP="/d/TIDCS-RC3FG2.zip"
+[ -f "$ZIP" ] || ZIP="$HOME/Downloads/TIDCS-RC3FG2.zip"
+unzip -tq "$ZIP"
+mkdir -p /d/TIDCS-RC3FG2
+unzip -nq "$ZIP" -d /d/TIDCS-RC3FG2
+cd /d/TIDCS-RC3FG2/TENTASHIP-TIDCS
+node --experimental-strip-types --test tests/rc3fg-bridge.test.mjs tests/rc3fg2-copy-review.test.mjs
+node scripts/prepare-rc3fg2.mjs "D:/TIDCS-HOST-RC3"
+cd /d/TIDCS-HOST-RC3
+pnpm --filter @echo-grid-feedback/api run typecheck
+cd /d/TIDCS-RC3FG2/TENTASHIP-TIDCS
+node scripts/rc3fg2-db.mjs generate "D:/TIDCS-HOST-RC3"
+cd /d/TIDCS-HOST-RC3
+pnpm --filter @echo-grid-feedback/api run db:check
+docker start tidcs-rc1-postgres
+[ "$(docker port tidcs-rc1-postgres 5432/tcp | tr -d '\r')" = "127.0.0.1:55432" ]
+if [ "$(docker exec tidcs-rc1-postgres psql -U tidcs -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='tidcs_rc3fg_rehearsal'" | tr -d '\r[:space:]')" != "1" ]; then
+  docker exec tidcs-rc1-postgres createdb -U tidcs tidcs_rc3fg_rehearsal
+fi
+export TIDCS_DB_PASSWORD="$(docker exec tidcs-rc1-postgres printenv POSTGRES_PASSWORD | tr -d '\r')"
+export TIDCS_ALLOW_RC3FG_DB_REHEARSAL=yes
+export TIDCS_RC3FG_DB_URL="postgresql://tidcs:$(node -p 'encodeURIComponent(process.env.TIDCS_DB_PASSWORD)')@127.0.0.1:55432/tidcs_rc3fg_rehearsal"
+unset TIDCS_DB_PASSWORD NODE_OPTIONS
+export DATABASE_URL="$TIDCS_RC3FG_DB_URL"
+cd /d/TIDCS-RC3FG2/TENTASHIP-TIDCS
+node scripts/rc3fg2-db.mjs rehearse "D:/TIDCS-HOST-RC3"
+cd /d/TIDCS-HOST-RC3
+pnpm --filter @echo-grid-feedback/api exec vitest run --config vitest.integration.config.ts test/integration/tidcs-copy-review.integration.test.ts
+)
+
+Local standalone tests: 262/262 passed; TypeScript standalone compile and host source syntax passed. Host compile and 9 real integration tests not run here. Expected migration 0177_tidcs_copy_review, 178 total. Actual publisher still accepts only en/fr/es/ar. No actual provider, official attachment or publication enabled. No web build or dependency installation needed. Stop if a gate fails; do not overwrite accepted manifests or bypass hash checks.

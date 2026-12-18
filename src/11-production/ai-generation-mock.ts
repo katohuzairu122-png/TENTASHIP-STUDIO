@@ -1,0 +1,8 @@
+import {sha256} from './narration.js';
+import {fail} from './av-timeline.js';
+import {capabilities,type Capability} from './ai-generation-contract.js';
+const png='iVBORw0KGgoAAAANSUhEUgAAAGAAAABACAIAAABqVuVZAAABSklEQVR4nO3bwUkDYRBA4Y1YgYUEhFzTkR0IHgQ7sKMUELAiD4E9GN2XnX/izsB7x+hO3I/5A0lw93Q4TvZ3D1v/AdUTCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIelx7wfPHS9Zzn18/s0bdLzcIWr1BpTq9768fPL59JT5FS6BfXa5/miLV74gt68R+c6FOGxS44cslI6vUZoNG1mHk2h5A44clPKEH0IY1AEp5rQ3PqQ6UpROeVh1o8wSCSgPlnq/YzNJAFRIIEggSCBIIEggqDZT72WBsZmmgCgkEVQfKPWWBadWBpjyj2JwGQNvWA2h8icITegBNY0Yj13b62udyn6s+rxhfvTYbNHf7Pae8unfaoLn5zv1uHrrHe5Ef9Tti/9zOf6hbzg2CBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIK+AbBQPyBZvjUZAAAAAElFTkSuQmCC';
+const text='Synthetic creative suggestion: use two abstract shapes. No product or policy claims.';
+export function fixedFixture(capability:Capability){if(!capabilities.includes(capability))fail('CAPABILITY_DENIED');return capability==='text.creative-brief.v1'?{mime:'text/plain' as const,bytes:new TextEncoder().encode(text)}:{mime:'image/png' as const,bytes:Uint8Array.from(atob(png),c=>c.charCodeAt(0))};}
+/** Exact fixture allowlist, not a general-purpose image decoder or moderation service. */
+export async function verifyFixture(capability:Capability,mime:unknown,bytes:unknown){const expected=fixedFixture(capability);if(mime!==expected.mime||!(bytes instanceof Uint8Array)||bytes.byteLength!==expected.bytes.byteLength||bytes.byteLength>3*1024*1024)fail('RESULT_UNTRUSTED');const copy=new Uint8Array(bytes);const sha=await sha256(copy);if(sha!==await sha256(expected.bytes))fail('RESULT_UNTRUSTED');return {mime:expected.mime,bytes:copy,sha256:sha};}

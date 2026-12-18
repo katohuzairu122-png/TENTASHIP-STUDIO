@@ -1,0 +1,12 @@
+# RC3FG.5A — Exact-draft preparation and locale persistence candidate
+
+## Delivered
+- `src/09-integration/attachment-preparation.ts`: trusted server-side adapter with explicit revision and content digest binding; bounded custody read; full metadata/byte verification; repeat live scope, registry and authority checks around MEDIA preflight. Only diagnostic metadata leaves this adapter. No authority or public delivery.
+- `tests/rc3fg5-attachment-preparation.test.mjs`: eight tests for success, stale/foreign scopes, revoked roles, malformed custody, missing/tampered objects, wrong preflight results, and scope changes during reads/preflight.
+- `scripts/rc3fg5-rehearse.mjs`: actual host compatibility gate. Validates the owner-reported FG4 receipt, all 48 FG3 host files, ten additional pinned host module blobs, exact 178-migration ledger and local DB identity. Uses actual registry/authority/ownDraft, real preflight, actual existing OfficialAttachmentService, local Python raster binding and nonpersistent local Miniflare R2. Synthetic actor/project/official draft/custody records are rolled back. The deliberately unavailable visual provider must stop attachment creation before any official reservation. Clone actual revision table in pg_temp and test the proposed widened locale constraint with all 12 locales and an unsupported locale. The public constraint and all accepted migrations remain unchanged.
+
+## Limits and next gates
+This does not mount a new API or modify authoritative publisher contracts. No actual attachment transaction succeeds; no provider is authorized. The database test covers a CHECK on a clone, not triggers, tenant scope or production migration behavior. The next authoritative publisher extension must preserve business/customer locale gates, add independently screened official locale support, extend the web/importer/API contract and test all original publication guards. Nine languages lack lexicon coverage; no automatic PASS. A successful official attachment requires approved real scanner and visual provider evidence, exact locked source/destination scope at reservation, and existing MEDIA storage, quota, cancellation and recovery. Review authorization and immutable records remain provisional. No scheduling executor.
+
+## Validation
+283 standalone Node tests pass (275 previous + 8 new); TypeScript build and harness syntax pass. Actual local host/SQL/R2 acceptance requires owner execution. No access to the user's local Docker database in the build environment.

@@ -1,0 +1,6 @@
+Standalone TypeScript build: PASS (tsc 5.8.3).
+Full standalone tests: 270/270 PASS (Node 22.16.0 --experimental-strip-types).
+New workspace tests: 8/8 PASS; exact previous bundle, route and contract SHA-256 reconstructed.
+Gateway policy strict TypeScript: PASS. Overlay/browser/client syntax and shell syntax: PASS.
+Host compilation, actual browser, and DB rechecks: NOT RUN in package build; owner execution required.
+New overlay: 3 modified files, 2 new files, 42 browser assets, no migration.

@@ -1,0 +1,283 @@
+{
+  "gate": "RC3FG3-BROWSER",
+  "mode": "LOCAL_NEXT_REAL_PROJECT_AND_COPY_REVIEW_ROUTERS_POSTGRESQL_READ_ADAPTERS",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "publicationBlocked": true,
+  "releaseReady": false,
+  "results": [
+    {
+      "name": "authorized studio and same-origin gateway load",
+      "result": "PASS"
+    },
+    {
+      "name": "create a server concept through browser and real SQL",
+      "result": "PASS"
+    },
+    {
+      "name": "reload and recover the server project in a second tab",
+      "result": "PASS"
+    },
+    {
+      "name": "save explicit revision and reject stale concurrent edit",
+      "result": "PASS"
+    },
+    {
+      "name": "history recovery appends a revision instead of overwriting history",
+      "result": "PASS"
+    },
+    {
+      "name": "cancelled open retains unsaved local design",
+      "result": "PASS"
+    },
+    {
+      "name": "different administrator sees no projects and cannot read the other author",
+      "result": "PASS"
+    },
+    {
+      "name": "stale account scope, unauthorized path and cross-site headers are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "current role revocation denies an already-open studio",
+      "result": "PASS"
+    },
+    {
+      "name": "database head, preserved historical contents and transactional audit match expected writes",
+      "result": "PASS"
+    },
+    {
+      "name": "copy panel reads saved project and twelve explicit language options",
+      "result": "PASS"
+    },
+    {
+      "name": "author submits copy bound to real project and assigned reviewer",
+      "result": "PASS"
+    },
+    {
+      "name": "author cannot review own copy or export before review",
+      "result": "PASS"
+    },
+    {
+      "name": "assigned reviewer compares original and translated copy and records independent review",
+      "result": "PASS"
+    },
+    {
+      "name": "reviewed four-language copy exports text only via existing MEDIA contract",
+      "result": "PASS"
+    },
+    {
+      "name": "additional language can be reviewed but cannot enter unsupported publisher locale",
+      "result": "PASS"
+    },
+    {
+      "name": "foreign actor, cross-site, stale scope, revoked reviewer and publication denied",
+      "result": "PASS"
+    },
+    {
+      "name": "changed project head invalidates reviewed handoff; exact audit and no publication",
+      "result": "PASS"
+    }
+  ],
+  "hostFiles": [
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx",
+      "sha256": "6c12dcd019e906902c8b725b0e5639c418350c8e237d06b292977371cb302f3f"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/page.tsx",
+      "sha256": "b8c7db8e8c5b02a38eb6b4e251fe34a2c3bc7a1935584c885e1ba726e371e143"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs-draft-handoff.ts",
+      "sha256": "75255a28138c02b0dd84f8ad23127490c2617912f9f371ceac00d6d0e81884a6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-response.ts",
+      "sha256": "a0afb7c8fd97784fe09fe5d9ecbdff5db2a0d643867e219a2a8c9887e5f4fb32"
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "sha256": "e0a70dc78028762843275974d66c4df632fe0a5c05a2ec3860b69bf951a9a886"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-projects.ts",
+      "sha256": "c7bc6727b2352496a872fb0ea19b522f84656ec620063d51cc6c3cd03b6bcb4b"
+    },
+    {
+      "path": "apps/api/src/tidcs/projects.routes.ts",
+      "sha256": "3ebab7229f6e3e0cc7cd9788e4d7da13eee7fa83630631ef35e77169111ff9fd"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-projects.integration.test.ts",
+      "sha256": "6fb08a6467458fd3cd7a4518e8899ae5736a4e61930e4a510cea301e812a92b6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/projects-api/[[...parts]]/route.ts",
+      "sha256": "930f7898b733bd34d4e420a74895baced68dcfb7a1c612e26e1bdc6d466986a9"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/projects-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "af42364584b3d826dce255e7e40438893ffc387808648ee4ca3e971d9c81bf67"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-private-assets.ts",
+      "sha256": "e66edc2437feb7dc96dd59314a9bfa3789f4519945036dcd14eb828e7dfafb6c"
+    },
+    {
+      "path": "apps/api/src/tidcs/assets.routes.ts",
+      "sha256": "d2c464eb5d65343ff4d07e9ea00ea059b96ff29dd52f072f35f85df16a431276"
+    },
+    {
+      "path": "apps/api/src/tidcs/registry.ts",
+      "sha256": "921ec4a664080d740c8320fe8b8c0b7399e14e2146494fdb40543ebceb62fc33"
+    },
+    {
+      "path": "apps/api/src/tidcs/private-media-custody.ts",
+      "sha256": "0e287c2373ede0a6e0c417f199880db76001d77274fa44d7bd5b3b9a996f6ba7"
+    },
+    {
+      "path": "apps/api/src/tidcs/asset-contract.ts",
+      "sha256": "576dcd3b8da9c2758b27125a35632f4d5df93aa869396a46b9dab279b6cbdc0e"
+    },
+    {
+      "path": "apps/api/src/tidcs/r2-adapter.ts",
+      "sha256": "c0f72e9462ccc61e0cb9d0cd7582866d45aee449d0a5c3d8f1bd56d66b71154c"
+    },
+    {
+      "path": "apps/api/src/tidcs/preflight-adapter.ts",
+      "sha256": "bfdae339e92012c20e1cb4edff15127f22d4992a5c34d76cd7dd2517655d393b"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-assets.integration.test.ts",
+      "sha256": "0fe119410972b095db2ac9f735d0f773a6e0c8b1aa2268b642d2866645905149"
+    },
+    {
+      "path": "apps/api/src/index.ts",
+      "sha256": "6aa4f45ffbe3d4db99888abdb45f87768d192862dbccf7edb5fc7fab88e35e5a"
+    },
+    {
+      "path": "apps/api/src/config/env.ts",
+      "sha256": "82c0c911ee6bee0b89411f539013b7ff77acf93fdef93c602c9c4a277f179ddd"
+    },
+    {
+      "path": "apps/api/src/db/schema/index.ts",
+      "sha256": "3b907801aaa76e3c6406853c423b78efeb5fe0941b545fc1acf9f2fb6ccdd81f"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-bundle.ts",
+      "sha256": "6001613343ebd840b3652a299b60c3a1f2fcc99be963ccae46d6ea1bbe4d6403"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/route.ts",
+      "sha256": "d4a19866fe31175bde82a4f0e9e05efc89009186ef0c089f4bd71d4b5b587529"
+    },
+    {
+      "path": "apps/api/src/tidcs/project-contract.ts",
+      "sha256": "6494f4661da319a8eaf93e74a6464a8286da185dc47d40dbb38d66a894a8b85f"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/page.tsx",
+      "sha256": "df6b922177f2d6dd0daa480627542cc399f82fb7f9dffedc2838b818b3bf0a68"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/assets-api/[[...parts]]/route.ts",
+      "sha256": "ae1d0a8f3a7d5866ca5a996551eccaf80dbe10e20e1e6dc91a1c4b76648ccef0"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/assets-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "ae9155a11a4e2af1fdb9eb4398bd75b885d7594c8831d2e5739ac3a2469f8470"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-campaign-intents.ts",
+      "sha256": "b6c850d3513baaf27653b54bd8cd971668d87a28c61e490d9a99a248e814324f"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaigns.routes.ts",
+      "sha256": "8f823e6b45afe96d0ff934336ddaaa62f4aea4d6bf96158534b4cf593caf9c4b"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-campaigns.integration.test.ts",
+      "sha256": "73edd0064cd3b838e29137509913c5f4dd3f396f70c198e3980687f931ef58fc"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/01-identity/brand.ts",
+      "sha256": "5941ac8db61eca602121690250c541178a61557783093d6a4d2d71efa7c47f71"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/02-catalogue/products.ts",
+      "sha256": "9201446ae7a0a181a49ae2c3a65f44b3b244e54742d7d3cc56b87c52dbd3a6a2"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/04-policy/governance.ts",
+      "sha256": "6b34182db5aab89cdac243414b8a065a48e3563700e242d09a920333b8ab9ea6"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/08-persistence/sql.ts",
+      "sha256": "de745c33995d0a60f5549ef286dac68cc569ad64d8cac7c124637a0541eafc90"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/08-persistence/campaign-intents.ts",
+      "sha256": "d7153e9e35bbab8a3d0512ad2869b4c013da2c18198e05aaa316a9d89ba0b51c"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/09-integration/host-catalogue.ts",
+      "sha256": "badc285d7d7613c1dea6642c420c12b2a225216d4339821d906f15377c7a9687"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/09-integration/campaign-api-contract.ts",
+      "sha256": "07dc6ca3ec44c93f7b6e5427ca58fe20919d08456d75e633b70b581d0cd700e5"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/05-campaign/planning.ts",
+      "sha256": "6910e17919ac52eac268d7c761e49469f2334985aab377f4455d94775b65d1c8"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/campaigns-api/[[...parts]]/route.ts",
+      "sha256": "9dbd094aa40cb22d1b9e328d5f3611bb5e223decd9b6caa3527be9cdef2f7da9"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/campaigns-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "f2231f8c016a58750eb3fabc827c1247a2d7c4cc0a17adacee5d67c62a694678"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-copy-review.ts",
+      "sha256": "6d8a612a5fe340b67a6a58376f959189ae083b493dd76cfdf8638bfd3e60422c"
+    },
+    {
+      "path": "apps/api/src/tidcs/copy-review.routes.ts",
+      "sha256": "2a7a61da70f5d4fd5864f824011e568e3bfef4cebcfd71766ec1d8d98efa9fdb"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-copy-review.integration.test.ts",
+      "sha256": "1d5c284764f08e61405e653a379bb97c4959e710bc7a28c5bfa65f3d3f117b4f"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/09-integration/copy-review-contract.ts",
+      "sha256": "4114e0ddc69d4e2c1157b70878beebbc7bbbbadf96a3bcbfcd70719247098bb6"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/09-integration/media-language-bridge.ts",
+      "sha256": "67194568b3e25c99fbc293137fb0367c1d6a3d8092e0c05eeae257e768c1f394"
+    },
+    {
+      "path": "apps/api/src/tidcs/campaign/09-integration/draft-handoff.ts",
+      "sha256": "75255a28138c02b0dd84f8ad23127490c2617912f9f371ceac00d6d0e81884a6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/copy-review-api/[[...parts]]/route.ts",
+      "sha256": "b01769884d30983bb15db4337e6e324b5afc2d656534989ff50e82efa7b66ea2"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/copy-review-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "6f8a06d9ffa96a794e58e0459ff5066821c7c1b91628616e114e24a492246145"
+    }
+  ],
+  "migrationSha256": "a44263b0e7966698212d89db2163a3c9f0725cb0de88c44b6307d526ff6ee301",
+  "copyIds": [
+    "450f4833-905f-4cad-a1fa-46091fef94ee",
+    "0d7645f9-a1d1-4075-9005-6ea39a06b679"
+  ],
+  "projectId": "09ed91ea-e303-4b8c-a107-7b79693751ec",
+  "status": "PASS",
+  "unexpectedWrite": false
+}

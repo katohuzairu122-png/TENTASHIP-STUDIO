@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": [
+    "/preview/narration/index.html HTTP 200 + restrictive CSP",
+    "/preview/narration/narration.mjs HTTP 200 + restrictive CSP",
+    "/preview/narration/narration.css HTTP 200 + restrictive CSP",
+    "/dist/11-production/narration.js HTTP 200 + restrictive CSP",
+    "/dist/05-campaign/planning.js HTTP 200 + restrictive CSP",
+    "/scripts/rc3h1-narrate.mjs HTTP 404",
+    "/fixtures/rc3h1/english-plan.json HTTP 404",
+    "/preview/narration/receipt.json HTTP 404"
+  ]
+}

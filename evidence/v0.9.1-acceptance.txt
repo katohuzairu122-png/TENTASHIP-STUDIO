@@ -1,0 +1,56 @@
+v0.9.1 actual fixture render: two one-second frames; audio test uses a tone, not speech.
+test.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "r_frame_rate": "24/1",
+            "duration": "2.000000",
+            "nb_frames": "48"
+        },
+        {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "duration": "2.000000",
+            "nb_frames": "33"
+        }
+    ],
+    "format": {
+        "duration": "2.000000"
+    }
+}
+silent.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "r_frame_rate": "24/1",
+            "duration": "2.000000",
+            "nb_frames": "48"
+        }
+    ],
+    "format": {
+        "duration": "2.000000"
+    }
+}
+Browser attempt: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4191/
+Host main rechecked: 050d269a414fd70acb62f992273234fe847c555b; journal 174; last 0173_gov_eng_support_cases. No host build or PostgreSQL rehearsal. No staging authorization.

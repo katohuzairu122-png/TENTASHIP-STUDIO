@@ -1,0 +1,8 @@
+TIDCS RC3H1-C — SERVER CANDIDATE
+Extract in a NEW directory; do not overwrite the H1B source package.
+Windows Git Bash:
+  cd /d/TIDCS-RC3H1-C/TENTASHIP-TIDCS
+  bash scripts/run-rc3h1c.sh
+This runs cumulative tests and an isolated real Hono/PG/Miniflare server rehearsal; no existing database is reset. Candidate DDL is unnumbered, applied only in the new disposable DB. Native Studio browser integration and formal migration are still pending. Return terminal output; do not proceed to Group 07B. For local standalone tests only: node --experimental-strip-types --test tests/*.test.mjs
+
+AUTH-FIX-01: corrected runner uses fresh tidcs_rc3h1c_rehearsal_retry01; original rehearsal database is retained.

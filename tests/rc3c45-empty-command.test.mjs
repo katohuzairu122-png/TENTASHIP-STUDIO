@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assertEmptyCommand, assetTarget, boundedRaster} from '../integration/rc3c45-bodyfix/gateway-policy.ts';
+const url='http://127.0.0.1:7777/local';
+const stream=(chunks,headers={})=>new Request(url,{method:'POST',headers,duplex:'half',body:new ReadableStream({start(c){for(const x of chunks)c.enqueue(new Uint8Array(x));c.close();}})});
+test('no body and explicit zero length are accepted',async()=>{await assertEmptyCommand(new Request(url,{method:'POST'}));await assertEmptyCommand(new Request(url,{method:'POST',headers:{'content-length':'0'}}));});
+test('framework-provided empty stream with content length zero is accepted',async()=>{const r=stream([],{'content-length':'0'});assert.notEqual(r.body,null);await assertEmptyCommand(r);assert.equal(r.bodyUsed,true);});
+test('empty chunk and absent length are accepted',async()=>{await assertEmptyCommand(stream([[],[]]));});
+test('actual bytes rejected even if content-length is zero or absent',async()=>{await assert.rejects(assertEmptyCommand(stream([[],[1]],{'content-length':'0'})),/INVALID_BODY/);await assert.rejects(assertEmptyCommand(stream([[123,125]])),/INVALID_BODY/);});
+test('positive, malformed and ambiguous declared lengths rejected',async()=>{for(const length of ['1','-1','abc','0, 0'])await assert.rejects(assertEmptyCommand(stream([],{'content-length':length})),/INVALID_BODY/);});
+test('stream failure rejects rather than forwarding',async()=>{const r=new Request(url,{method:'POST',duplex:'half',body:new ReadableStream({start(c){c.error(Error('read failed'));}})});await assert.rejects(assertEmptyCommand(r),/read failed/);});
+test('nonempty stream cancelled without reading remaining data',async()=>{let cancelled=false;const r=new Request(url,{method:'POST',duplex:'half',body:new ReadableStream({start(c){c.enqueue(new Uint8Array([1]));},cancel(){cancelled=true;}})});await assert.rejects(assertEmptyCommand(r),/INVALID_BODY/);assert.equal(cancelled,true);});
+test('intent and reconciliation remain closed routes, raster upload remains byte bounded',async()=>{const id='12345678-1234-4234-8234-123456789012';assert.equal(assetTarget('POST',[id,'intents'],'').body,'none');assert.equal(assetTarget('POST',[id,id,'reconcile'],'').body,'none');assert.equal(assetTarget('POST',[id,id,'publish'],''),null);const r=await boundedRaster(stream([[1,2,3]],{'content-type':'image/png','content-length':'3'}));assert.deepEqual([...new Uint8Array(r.body)],[1,2,3]);});

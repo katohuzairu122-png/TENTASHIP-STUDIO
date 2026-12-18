@@ -1,0 +1,26 @@
+{
+  "source": "Owner-provided terminal transcripts in this conversation; summarized, not an independently rerun or signed CI report",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "scope": "isolated local host draft handoff and standalone candidate schema",
+  "releaseReady": false,
+  "publicationBlocked": true,
+  "gates": {
+    "RC-01": "PASS: host identified",
+    "RC-02": "PASS: pinned clean checkout, 4400 tracked files",
+    "RC-03": "PASS: four-file overlay after Drive D workaround",
+    "RC-04": "PASS: 719 dependencies installed with frozen lockfile; mail receiver, shared types, web and API typechecks",
+    "RC-05": "PASS: API and mail receiver dry-run builds, Next.js production build and targeted lint after correction; migration consistency check passed",
+    "RC-06": "PASS: standalone disposable PostgreSQL 16 candidate rehearsal after bigint cursor correction; not host migration",
+    "RC-07": "PASS: 12 browser checks with synthetic API; one explicit fixture draft write, no unexpected write",
+    "RC-08": "PASS: 13 targeted host suites, 197 tests, not full host security audit"
+  },
+  "counts": { "standaloneTests": 149, "browserChecks": 12, "apiSuites": 9, "apiTests": 147, "webSuites": 4, "webTests": 50, "totalChecks": 358 },
+  "browserReceipt": "TIDCS-RC07-1797281283293.json",
+  "hostFiles": [
+    {"path":"apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx","sha256":"6c12dcd019e906902c8b725b0e5639c418350c8e237d06b292977371cb302f3f"},
+    {"path":"apps/web/src/app/platform/network-moderation/publishing/page.tsx","sha256":"b8c7db8e8c5b02a38eb6b4e251fe34a2c3bc7a1935584c885e1ba726e371e143"},
+    {"path":"apps/web/src/app/platform/network-moderation/publishing/tidcs-draft-handoff.ts","sha256":"75255a28138c02b0dd84f8ad23127490c2617912f9f371ceac00d6d0e81884a6"},
+    {"path":"apps/web/src/app/platform/network-moderation/publishing/tidcs/page.tsx","sha256":"f43b20e25319a4ade13341477f09fac7115e2bf7821f0cb192a8c39917c8210a"}
+  ],
+  "open": ["full studio interactive acceptance", "full host database migration and real API persistence", "candidate Hono adapter mounting and authority integration", "approved institutional product claims, media rights and policy evidence", "remaining eight host publisher languages", "trusted scheduling and media provider integration", "full host regression, dependency and security audit", "staging baseline and owner authorization"]
+}

@@ -1,0 +1,9 @@
+TIDCS P1C — Interactive local Studio (synthetic fixture only)
+Run from a fresh extracted TENTASHIP-TIDCS folder, Node >=22:
+  node scripts/verify-p1c-package.mjs
+  node --input-type=module -e 'import {verifyFinished} from "./scripts/p0-combined-trace.mjs"; console.log("P0 VERIFIED:",await verifyFinished("D:/TIDCS-HOST-RC3","b8e2f5bfdfda21c9e804aef6e8e9fb97"));'
+  node --experimental-strip-types --test tests/*.test.mjs
+  TIDCS_PORT=4173 node preview/server.mjs
+Open http://127.0.0.1:4173/preview/av-studio/index.html
+Optional if Python Playwright and Chromium installed: python scripts/p1c-browser-check.py [path-to-chromium]
+No Docker, host mutation, storage or provider. Browser acceptance pending; the Linux build environment blocked Chromium loopback navigation by policy. Edits are in memory only; no live data, no approved character, no export or publication. See docs/P1C-INTERACTIVE-AV-STUDIO.md.

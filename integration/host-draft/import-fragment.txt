@@ -1,0 +1,20 @@
+      {capabilities.tidcsHandoffEnabled === true && !handle && (
+        <div className="space-y-2 rounded-md border border-neutral-300 p-3">
+          <label htmlFor="tidcs-draft-import" className="text-sm font-medium">Import TIDCS concept text</label>
+          <input id="tidcs-draft-import" type="file" accept=".json,application/json" disabled={pending || tidcsImporting} className="block w-full text-sm" onChange={async (event) => {
+            const file = event.currentTarget.files?.[0]; event.currentTarget.value = '';
+            if (!file || tidcsImportLock.current) return;
+            tidcsImportLock.current = true; setTidcsImporting(true);
+            try {
+              if (file.size > 40000) throw new Error('Invalid concept file size');
+              const draft = parseDraftHandoff(JSON.parse(await file.text()));
+              if (!window.confirm('Load this concept and replace any unsaved composer text? Nothing will be saved.')) return;
+              setTitle(draft.title); setBody(draft.body); setLocale(draft.contentLocale);
+              setTidcsNotice('Concept text loaded. No draft saved. Review claims, locale and content before using Save draft.');
+            } catch { setTidcsNotice('Import rejected: invalid TIDCS text or unsupported language. Nothing saved.'); }
+            finally { tidcsImportLock.current = false; setTidcsImporting(false); }
+          }} />
+          <p className="text-xs text-neutral-600">Text only. No media, approval, targeting or publication permission is imported.</p>
+          <p role="status" className="text-sm">{tidcsNotice}</p>
+        </div>
+      )}

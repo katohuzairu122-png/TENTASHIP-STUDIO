@@ -1,0 +1,22 @@
+# RC3FG.5C.1 — Local attachment registration candidate
+
+Accepted baseline: FG5B, including copy-review regression receipt `TIDCS-RC3FG5B-COPY-REGRESSION-1797429738705.json`, official publisher receipt `TIDCS-RC3FG5B-HOST-1797429151828.json`, exact 179-entry local migration ledger, `0178_tidcs_official_locale_hold` SHA-256 `4991926ac152a6c7cddc994125c356d9e0693de8f4b2c077043ec5704a8fa93f`.
+
+## Actual implementation
+
+- Reuse the verified FG5A custody reader and bounded raster preflight. Its existing metadata-only API remains unchanged. A new in-process callback transfers verified prepared bytes to trusted server registration code without returning bytes to the caller.
+- `integration/host-attachment-registration/registration.ts` binds current owned project/revision and composition digest, exact official draft ID and content digest, and confirmed private R2 evidence to existing `OfficialMediaJobService.start`. Only a trusted server caller may provide the session-derived actor. It is not mounted as an HTTP endpoint. It refuses nondevelopment and non-FG5B database bindings.
+- `scripts/rc3fg5c-patches.mjs` modifies the existing job service narrowly: a server-only guard runs within both reservation and input-confirmation transactions, checks identical job digest/author on duplicate reservation, and rechecks official draft revision and digest on confirmation. Existing `assertAuthor` now re-reads the locked user row, rejecting inactive/deleted users or stale platform roles.
+- No new job engine, attachment table, storage bucket configuration, publication endpoint, provider credentials or migration. Exact prior source is preserved under `TIDCS-RC3FG5B-PRESERVED-FG5C1`; the four candidate files and source backups are verified by `TIDCS-RC3FG5C1-OVERLAY.json`. Do not deploy the candidate.
+
+## Local execution
+
+Run `node --experimental-strip-types --test tests/rc3fg5c1-registration.test.mjs`, then `bash scripts/run-rc3fg5c1-local.sh` from the cumulative package. The runner isolates `.env` and `.dev.vars` files and restores them on exit. It uses only the existing Docker loopback PostgreSQL and accepted FG5B database. It does not migrate or rebuild Next.js. It applies the local source overlay, runs API typecheck and targeted existing MEDIA tests, and runs the real host rehearsal. Python/Pillow must already exist at the accepted FG4 portable environment path.
+
+The host rehearsal uses real host source, SQL transaction/savepoints, separate ephemeral Miniflare R2 buckets, the existing local Pillow decoder, a process-local fake queue and synthetic moderation results tagged `TIDCS-SYNTHETIC-FG5C1-NOT-PROVIDER-APPROVAL`. It never binds external services. All synthetic rows roll back and R2 instances are disposed. The checks cover ready attachment registration, idempotency, unavailable and blocked moderation, cancellation before processing and during moderation, failed screened-output write followed by retry, lost enqueue, database-enforced stale-draft protection, revoked author, authority loss during input write, storage quota, reservation audit rollback, and absence of publication.
+
+## Scope and limitations
+
+FG5C.1 is a candidate, not the full FG5C gate. Standalone validation is distinct from actual local host compilation and host rehearsal; those still require the owner's execution. The outer rollback rehearsal does not prove durability across process restart or concurrent committed transactions. Synthetic screening does not constitute actual malware or visual moderation. Existing MEDIA jobs bind the transferred byte snapshot to the official draft, not a durable TIDCS source-provenance record. Project head and custody are rechecked under locks during reservation and confirmation; ongoing project binding after confirmation requires a separate decision and implementation. There is no mounted authenticated HTTP bridge or UI yet. Raw input writes that succeed ambiguously or fail before confirmation can leave a VALIDATING/FAILED reservation without uploaded_at; the existing job retry does not recover this state. Cancellation is safe, but raw reconciliation and governed retention/cleanup require further work. Existing source overlay remains local; no remote change, shared database migration, external provider execution or publication is authorized.
+
+PSC-01: publicationBlocked true, releaseReady false, providerAuthorized false, actualModerationVerified false.

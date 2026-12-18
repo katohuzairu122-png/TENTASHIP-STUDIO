@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {inventory,generate} from './rc3h1-narrate.mjs';
+import {prepareSource,parsePlan} from '../dist/11-production/narration.js';
+import {buildOrigin} from '../dist/08-persistence/server-audio-custody.js';
+const dir=await mkdtemp(join(tmpdir(),'tidcs-h1c-speech-'));try{const engine=process.argv[2]??'espeak',voice=inventory(engine).find(v=>v.locale==='en');assert.ok(voice);const s={actorId:randomUUID(),projectId:randomUUID(),assetId:randomUUID()},composition={locale:'en',layers:[{id:'headline',kind:'text',visible:true,opacity:100,text:'Private narration custody smoke check.'}]},head={revision:1,composition},source=Buffer.from(JSON.stringify({id:s.projectId,revision:1,composition})),binding=await prepareSource(source),plan=parsePlan({format:'tidcs-narration-v1',id:randomUUID(),revision:1,source:binding.source,locale:'en',engine,voice:voice.id,speed:150,segments:[{id:randomUUID(),caption:binding.captions[0],spoken:'',pauseMs:300}],publicationBlocked:true,providerAuthorized:false});const p=join(dir,'plan.json'),sf=join(dir,'source.json'),out=join(dir,'audio');await writeFile(p,JSON.stringify(plan));await writeFile(sf,source);await generate(p,out,undefined,sf);const wav=await readFile(join(out,'narration.wav')),r=JSON.parse(await readFile(join(out,'receipt.json'),'utf8')),o=await buildOrigin(s,head,r,wav,source,'institutional');assert.equal(o.receipt.audioSha256,r.audioSha256);console.log(JSON.stringify({status:'PASS',gate:'RC3H1C-LOCAL-SPEECH-ORIGIN',engine,locale:'en',durationSeconds:r.samples/r.sampleRate,bytes:wav.length,originDigest:o.originDigest,publicationBlocked:true,providerAuthorized:false,serverCustodyVerified:false},null,2));}finally{await rm(dir,{recursive:true,force:true});}

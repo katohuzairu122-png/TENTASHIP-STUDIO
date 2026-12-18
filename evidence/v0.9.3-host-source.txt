@@ -1,0 +1,10 @@
+Read-only inspection: main 050d269a414fd70acb62f992273234fe847c555b
+apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx
+blob 037bb1d36634657f8a5380cfd25ba6c3586b2bfa
+4 transformation anchors: each appears exactly once. capabilities={capabilities} forwarded: true.
+apps/web/src/app/platform/network-moderation/publishing/page.tsx
+blob 0e61b7beb36404e2bdeb379d12f1368f15bff3a4
+2 transformation anchors: each appears exactly once.
+Existing actions.ts blob 87b1e26c0529d7e3eace29fda808794b30639ecb: existing save/submit/publish operations preserved.
+Existing moderation.ts blob e8d7ca386ad929e108b64ad6a5216644f4e44118: existing four locales and platform/impersonation guard preserved.
+Host clone attempt: DNS unavailable (Could not resolve host github.com). No checkout/build performed. No PostgreSQL local binaries available. No remote writes.

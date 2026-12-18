@@ -1,0 +1,9 @@
+TENTASHIP TIDCS — RC3H1-A
+Extract into a new D:/TIDCS-RC3H1-A folder, then in Git Bash:
+cd /d/TIDCS-RC3H1-A/TENTASHIP-TIDCS
+bash scripts/run-rc3h1-local.sh
+If eSpeak is installed locally, use the optional argument espeak instead of the default Windows SAPI.
+To operate the standalone workbench: node preview/server.mjs
+Open http://127.0.0.1:4173/preview/narration/index.html
+Read docs/RC3H1-A-NARRATION-FOUNDATION.md for generation commands and limitations.
+No host source writes, migrations or deployment. PSC-01 enforced.

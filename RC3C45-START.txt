@@ -1,0 +1,7 @@
+TENTASHIP TIDCS RC3C.4/5 — local-only
+
+From extracted TENTASHIP-TIDCS package in Git Bash:
+  node scripts/prepare-rc3c45.mjs "D:/TIDCS-HOST-RC3"
+  bash scripts/run-rc3c45-local.sh
+
+Do not create or migrate another database. Requires existing accepted 176-migration RC3C rehearsal DB. Four changed host files backed up in TIDCS-RC3C23-PRESERVED. 40 browser assets. Receipt TIDCS-RC3C45-BROWSER-*.json. 19 browser acceptance checks targeted; not yet executed. No publication or cloud provisioning.

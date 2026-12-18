@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {fixture} from './p4b-fixture.mjs';
+import {inspectAssociation,inspectCommand} from '../dist/13-intelligence/governed-preview.js';
+const [library,asset,origin,...rest]=process.argv.slice(2);assert.ok(library&&/^[a-f0-9]{32}$/.test(asset??'')&&/^[a-f0-9]{64}$/.test(origin??'')&&!rest.length,'Usage: node scripts/p4b-governed-rehearse.mjs LIBRARY ASSET ORIGIN');
+const readback=()=>JSON.parse(execFileSync('python',['-B',fileURLToPath(new URL('p4b-local-custody-readback.py',import.meta.url)),'--library',library,'--asset',asset,'--origin',origin],{encoding:'utf8',timeout:30000,maxBuffer:8192}));
+const stored=readback();assert.equal(stored.state,'archived');const f=await fixture(stored);f.ports.readAsset=readback;
+const before=JSON.stringify(f.p);const r=await inspectAssociation(f.ports,f.ref);assert.ok(r.reasons.includes('AV_CUSTODY_NOT_CURRENT'));assert.ok(r.reasons.includes('AV_PROJECT_BINDING_UNVERIFIED'));assert.equal(r.attachmentStored,false);assert.equal(r.draftSaved,false);console.log('PASS: existing archived synthetic asset read back; no project authority inferred');
+f.head.revision++;f.head.sha256='c'.repeat(64);f.clock(101);const stale=await inspectAssociation(f.ports,f.ref);assert.ok(stale.reasons.includes('SOURCE_CURRENTNESS_BLOCKED'));assert.equal(stale.reviewItemIds.length,1);assert.equal(JSON.stringify(f.p),before);assert.deepEqual(readback(),stored);for(const op of ['save','attach','publish','submit','schedule','delete','detach'])assert.throws(()=>inspectCommand(op),/OPERATION_DENIED/);console.log('PASS: stale evidence blocks preparation; no draft, attachment or publication operation');
+console.log(JSON.stringify({status:'PASS_SYNTHETIC_READ_ONLY_PREFLIGHT',inspection:r,staleInspection:stale},null,2));

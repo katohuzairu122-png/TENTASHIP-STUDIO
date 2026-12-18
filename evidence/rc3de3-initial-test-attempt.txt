@@ -1,0 +1,77 @@
+TAP version 13
+# (node:14753) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: closed gateway exposes only catalogue, CRUD intentions and read-only history
+ok 1 - closed gateway exposes only catalogue, CRUD intentions and read-only history
+  ---
+  duration_ms: 2.428598
+  type: 'test'
+  ...
+# Subtest: catalogue receipts refuse invented availability or release readiness
+ok 2 - catalogue receipts refuse invented availability or release readiness
+  ---
+  duration_ms: 0.496443
+  type: 'test'
+  ...
+# Subtest: campaign receipts refuse forged execution, missing digest or project mismatch
+ok 3 - campaign receipts refuse forged execution, missing digest or project mismatch
+  ---
+  duration_ms: 0.334258
+  type: 'test'
+  ...
+# Subtest: readiness always blocks publication and reports missing, stale and elapsed evidence
+ok 4 - readiness always blocks publication and reports missing, stale and elapsed evidence
+  ---
+  duration_ms: 0.328128
+  type: 'test'
+  ...
+# Subtest: UTC conversion refuses implicit time zone and invalid calendar date
+ok 5 - UTC conversion refuses implicit time zone and invalid calendar date
+  ---
+  duration_ms: 1.478628
+  type: 'test'
+  ...
+# Subtest: client forwards only explicit local commands with scope and no redirects
+ok 6 - client forwards only explicit local commands with scope and no redirects
+  ---
+  duration_ms: 60.288267
+  type: 'test'
+  ...
+# Subtest: client rejects misleading success and conflicts
+ok 7 - client rejects misleading success and conflicts
+  ---
+  duration_ms: 2.176698
+  type: 'test'
+  ...
+# Subtest: campaign overlay reconstructs accepted bundle and route then adds one browser asset
+ok 8 - campaign overlay reconstructs accepted bundle and route then adds one browser asset
+  ---
+  duration_ms: 103.657901
+  type: 'test'
+  ...
+# Subtest: project database gate expands only for exact local campaign database and flag
+not ok 9 - project database gate expands only for exact local campaign database and flag
+  ---
+  duration_ms: 6.008545
+  type: 'test'
+  location: '/tmp/rc3de3/TENTASHIP-TIDCS/tests/rc3de-campaign-library.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: 'Unknown module format: text/typescript for URL data:text/typescript;base64,ZXhwb3J0IGZ1bmN0aW9uIGxvY2FsUHJvamVjdERhdGFiYXNlKHZhbHVlOnVua25vd24sYWxsb3dDdXN0b2R5PWZhbHNlLGFsbG93Q2FtcGFpZ249ZmFsc2UpOmJvb2xlYW4ge3RyeXtpZih0eXBlb2YgdmFsdWUhPT0nc3RyaW5nJylyZXR1cm4gZmFsc2U7Y29uc3QgdT1uZXcgVVJMKHZhbHVlKTtyZXR1cm4gWydwb3N0Z3JlczonLCdwb3N0Z3Jlc3FsOiddLmluY2x1ZGVzKHUucHJvdG9jb2wpJiZ1Lmhvc3RuYW1lPT09JzEyNy4wLjAuMScmJnUucG9ydD09PSc1NTQzMicmJih1LnBhdGhuYW1lPT09Jy90aWRjc19yYzNfcmVoZWFyc2FsJ3x8KGFsbG93Q3VzdG9keSYmdS5wYXRobmFtZT09PScvdGlkY3NfcmMzY19yZWhlYXJzYWwnKXx8KGFsbG93Q2FtcGFpZ24mJnUucGF0aG5hbWU9PT0nL3RpZGNzX3JjM2RlX3JlaGVhcnNhbCcpKSYmdS51c2VybmFtZT09PSd0aWRjcycmJiEhdS5wYXNzd29yZCYmIXUuc2VhcmNoJiYhdS5oYXNoO31jYXRjaHtyZXR1cm4gZmFsc2U7fX0KZXhwb3J0IGZ1bmN0aW9uIHByb2plY3RFbmFibGVkKGVudjp7RU5WSVJPTk1FTlQ/OnVua25vd247VElEQ1NfUFJPSkVDVFNfQVBJX0VOQUJMRUQ/OnVua25vd247VElEQ1NfQVNTRVRTX0FQSV9FTkFCTEVEPzp1bmtub3duO1RJRENTX0NBTVBBSUdOU19BUElfRU5BQkxFRD86dW5rbm93bjtORVRXT1JLX0ZFRURfRU5BQkxFRD86dW5rbm93bjtIWVBFUkRSSVZFPzp7Y29ubmVjdGlvblN0cmluZz86dW5rbm93bn19KXtyZXR1cm4gZW52LkVOVklST05NRU5UPT09J2RldmVsb3BtZW50JyYmZW52LlRJRENTX1BST0pFQ1RTX0FQSV9FTkFCTEVEPT09J3RydWUnJiZlbnYuTkVUV09SS19GRUVEX0VOQUJMRUQ9PT0ndHJ1ZScmJmxvY2FsUHJvamVjdERhdGFiYXNlKGVudi5IWVBFUkRSSVZFPy5jb25uZWN0aW9uU3RyaW5nLGVudi5USURDU19BU1NFVFNfQVBJX0VOQUJMRUQ9PT0ndHJ1ZScsZW52LlRJRENTX0NBTVBBSUdOU19BUElfRU5BQkxFRD09PSd0cnVlJyk7fQ=='
+  code: 'ERR_UNKNOWN_MODULE_FORMAT'
+  name: 'RangeError'
+  stack: |-
+    Object.throwUnknownModuleFormat (node:internal/modules/esm/load:226:9)
+    ModuleLoader.validateLoadResult (node:internal/modules/esm/loader:842:44)
+    #translate (node:internal/modules/esm/loader:527:10)
+    ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:581:27)
+    async ModuleJob._link (node:internal/modules/esm/module_job:116:19)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 610.143223

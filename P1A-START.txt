@@ -1,0 +1,13 @@
+TIDCS-P1A — Additive timeline, motion and geometric rig domain implementation
+
+This is actual TypeScript domain code, not an architecture-only package. It is a partial P1 implementation, not full Group 07B.01–03 acceptance. No host files, native routes, database schemas or external provider integrations are changed.
+
+In Git Bash in this package directory:
+  node scripts/verify-p1a-package.mjs
+  node --experimental-strip-types --test tests/*.test.mjs
+
+Compiled JS and declarations are supplied; TypeScript source can be recompiled with the existing tsc installation (tsc -p tsconfig.json). The baseline package manifest remains byte-identical; a separate P1A manifest covers all package files. Do not run the previous P0 rehearsal again. No Docker, database migration, server startup or network dependency is needed for these tests.
+
+The visual-only timeline enforces exact 22,050-tick clock, 735 ticks/frame, 30fps, closed scene/track records, source references, explicit audio-fit proposal, canonical hash, optimistic revision and scene reorder. Motion primitives enforce bounded channels, endpoints, hold/linear integer interpolation and conflict denial. Rig primitives enforce one connected parent-before-child tree and joint rotation ranges, with hierarchical matrices and opacity. Synthetic geometry only. The tests cannot certify authoritative asset identity, real Tentabot, production rights or native access.
+
+Remaining: authoritative captured design resolution and exact verified audio/caption admission (T09), complete character definition/asset/pose/preset registry, globally bounded motion binding to the timeline, scene resize/duplicate/undo, protected geometry and occlusion, editor UI and native acceptance. Do not enable rendering or publication from these standalone records. All release controls remain blocked.

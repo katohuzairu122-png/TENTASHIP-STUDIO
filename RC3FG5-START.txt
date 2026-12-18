@@ -1,0 +1,8 @@
+RC3FG.5A — exact draft / private input preparation and locale constraint rehearsal
+This is a cumulative local candidate, not a publisher activation.
+1. Retain RC3FG4 portable Python .venv-portable.
+2. Extract to a NEW D:/TIDCS-RC3FG5 directory. Run tests/rc3fg5-attachment-preparation.test.mjs with Node --experimental-strip-types --test.
+3. Start existing tidcs-rc1-postgres. Verify host port is exactly 127.0.0.1:55432.
+4. Export TIDCS_PYTHON pointing to RC3FG4 .venv-portable/Scripts/python.exe; set TIDCS_ALLOW_RC3FG_DB_REHEARSAL=yes and TIDCS_RC3FG_DB_URL for tidcs_rc3fg_rehearsal only. Unset DATABASE_URL and NODE_OPTIONS. Do not print credentials.
+5. node scripts/rc3fg5-rehearse.mjs D:/TIDCS-HOST-RC3
+The script verifies prior FG4 receipt and 48 host files, ten additional baseline module hashes and all 178 migration ledger rows. It uses a rolled-back transaction, actual host registry and existing MEDIA service with nonpersistent local R2. No production or shared database. No durable migration. No actual attachment created; unavailable visual moderation must fail closed. The twelve-locale check is applied only to a temporary clone. No publication or real provider authorization.

@@ -1,0 +1,9 @@
+TENTASHIP TIDCS v1.0.0-RC1 — limited local integration candidate
+Extract into D:\TIDCS-RC1 (fresh directory). Preserve earlier projects and host.
+Git Bash:
+cd /d/TIDCS-RC1/TENTASHIP-TIDCS
+node scripts/verify-rc1.mjs "D:/TIDCS-HOST-RC1-DISK-D"
+node preview/server.mjs
+Open http://127.0.0.1:4173 after stopping previous preview. Header v1.0.0-RC1.
+The verification command is read-only; it checks existing browser receipt and tested host source hashes, not all acceptance gates.
+No rebuild/reinstall is necessary for preview. Not staging ready; see docs/RC1-RELEASE-ASSESSMENT.md.

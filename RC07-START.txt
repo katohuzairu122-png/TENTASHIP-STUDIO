@@ -1,0 +1,11 @@
+TENTASHIP TIDCS v0.9.3 — RC-07 consolidated repair package
+
+Extract to D:\TIDCS-RC07 (new folder). Do not overwrite your existing v0.9.3 installation or isolated host.
+
+Git Bash:
+cd /d/TIDCS-RC07/TENTASHIP-TIDCS
+node scripts/tidcs-rc07-browser.mjs "D:/TIDCS-HOST-RC1-DISK-D"
+
+Uses the already compiled host and its Playwright dependency; no dependency installation is necessary in this new package for RC-07. If no browser is available, install Chromium using the host workspace Playwright CLI.
+
+Includes the previously accepted lint and SQL corrections, stream-based archive extraction, and the RC-07 browser runner. The runner uses a synthetic loopback API and does not publish or access a live database. Historical evidence remains unchanged. Browser execution, production authority and complete integration are not certified by this packaging operation.

@@ -1,0 +1,6 @@
+RC3H1-C — numbered migration candidate, following the successful 400-test host server API rehearsal.
+Run bash scripts/run-rc3h1c-numbered.sh from a fresh extracted directory on Windows Git Bash.
+Requires the accepted H1B host overlay and exact server receipt TIDCS-RC3H1C-SERVER-1797449229570.json.
+Uses only tidcs_rc3h1c_numbered_rehearsal on 127.0.0.1:55432. Refuses a nonempty database; never drops or resets one.
+Generates a temporary Drizzle schema snapshot and journal, replaces generated migration SQL with byte-identical previously rehearsed DDL, then migrates the isolated database and reruns server API acceptance. Candidate migration and evidence are retained separately; existing host source and journal are unchanged.
+Full browser acceptance, native Studio server library, host production mount and release remain pending. No publication or external provider authorization.

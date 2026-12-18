@@ -1,0 +1,7 @@
+TIDCS RC3FG.5B — local official draft locale extension
+Prerequisites: Accepted FG5A host evidence, existing D:/TIDCS-HOST-RC3 and local Docker container tidcs-rc1-postgres. Do not run in a production checkout. No new Python install.
+Run in Git Bash:
+  node --experimental-strip-types --test tests/rc3fg5b-publisher-locales.test.mjs
+  bash scripts/run-rc3fg5b-local.sh
+The runner isolates and restores environment files, applies a backed-up local host source overlay, generates additive migration 0178, validates host unit tests/types/build, creates only a fresh exact local FG5B DB (or verifies existing 179-entry ledger), and runs actual local authenticated MEDIA and copy review checks. Never run older FG3/FG5A verification commands against the updated host without restoring the prior overlay; their hashes and database guards intentionally reflect the old baseline.
+The existing FG rehearsal database is unchanged. Do not deploy, migrate shared data, publish, or activate providers. If anything fails, stop and provide the full terminal output; do not bypass the migration validator or integrity checks. The local patch remains backed up even if later acceptance fails.

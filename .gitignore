@@ -1,0 +1,32 @@
+node_modules/
+dist/
+.env*
+!.env.example
+
+# Local runtime and credentials
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Generated output
+coverage/
+test-results/
+playwright-report/
+*.log
+__pycache__/
+.venv/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local archives
+*.zip
+*.tar.gz

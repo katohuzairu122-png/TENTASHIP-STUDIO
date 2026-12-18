@@ -1,0 +1,33 @@
+# TIDCS — P3A synthetic local audiovisual render candidate
+
+Date: 2026-12-17. Group 07B.07 first implementation slice. Predecessor P2C: 563 workstation tests passed, screenshot of running fixture; full interactive/native acceptance still not established. P0 combined run `b8e2f5bfdfda21c9e804aef6e8e9fb97` remains the accepted isolated native predecessor; this development does not change it.
+
+## Usage and scope
+
+Run from the package root with Node 22+, Python 3.11+ and Pillow, plus locally installed FFmpeg and FFprobe on PATH supporting libx264/AAC/BT.709 and the exact packet contract. Use a local system TTF (Segoe UI on Windows or DejaVu Sans on Linux by default); `--font` permits a local installed alternative. No font or encoder binary is bundled. Font and codec rights, toolchain authorization and cross-platform compatibility remain unverified. No downloads, cloud calls, database access, host modifications, live moderation or publication. The script is intended only for a trusted local operator with the fixed synthetic fixture; it is not a server endpoint or sandbox for arbitrary media.
+
+```bash
+node scripts/verify-p3a-package.mjs
+node --experimental-strip-types --test tests/*.test.mjs
+python scripts/p3a-render.py --profile landscape --preset crossfade-v1 --output-dir /d/TIDCS-P3A-OUTPUT-LANDSCAPE
+python scripts/p3a-render.py --verify-dir /d/TIDCS-P3A-OUTPUT-LANDSCAPE
+```
+
+The destination must be a new directory outside the immutable package, with an existing local parent and 1 GiB free space. Other profile/preset combinations are explicitly selected: `portrait`/`slide-left-v1`, `square`/`slide-right-v1`, `cut-v1`. The fixture always has two 10-second synthetic scenes, 600 integer frames at 30 fps, 441,000 source-clock samples at 22,050 Hz and 960,000 derived samples at 48 kHz. Tone A is 5–8 s; tone B is 9–13 s crossing frame 300; silence otherwise. This is not spoken narration. The source plan reuses P2C effects, P2B captions, P2A sync; each frame excludes the terminal state. All frames contain the notice, with fixed top plate, decorative viewport and bottom caption plate. No live edits or arbitrary project import. The unmodified P1/P2 browsers remain separate.
+
+## Pipeline and custody boundary
+
+`av-render-plan.ts` generates a closed fixture plan, source PCM and source-bound sidecars. `p3a-render-plan.mjs` exposes its data only to the trusted local CLI. `p3a-render.py` checks hashes and the closed profile; resamples the entire timeline without per-clip rounding, streams RGB frames to FFmpeg with a bounded previous-frame cache, encodes software H.264/AAC-LC, explicitly signals BT.709 limited range, and checks output size. No shell execution of generated command strings. FFprobe enumerates every decoded video PTS, both stream formats, AAC packet sequence, skip-samples priming and final shortened packet. Independent media decode compares 17 selected frames (zone RMS and visible-text pixel checks against the same evaluator/rasterizer reference), audio tone/silence intervals and decoded sample count. The source clock and packet presentation duration are exact; lossy AAC is not a bit-exact PCM transport. The verifier does not prove full semantic fidelity, shaping or glyph coverage. No real approved assets or speech are present.
+
+Output contains candidate.mp4, candidate.srt, candidate.vtt, candidate.txt, input-manifest.json, verification.json and receipt.json. Exclusive new directory and staged files prevent accidental overwrite; receipt is renamed into place only after cleanup and hash readback. An interrupted or failed attempt may leave an incomplete directory, which must not be reused or treated as accepted. Verify-only regenerates fixture, checks hashes and decodes again with the same local font and compatible toolchain. The receipt is local evidence, not a signature, host custody or release approval. An environment/toolchain mismatch can legitimately fail exact readback. Retain all flags `publicationBlocked:true`, `providerAuthorized:false`, `releaseReady:false`, `nativeAcceptance:false`, `productionCompositorVerified:false`, `speechOriginVerified:false`. No embedded subtitle stream; separate SRT/VTT plus visible synthetic caption. No real publisher attachment or R2 storage. Full 07B.07 gates remain open except for the tested subrequirements; 60s six-scene fixture, 120s load, actual character/speech, authorized font inventory, full visual oracle and Windows/native tests remain to be implemented.
+
+## Executed checks in Linux development environment
+
+- TypeScript strict build; 573/573 Node tests (563 inherited + 10 new), no failures/skips. All 653 predecessor hashes unchanged.
+- Actual 1920×1080 crossfade, 1080×1920 slide-left, and 1080×1080 slide-right MP4 encoded and reverified separately. Each 600 decoded frames; exact 30 fps PTS, 20 s, 960,000 playable samples, 1024 samples AAC priming, final packet duration 512, 960,512 decoded samples (512 trailing codec padding), 17 sampled frame comparisons and five audio RMS intervals. All checks passed. Actual initial color metadata mismatch was rejected; explicitly signalled x264 VUI and MP4 color metadata corrected it. One later repeated square attempt was interrupted by the container deadline; no receipt accepted; fresh square attempt passed.
+- Modified VTT was refused during verify-only; duplicate output directory refused, original hashes unchanged. These two executed integration probes are separate from the 573 Node tests.
+- Source digest, source PCM, sidecar and actual output receipts included in separate synthetic example bundle; no actual artwork, private user data or font files.
+
+## Remaining acceptance and engineering risks
+
+This is a fixed 20s synthetic CLI slice. It does not complete R01–R20 in full. The verifier compares sampled decoded frames using the same rasterizer, not independent semantic proof or all-frame decoded mark checks. The renderer's 300s encoder wait and output cap are implemented, but full scratch/worker memory enforcement, external subprocess output streaming caps, process-tree interruption/recovery, filesystem privacy/ACLs, secure approved executable inventory, dependency licenses, concurrent job controls, malicious decoder input isolation and atomic filesystem crash durability are not certified. The CLI does not implement GUI render queue or cancellation controls. Exact AAC packet shape is deliberately restricted to the tested encoder behavior; other versions may fail closed. Production renderer, actual verified audio custody, 60/120-second stress testing, interactive integration and release remain blocked. No remote repository writes, migrations, deployment or provider activation.

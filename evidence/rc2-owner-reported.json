@@ -1,0 +1,85 @@
+{
+  "source": "Owner terminal transcripts supplied in conversation; summarized, not independently rerun or signed CI evidence",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "scope": "Isolated local RC2 full studio, synthetic API, existing host migration journal and targeted host regressions",
+  "browserReceipt": "TIDCS-RC2-BROWSER-1797339584799.json",
+  "browserChecks": [
+    "anonymous request redirected to login",
+    "authenticated non-author rejected",
+    "impersonated account rejected",
+    "business-only account cannot open TIDCS",
+    "direct studio document rejects non-author, business and impersonation",
+    "full studio launches through authorized native entry",
+    "all fifteen departmental workspaces open",
+    "local design edit and account-namespaced recovery",
+    "actual SVG and PNG exports from integrated studio",
+    "studio creates valid handoff file without API mutation",
+    "authorized native institutional page and publisher import available",
+    "forged metadata rejected",
+    "unsupported language rejected",
+    "cancelled import preserves unsaved text",
+    "accepted import populates title, content and locale without saving",
+    "explicit Save draft calls only existing draft endpoint on fixture",
+    "editing existing draft cannot import a new concept",
+    "disabled feature rejects entry and hides import"
+  ],
+  "hostFiles": [
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx",
+      "sha256": "6c12dcd019e906902c8b725b0e5639c418350c8e237d06b292977371cb302f3f"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/page.tsx",
+      "sha256": "b8c7db8e8c5b02a38eb6b4e251fe34a2c3bc7a1935584c885e1ba726e371e143"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs-draft-handoff.ts",
+      "sha256": "75255a28138c02b0dd84f8ad23127490c2617912f9f371ceac00d6d0e81884a6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/page.tsx",
+      "sha256": "184e8c0f2dcbf40fd005cb0ba2676e91899d6d3e905a639366502f069556fe74"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/route.ts",
+      "sha256": "bb6116334356fa5188e378424a18d0511fd9f5e3a737776fc2d7719e66055659"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-bundle.ts",
+      "sha256": "abc4c6ae9a029572e75df3ae418e4b66dc249e39e368260b72a4f57887e89982"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-response.ts",
+      "sha256": "a0afb7c8fd97784fe09fe5d9ecbdff5db2a0d643867e219a2a8c9887e5f4fb32"
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "sha256": "826f2439a73efbfd3982035e35df36634c1f31315843b5dd8bfd91e7ed4e714e"
+    }
+  ],
+  "database": {
+    "status": "PASS",
+    "mode": "FRESH_LOCAL_HOST_DATABASE_ONLY",
+    "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+    "applied": 174,
+    "last": "0173_gov_eng_support_cases",
+    "publicationBlocked": true,
+    "releaseReady": false,
+    "tidcsCandidateMounted": false
+  },
+  "ownerReportedHostRegression": {
+    "apiSuites": 9,
+    "apiTests": 147,
+    "webSuites": 4,
+    "webTests": 50,
+    "migrationDrift": "PASS"
+  },
+  "ownerReportedBuild": {
+    "typecheck": "PASS",
+    "targetedLintBeforeCspCorrection": "PASS",
+    "postCspBuild": "PASS",
+    "staticPages": 127
+  },
+  "publicationBlocked": true,
+  "releaseReady": false
+}

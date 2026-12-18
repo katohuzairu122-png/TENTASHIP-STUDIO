@@ -1,0 +1,11 @@
+PASS: real child-process raster decode and metadata removal
+PASS: invalid bytes, digest, format, origin and publication command refused
+PASS: real scanner availability reported without fabricated visual approval
+{
+  "status": "PASS",
+  "malware": "UNAVAILABLE",
+  "content": "UNAVAILABLE",
+  "providerAuthorized": false,
+  "publicationBlocked": true,
+  "releaseReady": false
+}

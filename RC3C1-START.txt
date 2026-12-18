@@ -1,0 +1,12 @@
+TENTASHIP TIDCS RC3C.1 — separate local source package
+
+RC3B acceptance: owner reported 10/10 browser-to-database checks. No host change is required for this increment. Do not reinstall over RC3B or apply migrations.
+
+Extract to a NEW D:/TIDCS-RC3C1 directory. From D:/TIDCS-RC3C1/TENTASHIP-TIDCS:
+  node scripts/verify-rc3b.mjs "D:/TIDCS-HOST-RC3"
+  node --experimental-strip-types --test tests/rc3c-private-custody.test.mjs
+
+For full standalone typecheck/regression (requires TypeScript installed on PATH):
+  npm test
+
+Host adapters are NOT mounted. No R2 credentials, uploads, binding changes, migration or deployment. See docs/RC3C1-PRIVATE-CUSTODY.md.

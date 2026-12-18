@@ -1,0 +1,8 @@
+RC3FG.5B candidate implementation — build environment self-review
+Previous owner-reported acceptance: FG5A 11/11 host checks, 8/8 standalone; no durable writes; 178 migrations.
+Standalone suite: 291/291 PASS; new targeted suite: 8/8 PASS.
+TypeScript standalone project and new official-publisher-locales module: PASS.
+Node script syntax / Bash syntax: PASS.
+Reconstructed exact accepted FG3 studio SHA-256 6001613343ebd840b3652a299b60c3a1f2fcc99be963ccae46d6ea1bbe4d6403 and preserved 42 client assets after extension: PASS.
+Reviewed existing host modules at pinned baseline 050d269a414fd70acb62f992273234fe847c555b, no remote mutation.
+Unverified: actual host source overlay on user's machine, actual Drizzle generated SQL/snapshot, actual 179-entry PostgreSQL migration, typechecks/build of entire host, authenticated publisher routes and copy-review DB integration, browser. No native-speaker qualification, malware/visual provider, actual publication or attachment creation. Eight new locales held from going live. Human moderation authority beyond legacy role is not certified.

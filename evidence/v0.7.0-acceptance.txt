@@ -1,0 +1,4 @@
+TypeScript compilation + 103 node tests: PASS (see v0.7.0-tests.txt)
+JS syntax and static HTTP smoke: PASS; POST 405; candidate SQL inaccessible from preview (404).
+Persistence tested with simulated transactional client; actual database migration, host build, browser acceptance NOT RUN.
+No remote writes, no PR, no migration, no deployment.

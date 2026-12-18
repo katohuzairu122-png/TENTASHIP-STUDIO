@@ -1,0 +1,1 @@
+Static check exit: 0

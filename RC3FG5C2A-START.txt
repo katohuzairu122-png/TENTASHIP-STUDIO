@@ -1,0 +1,5 @@
+RC3FG.5C.2A — LOCAL DURABLE PROVENANCE CANDIDATE
+Execute in Git Bash after extracting cumulative package:
+  cd /d/TIDCS-RC3FG5C2/TENTASHIP-TIDCS
+  bash scripts/run-rc3fg5c2a-local.sh
+Previous accepted FG5C1 host and Docker/Pillow setup required. New disposable database only. Do not deploy or use a shared database. Host validation pending. See docs/RC3FG5C2A-DURABLE-ATTACHMENT-ORIGINS.md.

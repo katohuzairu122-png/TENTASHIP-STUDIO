@@ -1,0 +1,12 @@
+2026-12-14 — local package validation
+Source: v0.8.0 cumulative ZIP; version increment to 0.9.0.
+TypeScript build and Node test suite: PASS (123/123, including 7 new checks).
+Preview and script syntax: PASS.
+HTTP on isolated port 4199: PASS, 50 static resources compared byte-for-byte; root header version 0.9.0 verified.
+First attempt on default 4173: port in use by another server, so not used for HTTP validation.
+Managed Chromium navigation: BLOCKED (ERR_BLOCKED_BY_ADMINISTRATOR); no browser acceptance, no actual WebM render or export fidelity verification.
+Host source read-only baseline: 050d269a414fd70acb62f992273234fe847c555b; migration journal 174 entries, last 0173_gov_eng_support_cases.
+Local host preflight negative check: expected missing host files; no host checkout/build performed.
+Disposable PostgreSQL rehearsal opt-in guard: PASS (refused absent authorization). Actual database rehearsal: NOT RUN; PostgreSQL server and pg dependency unavailable.
+Drizzle and Hono candidates not mounted or compiled with actual host dependencies. Publication/scheduling/AI provider and live tracking unavailable.
+No remote writes, PRs, branches, migrations, staging or production deployments. PSC gates open.

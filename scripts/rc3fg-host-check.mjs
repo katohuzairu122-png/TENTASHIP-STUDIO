@@ -1,0 +1,37 @@
+/** Read-only host compatibility rehearsal. Synthetic provider and synthetic scope only. */
+import assert from 'node:assert/strict';
+import {readFile,realpath,writeFile} from 'node:fs/promises';
+import {join,basename} from 'node:path';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import {createHash,randomUUID} from 'node:crypto';
+import {deflateSync} from 'node:zlib';
+import {verifyDE3} from './prepare-rc3de3.mjs';
+import {screenForPreparation,bindSource,bindVariant,reviewedHandoff,languageMatrix} from '../dist/09-integration/media-language-bridge.js';
+const checks=[];const pass=s=>{checks.push(s);console.log('PASS: '+s);};
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const crc=b=>{let c=0xffffffff;for(const n of b){c^=n;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;};
+const uint=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n);return b;};
+const chunk=(type,payload)=>{const b=Buffer.concat([Buffer.from(type),payload]);return Buffer.concat([uint(payload.length),b,uint(crc(b))]);};
+function png(){const ihdr=Buffer.concat([uint(300),uint(300),Buffer.from([8,2,0,0,0])]);return new Uint8Array(Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ihdr),chunk('IDAT',deflateSync(Buffer.alloc(300*(1+300*3)))),chunk('IEND',Buffer.alloc(0))]));}
+async function main(){
+ assert.equal(process.argv.length,3,'Usage: node scripts/rc3fg-host-check.mjs RC3_HOST');const root=await realpath(process.argv[2]);assert.equal(basename(root).toLowerCase(),'tidcs-host-rc3');const overlay=await verifyDE3(root);
+ const expected=JSON.parse(await readFile(new URL('../evidence/rc3de3-owner-reported.json',import.meta.url),'utf8'));const receipt=JSON.parse(await readFile(join(root,'TIDCS-RC3DE3-BROWSER-1797360252446.json'),'utf8'));const {requests:ignoredRequests,serverLog:ignoredLog,...reported}=receipt;assert.deepEqual(reported,expected);assert.equal(receipt.status,'PASS');assert.equal(receipt.results.length,17);assert.ok(receipt.results.every(x=>x.result==='PASS'));assert.equal(receipt.unexpectedWrite,false);assert.equal(receipt.publicationBlocked,true);assert.equal(receipt.releaseReady,false);assert.deepEqual(receipt.hostFiles,overlay.hostFiles);assert.equal(receipt.migrationSha256,overlay.migrationSha256);pass('40 accepted host files, migration artifacts and 17 browser receipts verified');
+ const api=join(root,'apps/api');const req=createRequire(join(api,'package.json'));const {register}=await import(pathToFileURL(req.resolve('tsx/esm/api')).href);const unregister=register();
+ try{
+  const load=p=>import(pathToFileURL(join(api,'src',p)).href);const {prepareOfficialMedia}=await load('network/official-media-preflight.ts');const {screenQuarantinedOfficialMedia}=await load('network/official-media-processing.ts');const {officialMediaAdapters}=await load('network/official-media-provider.ts');
+  const {parseDraftHandoff}=await import(pathToFileURL(join(root,'apps/web/src/app/platform/network-moderation/publishing/tidcs-draft-handoff.ts')).href);
+  const scope={authorUserId:randomUUID(),revisionId:randomUUID(),contentDigest:hash('synthetic official draft')};const raw=png();const prepared=await prepareOfficialMedia(new Request('http://127.0.0.1/synthetic',{method:'POST',body:raw,headers:{'content-type':'image/png','content-length':String(raw.length)}}));const q={bytes:prepared.bytes,checksum:prepared.verdict.sha256,contentType:prepared.verdict.contentType,byteSize:prepared.bytes.length,readyForPublication:false};assert.equal(q.checksum,hash(q.bytes));pass('existing MEDIA raster preflight on synthetic PNG');
+  const policy='SYNTHETIC-RC3FG-NOT-OWNER-APPROVED';let responsePolicy=policy,content='PASS',malware='PASS',unavailable=false,requests=[];
+  const binding={fetch:async r=>{const u=new URL(r.url);assert.equal(u.origin,'https://official-media.internal');assert.equal(r.method,'POST');assert.equal(r.headers.get('content-type'),'image/png');const bytes=new Uint8Array(await r.arrayBuffer());assert.equal(r.headers.get('x-input-sha256'),hash(bytes));requests.push(u.pathname);if(unavailable)throw Error('synthetic unavailable');if(u.pathname==='/normalize')return new Response(bytes,{headers:{'content-type':'image/png','x-decoded':'true','x-metadata-removed':'true','x-input-sha256':hash(bytes),'x-output-sha256':hash(bytes)}});assert.equal(u.pathname,'/screen');return Response.json({checksum:hash(bytes),policyVersion:responsePolicy,malware,content});}};
+  const {processor,moderator}=officialMediaAdapters(binding,policy);const port=(s,i)=>screenQuarantinedOfficialMedia(s,i,processor,moderator);const check=()=>screenForPreparation(scope,q,policy,async()=>true,port);
+  const result=await check();assert.deepEqual(requests,['/normalize','/screen']);assert.equal(result.outputSha256,q.checksum);assert.equal(result.attachmentCreated,false);assert.equal(result.publicationBlocked,true);assert.equal('bytes' in result,false);pass('actual host processing orchestration with synthetic service binding and metadata-only receipt');
+  responsePolicy='wrong-policy';await assert.rejects(check);responsePolicy=policy;pass('host refuses mismatched screening policy');
+  for(const v of ['BLOCKED','REVIEW_REQUIRED','PENDING','UNAVAILABLE']){content=v;await assert.rejects(check);}content='PASS';malware='BLOCKED';await assert.rejects(check);malware='PASS';unavailable=true;await assert.rejects(check);unavailable=false;pass('blocked, pending, review-required and unavailable provider outcomes fail closed');
+  let n=0;await assert.rejects(()=>screenForPreparation(scope,q,policy,async()=>++n===1,port),/MEDIA_AUTHORITY_REVOKED/);pass('revocation after synthetic processing denies receipt');
+  const base={projectId:randomUUID(),revision:1,compositionDigest:hash('synthetic composition'),locale:'en',title:'Synthetic',body:'Synthetic copy'};const s=await bindSource(base);const texts={ar:['عنوان تجريبي','نص تجريبي'],fr:['Titre de test','Texte de test'],es:['Título de prueba','Texto de prueba']};for(const [locale,[title,body]] of Object.entries(texts)){const input={locale,title,body,sourceDigest:s.sourceDigest,authorId:scope.authorUserId};const v=await bindVariant(input,s);const handoff=await reviewedHandoff(base,input,{sourceDigest:s.sourceDigest,variantDigest:v.variantDigest,reviewerId:randomUUID(),result:'copy_reviewed'},true);assert.deepEqual(parseDraftHandoff(handoff),handoff);}assert.equal(parseDraftHandoff({format:'tidcs-media-draft-v1',title:base.title,body:base.body,contentLocale:'en',publicationBlocked:true}).contentLocale,'en');pass('existing host draft importer accepts exact four supported locale contracts');
+  for(const l of languageMatrix('en').filter(x=>x.mediaCompatibility==='preparation_only')){assert.throws(()=>parseDraftHandoff({format:'tidcs-media-draft-v1',title:'Test',body:'Test',contentLocale:l.locale,publicationBlocked:true}));}pass('eight unsupported publisher languages refused, no silent language substitution');
+ }finally{unregister();}
+ const result={status:'PASS',gate:'RC3FG1-HOST-COMPATIBILITY',mode:'LOCAL_HOST_MODULES_SYNTHETIC_PROVIDER_NO_DB',baseline:overlay.baseline,checks,publicationBlocked:true,releaseReady:false,providerAuthorized:false};const output=join(root,'TIDCS-RC3FG1-HOST-'+Date.now()+'.json');await writeFile(output,JSON.stringify(result,null,2),{flag:'wx'});console.log(JSON.stringify({...result,evidence:output},null,2));
+}
+main().catch(e=>{console.error('RC3FG1 blocked:',e.message);process.exitCode=1;});

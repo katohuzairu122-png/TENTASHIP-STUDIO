@@ -1,0 +1,1 @@
+Use scripts/verify-p3c-close-fix-package.mjs, tests/p3c-library-close-fix-test.py and scripts/p3c-rehearse-close-fix.py. Do not execute the superseded original Python custody scripts in this candidate. See docs/P3C-SQLITE-CLOSE-FIX.md. Fresh isolated destinations only. No Docker or host mutation.

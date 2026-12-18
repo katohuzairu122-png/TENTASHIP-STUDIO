@@ -1,0 +1,6 @@
+RC3DE.1 — Group 05 candidate, local only
+1. Extract to a new D:/TIDCS-RC3DE1 folder.
+2. From TENTASHIP-TIDCS, node --experimental-strip-types --test tests/rc3de-campaign.test.mjs
+3. Use the existing tidcs-rc1-postgres container on loopback port 55432. Set TIDCS_ALLOW_RC3C_DB_REHEARSAL=yes and TIDCS_RC3C_DB_URL to the exact tidcs_rc3c_rehearsal URL using the container password (do not print it). Unset DATABASE_URL and NODE_OPTIONS.
+4. node scripts/rc3de-rehearse.mjs D:/TIDCS-HOST-RC3
+No overlay installation, permanent migration, cloud provisioning or deployment. Actual candidate DB acceptance pending.

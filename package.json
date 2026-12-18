@@ -1,0 +1,33 @@
+{
+  "name": "tentaship-tidcs-design-lab",
+  "version": "1.0.0-rc.3-fg.5d-b-candidate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --experimental-strip-types --test tests/*.test.mjs",
+    "preview": "npm run build && node preview/server.mjs",
+    "host:preflight": "node scripts/host-preflight.mjs",
+    "db:rehearse": "node scripts/db-rehearsal.mjs",
+    "video:render": "node scripts/render-video.mjs",
+    "audit:local": "node scripts/audit-local.mjs",
+    "host:draft-overlay": "node scripts/prepare-host-draft.mjs",
+    "video:narrate": "node scripts/render-narrated-video.mjs",
+    "accept:browser": "node scripts/browser-acceptance.mjs",
+    "host:rehearse": "node scripts/rehearse-host.mjs",
+    "accept:host": "node scripts/tidcs-rc07-browser.mjs",
+    "verify:rc1": "node scripts/verify-rc1.mjs",
+    "host:studio-rehearse": "node scripts/rehearse-rc2.mjs",
+    "accept:rc2": "node scripts/tidcs-rc2-browser.mjs",
+    "db:host-rehearse": "node scripts/host-db-rehearsal.mjs",
+    "host:rc3-rehearse": "node scripts/rehearse-rc3.mjs",
+    "db:rc3": "node scripts/rc3-db-rehearsal.mjs",
+    "rehearse:rc3de": "node scripts/rc3de-rehearse.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

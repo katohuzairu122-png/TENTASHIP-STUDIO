@@ -1,0 +1,5 @@
+RC3FG.1 — Group 06A/B compatibility candidate
+Extract into a separate local package directory. Run:
+node --experimental-strip-types --test tests/rc3fg-bridge.test.mjs
+node scripts/rc3fg-host-check.mjs "D:/TIDCS-HOST-RC3"
+No dependency installation, migrations, rebuild of the existing host or cloud credentials required. Requires existing host tsx dependency used by accepted DE3 browser tests. No host overlay is applied. Preserve all existing directories. PSC-01 remains locked.

@@ -1,0 +1,7 @@
+RC3FG.4 — offline real raster and publisher locale candidate
+Prerequisites: existing accepted RC3FG3 host at D:/TIDCS-HOST-RC3, Python with Pillow and PNG/JPEG/WebP support. ClamAV optional; a missing executable or scanner error is UNAVAILABLE. No automatic installs. No external provider credentials. Run from this package root:
+  python -c "import PIL; print(PIL.__version__)"
+  python integration/local-media-provider/test_provider.py
+  node --experimental-strip-types --test tests/rc3fg4-locale-candidate.test.mjs
+  node scripts/rc3fg4-host-check.mjs "D:/TIDCS-HOST-RC3"
+Host harness requires the accepted FG3 browser receipt TIDCS-RC3FG3-BROWSER-1797363259776.json. It verifies host hashes and migrations, tests the real host adapter using a subprocess on synthetic raster bytes, and evaluates 12 locale candidates against the existing shared parser and screening engine without changing the host. It writes only a metadata acceptance receipt. If Python/Pillow is missing, stop; do not install into the accepted host. The candidate is not a production provider, a policy activation, a language migration, a publication path, or a security sandbox. Visual moderation remains unavailable, even if the optional local ClamAV scan reports PASS.

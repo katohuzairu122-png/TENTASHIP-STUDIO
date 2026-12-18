@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "engine": "espeak",
+  "generated": [
+    {
+      "locale": "en",
+      "voice": "en",
+      "duration": 4.597687074829932,
+      "checksum": "9994dc87082ebe28bf19834e73bdafb6dceac4c8e16e2fc429c656cebd81db86"
+    },
+    {
+      "locale": "fr",
+      "voice": "fr-be",
+      "duration": 4.499591836734694,
+      "checksum": "af18581615edc003ff16274bb8a3acfb1176d35181dadaaa52e4cec4f6ad5124"
+    },
+    {
+      "locale": "es",
+      "voice": "es",
+      "duration": 5.671746031746031,
+      "checksum": "b5767e0ff62f358dcd18890d032d9e23147fe7ea3206bdae5e079ffe10b47352"
+    },
+    {
+      "locale": "de",
+      "voice": "de",
+      "duration": 4.854149659863945,
+      "checksum": "12c65ad8fadec683ef931735d6a17386fdb19dbf79bb02e06338682957d15b94"
+    },
+    {
+      "locale": "hi",
+      "voice": "hi",
+      "duration": 5.109160997732427,
+      "checksum": "3f2aea5d399d1bad912e0a6386cd5c15555d5e1d0cc73a582e553e012bd7d4d4"
+    },
+    {
+      "locale": "bn",
+      "voice": "bn",
+      "duration": 6.117052154195012,
+      "checksum": "14d4f98540bf06b0c3c2bdc16df7225cf5855b48e84ebb2f038dae6e52f3b95e"
+    },
+    {
+      "locale": "sw",
+      "voice": "sw",
+      "duration": 6.210839002267574,
+      "checksum": "c730dee3b32661adffdac103a16fffd3a6b16018fc5d238e838c5e64807d26ad"
+    },
+    {
+      "locale": "tr",
+      "voice": "tr",
+      "duration": 6.269795918367347,
+      "checksum": "eeec63aabde47ab9647c1273af32bde0422a26d5458fa14d33b547547f6a46a6"
+    },
+    {
+      "locale": "zh",
+      "voice": "zh",
+      "duration": 5.461814058956916,
+      "checksum": "240b59741b4f5580015dd5eedc2a0cd416b24b0818bf683b3c8c219900afbecb"
+    }
+  ],
+  "unavailable": [
+    "ar",
+    "ur",
+    "tl"
+  ],
+  "publicationBlocked": true,
+  "providerAuthorized": false,
+  "releaseReady": false
+}

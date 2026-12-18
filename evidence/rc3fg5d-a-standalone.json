@@ -1,0 +1,11 @@
+{
+  "gate": "RC3FG5D-A-STANDALONE",
+  "status": "PASS",
+  "standaloneTests": 329,
+  "newTests": 9,
+  "standaloneTypeScriptBuild": "PASS",
+  "hostAcceptance": "PENDING",
+  "publicationBlocked": true,
+  "releaseReady": false,
+  "providerAuthorized": false
+}

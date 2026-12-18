@@ -1,0 +1,4 @@
+Consolidated TIDCS RC2 local acceptance archive. Includes CSP and export patches. This is a preservation package, not a new feature version. Do not overwrite the tested RC2 installation or host. No rebuild or migration required.
+Optional receipt verification (extract archive to a separate folder first):
+  cd /d/TIDCS-RC2-ACCEPTED/TENTASHIP-TIDCS && node scripts/verify-rc2.mjs "D:/TIDCS-HOST-RC2"
+See docs/RC2-ACCEPTANCE.md. Original RC2-START.txt is for a fresh rehearsal only. Publication remains blocked; RC3 backend integration is next.

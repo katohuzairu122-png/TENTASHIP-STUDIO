@@ -1,0 +1,13 @@
+/** GROUP-07B.08: strictly local synthetic fixtures, never a live generation adapter. */
+import {fields,int,identifier,digest,fail} from './av-timeline.js';
+import {sha256} from './narration.js';
+export const locks=Object.freeze({providerAuthorized:false as const,publicationBlocked:true as const,releaseReady:false as const,externalCalls:0 as const,externalSpendMinor:0 as const});
+export const profile=Object.freeze({id:'local-fixture-v1',version:1,model:'fixed-fixtures-v1',policy:'synthetic-only-v1',currency:'USD',minorUnitScale:2,maximumMinor:0,outputCount:1,referenceCount:0});
+export const capabilities=Object.freeze(['image.decorative.v1','image.storyboard.v1','text.creative-brief.v1'] as const);
+export type Capability=typeof capabilities[number];
+export type Context={actorId:string;scopeId:string;projectId:string;projectRevision:number;compositionDigest:string;active:boolean;author:boolean;synthetic:boolean;impersonating:boolean};
+export type Brief={format:'tidcs-mock-brief-v1';capability:Capability;preset:'abstract-shapes-v1';profileId:'local-fixture-v1';classification:'synthetic-fixture';outputCount:1;references:[]};
+export function context(input:unknown):Context{const r=fields(input,['actorId','scopeId','projectId','projectRevision','compositionDigest','active','author','synthetic','impersonating']);if(r.active!==true||r.author!==true||r.synthetic!==true||r.impersonating!==false)fail('AUTHORITY_DENIED');return {actorId:identifier(r.actorId),scopeId:identifier(r.scopeId),projectId:identifier(r.projectId),projectRevision:int(r.projectRevision,1,Number.MAX_SAFE_INTEGER),compositionDigest:digest(r.compositionDigest),active:true,author:true,synthetic:true,impersonating:false};}
+export function brief(input:unknown):Brief{const r=fields(input,['format','capability','preset','profileId','classification','outputCount','references']);if(r.format!=='tidcs-mock-brief-v1'||!capabilities.includes(r.capability as Capability)||r.preset!=='abstract-shapes-v1'||r.profileId!==profile.id||r.classification!=='synthetic-fixture'||r.outputCount!==1||!Array.isArray(r.references)||Reflect.ownKeys(r.references).length!==1||r.references.length!==0)fail('CAPABILITY_OR_DISCLOSURE_DENIED');return {format:r.format,capability:r.capability as Capability,preset:r.preset,profileId:r.profileId,classification:r.classification,outputCount:1,references:[]};}
+export async function hash(domain:string,value:unknown){return sha256(new TextEncoder().encode(JSON.stringify([domain,value])));}
+export const makeBrief=(capability:Capability):Brief=>brief({format:'tidcs-mock-brief-v1',capability,preset:'abstract-shapes-v1',profileId:profile.id,classification:'synthetic-fixture',outputCount:1,references:[]});

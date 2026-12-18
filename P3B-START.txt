@@ -1,0 +1,8 @@
+P3B local mock-only workspace. Node >=22 with strip-types; no Docker or AI credentials.
+From this package root:
+node scripts/verify-p3b-package.mjs
+node --experimental-strip-types --test tests/*.test.mjs
+python -B tests/p3a-aac-timeline-test.py
+TIDCS_PORT=4177 node preview/server.mjs
+Open http://127.0.0.1:4177/preview/av-ai/index.html
+Enable local mock, prepare quote, explicitly approve, reserve, dispatch. Try timeout and reconcile. Nothing is persisted or sent to an external provider. No real AI generation or publication.

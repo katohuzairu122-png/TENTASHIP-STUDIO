@@ -1,0 +1,125 @@
+{
+  "source": "Owner terminal output, not independently rerun",
+  "browserReceipt": "TIDCS-RC3B-BROWSER-1797346138990.json",
+  "gate": "RC3B-BROWSER",
+  "mode": "LOCAL_NEXT_REAL_PROJECT_ROUTER_POSTGRESQL_READ_ADAPTERS",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "publicationBlocked": true,
+  "releaseReady": false,
+  "status": "PASS",
+  "unexpectedWrite": false,
+  "migrationSha256": "873bbdc4feb9e34c0354bd7aec2877584869cd2b408bc0045f6992ece7014c80",
+  "projectId": "4ef89b44-076c-43ef-884b-9d58a228ccb6",
+  "results": [
+    {
+      "name": "authorized studio and same-origin gateway load",
+      "result": "PASS"
+    },
+    {
+      "name": "create a server concept through browser and real SQL",
+      "result": "PASS"
+    },
+    {
+      "name": "reload and recover the server project in a second tab",
+      "result": "PASS"
+    },
+    {
+      "name": "save explicit revision and reject stale concurrent edit",
+      "result": "PASS"
+    },
+    {
+      "name": "history recovery appends a revision instead of overwriting history",
+      "result": "PASS"
+    },
+    {
+      "name": "cancelled open retains unsaved local design",
+      "result": "PASS"
+    },
+    {
+      "name": "different administrator sees no projects and cannot read the other author",
+      "result": "PASS"
+    },
+    {
+      "name": "stale account scope, unauthorized path and cross-site headers are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "current role revocation denies an already-open studio",
+      "result": "PASS"
+    },
+    {
+      "name": "database head, preserved historical contents and transactional audit match expected writes",
+      "result": "PASS"
+    }
+  ],
+  "hostFiles": [
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/publishing-workspace.tsx",
+      "sha256": "6c12dcd019e906902c8b725b0e5639c418350c8e237d06b292977371cb302f3f"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/page.tsx",
+      "sha256": "b8c7db8e8c5b02a38eb6b4e251fe34a2c3bc7a1935584c885e1ba726e371e143"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs-draft-handoff.ts",
+      "sha256": "75255a28138c02b0dd84f8ad23127490c2617912f9f371ceac00d6d0e81884a6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/page.tsx",
+      "sha256": "f5d5f58f785dff109c00046c4af3d2c646d7e99fa023ce5579315d858cb470e6"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/route.ts",
+      "sha256": "c514f87023bf5bfa72694d7f445d08f4bb114bb7afd7ccd85ab5879121ef8364"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-bundle.ts",
+      "sha256": "898604385378b1c41e55ad0b046ac24e0b87455b33a95acbb9cecafb48412efa"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/studio/[[...asset]]/studio-response.ts",
+      "sha256": "a0afb7c8fd97784fe09fe5d9ecbdff5db2a0d643867e219a2a8c9887e5f4fb32"
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "sha256": "e0a70dc78028762843275974d66c4df632fe0a5c05a2ec3860b69bf951a9a886"
+    },
+    {
+      "path": "apps/api/src/db/schema/tidcs-projects.ts",
+      "sha256": "c7bc6727b2352496a872fb0ea19b522f84656ec620063d51cc6c3cd03b6bcb4b"
+    },
+    {
+      "path": "apps/api/src/tidcs/projects.routes.ts",
+      "sha256": "3ebab7229f6e3e0cc7cd9788e4d7da13eee7fa83630631ef35e77169111ff9fd"
+    },
+    {
+      "path": "apps/api/src/tidcs/project-contract.ts",
+      "sha256": "733968e95e5a94c4ca913565d0083c0115c2b805d2bae59c304d53c1a3b63bc1"
+    },
+    {
+      "path": "apps/api/test/integration/tidcs-projects.integration.test.ts",
+      "sha256": "6fb08a6467458fd3cd7a4518e8899ae5736a4e61930e4a510cea301e812a92b6"
+    },
+    {
+      "path": "apps/api/src/index.ts",
+      "sha256": "8d186e3b0ba82626ea8dbbd7d5fadc65ac75d3f8b3b766379986e2440a732f4d"
+    },
+    {
+      "path": "apps/api/src/db/schema/index.ts",
+      "sha256": "227c5e795ee310e6cc83c3a714959346a1aee0ab0c6f83533d00d9740451b639"
+    },
+    {
+      "path": "apps/api/src/config/env.ts",
+      "sha256": "41e8c1dfc3337a02a60d16232a315226a751b3d3d06b0199c79a53ee40076ba7"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/projects-api/[[...parts]]/route.ts",
+      "sha256": "930f7898b733bd34d4e420a74895baced68dcfb7a1c612e26e1bdc6d466986a9"
+    },
+    {
+      "path": "apps/web/src/app/platform/network-moderation/publishing/tidcs/projects-api/[[...parts]]/gateway-policy.ts",
+      "sha256": "af42364584b3d826dce255e7e40438893ffc387808648ee4ca3e971d9c81bf67"
+    }
+  ]
+}

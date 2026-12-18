@@ -1,0 +1,3 @@
+HTTP smoke: 200 for /, /preview/production.mjs, /dist/05-campaign/planning.js, /preview/style.css on alternate loopback port 4175.
+Browser acceptance: blocked by managed Chromium ERR_BLOCKED_BY_ADMINISTRATOR; no interactive test completed.
+No remote writes, PRs, migrations or deployments performed.

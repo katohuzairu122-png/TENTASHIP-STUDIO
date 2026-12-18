@@ -1,0 +1,67 @@
+TAP version 13
+# (node:15127) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: closed gateway exposes only catalogue, CRUD intentions and read-only history
+ok 1 - closed gateway exposes only catalogue, CRUD intentions and read-only history
+  ---
+  duration_ms: 3.565001
+  type: 'test'
+  ...
+# Subtest: catalogue receipts refuse invented availability or release readiness
+ok 2 - catalogue receipts refuse invented availability or release readiness
+  ---
+  duration_ms: 1.087148
+  type: 'test'
+  ...
+# Subtest: campaign receipts refuse forged execution, missing digest or project mismatch
+ok 3 - campaign receipts refuse forged execution, missing digest or project mismatch
+  ---
+  duration_ms: 0.412537
+  type: 'test'
+  ...
+# Subtest: readiness always blocks publication and reports missing, stale and elapsed evidence
+ok 4 - readiness always blocks publication and reports missing, stale and elapsed evidence
+  ---
+  duration_ms: 0.281951
+  type: 'test'
+  ...
+# Subtest: UTC conversion refuses implicit time zone and invalid calendar date
+ok 5 - UTC conversion refuses implicit time zone and invalid calendar date
+  ---
+  duration_ms: 1.637511
+  type: 'test'
+  ...
+# Subtest: client forwards only explicit local commands with scope and no redirects
+ok 6 - client forwards only explicit local commands with scope and no redirects
+  ---
+  duration_ms: 108.356731
+  type: 'test'
+  ...
+# Subtest: client rejects misleading success and conflicts
+ok 7 - client rejects misleading success and conflicts
+  ---
+  duration_ms: 2.041539
+  type: 'test'
+  ...
+# Subtest: campaign overlay reconstructs accepted bundle and route then adds one browser asset
+ok 8 - campaign overlay reconstructs accepted bundle and route then adds one browser asset
+  ---
+  duration_ms: 68.338656
+  type: 'test'
+  ...
+# (node:15127) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# Subtest: project database gate expands only for exact local campaign database and flag
+ok 9 - project database gate expands only for exact local campaign database and flag
+  ---
+  duration_ms: 12.570163
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 621.91889

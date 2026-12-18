@@ -1,0 +1,438 @@
+
+> tentaship-tidcs-design-lab@0.5.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> tentaship-tidcs-design-lab@0.5.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: 60 starter combinations have bounded layers and unique required IDs
+ok 1 - 60 starter combinations have bounded layers and unique required IDs
+  ---
+  duration_ms: 5.348003
+  type: 'test'
+  ...
+# Subtest: geometry clamped and invalid coordinates rejected
+ok 2 - geometry clamped and invalid coordinates rejected
+  ---
+  duration_ms: 0.564809
+  type: 'test'
+  ...
+# Subtest: layer update immutable and accepts typography
+ok 3 - layer update immutable and accepts typography
+  ---
+  duration_ms: 0.471699
+  type: 'test'
+  ...
+# Subtest: layer validation rejects invalid colour, font size and opacity
+ok 4 - layer validation rejects invalid colour, font size and opacity
+  ---
+  duration_ms: 0.531869
+  type: 'test'
+  ...
+# Subtest: locked layers cannot be moved or changed until unlocked
+ok 5 - locked layers cannot be moved or changed until unlocked
+  ---
+  duration_ms: 0.443276
+  type: 'test'
+  ...
+# Subtest: reorder keeps original intact and changes stacking
+ok 6 - reorder keeps original intact and changes stacking
+  ---
+  duration_ms: 0.189254
+  type: 'test'
+  ...
+# Subtest: palette applies to linked colours, custom colour preserved
+ok 7 - palette applies to linked colours, custom colour preserved
+  ---
+  duration_ms: 0.450106
+  type: 'test'
+  ...
+# Subtest: custom layers can be added and removed; mandatory layers preserved
+ok 8 - custom layers can be added and removed; mandatory layers preserved
+  ---
+  duration_ms: 0.404558
+  type: 'test'
+  ...
+# Subtest: image fit and focal positioning
+ok 9 - image fit and focal positioning
+  ---
+  duration_ms: 0.512379
+  type: 'test'
+  ...
+# Subtest: raster signatures reject SVG and disguised files
+ok 10 - raster signatures reject SVG and disguised files
+  ---
+  duration_ms: 0.475474
+  type: 'test'
+  ...
+# Subtest: asset size and dimensions bounded
+ok 11 - asset size and dimensions bounded
+  ---
+  duration_ms: 0.271398
+  type: 'test'
+  ...
+# Subtest: locale whitelist and direction
+ok 12 - locale whitelist and direction
+  ---
+  duration_ms: 1.982718
+  type: 'test'
+  ...
+# Subtest: all proposed services unverified
+ok 13 - all proposed services unverified
+  ---
+  duration_ms: 0.249875
+  type: 'test'
+  ...
+# Subtest: all design templates valid
+ok 14 - all design templates valid
+  ---
+  duration_ms: 0.243256
+  type: 'test'
+  ...
+# Subtest: missing zone denied
+ok 15 - missing zone denied
+  ---
+  duration_ms: 0.174692
+  type: 'test'
+  ...
+# Subtest: business role cannot author official campaign
+ok 16 - business role cannot author official campaign
+  ---
+  duration_ms: 0.255534
+  type: 'test'
+  ...
+# Subtest: self approval denied
+ok 17 - self approval denied
+  ---
+  duration_ms: 0.407763
+  type: 'test'
+  ...
+# Subtest: publish unverified product denied
+ok 18 - publish unverified product denied
+  ---
+  duration_ms: 0.236605
+  type: 'test'
+  ...
+# Subtest: unmoderated publication denied
+ok 19 - unmoderated publication denied
+  ---
+  duration_ms: 1.455096
+  type: 'test'
+  ...
+# Subtest: revision mismatch denied
+ok 20 - revision mismatch denied
+  ---
+  duration_ms: 0.506601
+  type: 'test'
+  ...
+# Subtest: asset mismatch denied
+ok 21 - asset mismatch denied
+  ---
+  duration_ms: 0.618269
+  type: 'test'
+  ...
+# Subtest: publish and archive preserve original timestamp
+ok 22 - publish and archive preserve original timestamp
+  ---
+  duration_ms: 0.257527
+  type: 'test'
+  ...
+# Subtest: 24h exact boundary and future clock
+ok 23 - 24h exact boundary and future clock
+  ---
+  duration_ms: 0.186891
+  type: 'test'
+  ...
+# Subtest: same origin route
+ok 24 - same origin route
+  ---
+  duration_ms: 0.254211
+  type: 'test'
+  ...
+# Subtest: external redirect and encoded bypass rejected
+ok 25 - external redirect and encoded bypass rejected
+  ---
+  duration_ms: 0.255323
+  type: 'test'
+  ...
+# Subtest: cross-product route denied
+ok 26 - cross-product route denied
+  ---
+  duration_ms: 0.140831
+  type: 'test'
+  ...
+# Subtest: optimistic concurrency conflict
+ok 27 - optimistic concurrency conflict
+  ---
+  duration_ms: 0.431288
+  type: 'test'
+  ...
+# Subtest: ten catalogue records start unverified with stable IDs
+ok 28 - ten catalogue records start unverified with stable IDs
+  ---
+  duration_ms: 1.51801
+  type: 'test'
+  ...
+# Subtest: product revision is immutable and rejects stale updates
+ok 29 - product revision is immutable and rejects stale updates
+  ---
+  duration_ms: 0.754704
+  type: 'test'
+  ...
+# Subtest: product metadata validation rejects invalid locale, empty languages and unknown availability
+ok 30 - product metadata validation rejects invalid locale, empty languages and unknown availability
+  ---
+  duration_ms: 0.375544
+  type: 'test'
+  ...
+# Subtest: campaign drafts use product default audience and language
+ok 31 - campaign drafts use product default audience and language
+  ---
+  duration_ms: 0.929456
+  type: 'test'
+  ...
+# Subtest: invalid campaign identities and audiences are refused
+ok 32 - invalid campaign identities and audiences are refused
+  ---
+  duration_ms: 0.697547
+  type: 'test'
+  ...
+# Subtest: invalid dates, empty title and duplicate channels are refused
+ok 33 - invalid dates, empty title and duplicate channels are refused
+  ---
+  duration_ms: 0.400342
+  type: 'test'
+  ...
+# Subtest: local readiness checks required catalogue and campaign information
+ok 34 - local readiness checks required catalogue and campaign information
+  ---
+  duration_ms: 2.139424
+  type: 'test'
+  ...
+# Subtest: ready plans remain blocked from publication even with claimed availability
+ok 35 - ready plans remain blocked from publication even with claimed availability
+  ---
+  duration_ms: 3.171644
+  type: 'test'
+  ...
+# Subtest: local review follows state machine and revisions
+ok 36 - local review follows state machine and revisions
+  ---
+  duration_ms: 3.536051
+  type: 'test'
+  ...
+# Subtest: in-review and reviewed plans cannot be directly edited
+ok 37 - in-review and reviewed plans cannot be directly edited
+  ---
+  duration_ms: 2.300125
+  type: 'test'
+  ...
+# Subtest: product revisions invalidate review snapshot; resubmission possible
+ok 38 - product revisions invalidate review snapshot; resubmission possible
+  ---
+  duration_ms: 3.279025
+  type: 'test'
+  ...
+# Subtest: changed output, deleted output and wrong locale block review
+ok 39 - changed output, deleted output and wrong locale block review
+  ---
+  duration_ms: 2.251813
+  type: 'test'
+  ...
+# Subtest: asset provenance changes invalidate review
+ok 40 - asset provenance changes invalidate review
+  ---
+  duration_ms: 0.656957
+  type: 'test'
+  ...
+# Subtest: invalid action, stale revision and blank note are rejected
+ok 41 - invalid action, stale revision and blank note are rejected
+  ---
+  duration_ms: 0.476316
+  type: 'test'
+  ...
+# Subtest: archive is terminal and preserves history
+ok 42 - archive is terminal and preserves history
+  ---
+  duration_ms: 0.592721
+  type: 'test'
+  ...
+# Subtest: planning restore validates duplicate IDs, forged status and invalid history
+ok 43 - planning restore validates duplicate IDs, forged status and invalid history
+  ---
+  duration_ms: 0.59948
+  type: 'test'
+  ...
+# Subtest: v04 local storage recovers without losing original production data
+ok 44 - v04 local storage recovers without losing original production data
+  ---
+  duration_ms: 1.089897
+  type: 'test'
+  ...
+# Subtest: v05 portable backup preserves product and plan records
+ok 45 - v05 portable backup preserves product and plan records
+  ---
+  duration_ms: 1.397629
+  type: 'test'
+  ...
+# Subtest: local review fingerprint detects changed campaign content after backup manipulation
+ok 46 - local review fingerprint detects changed campaign content after backup manipulation
+  ---
+  duration_ms: 0.679631
+  type: 'test'
+  ...
+# Subtest: publication pages are independent deep copies
+ok 47 - publication pages are independent deep copies
+  ---
+  duration_ms: 2.29075
+  type: 'test'
+  ...
+# Subtest: page limits, duplicate identifiers and empty titles rejected
+ok 48 - page limits, duplicate identifiers and empty titles rejected
+  ---
+  duration_ms: 0.662164
+  type: 'test'
+  ...
+# Subtest: reordering preserves inputs and handles boundaries
+ok 49 - reordering preserves inputs and handles boundaries
+  ---
+  duration_ms: 0.80504
+  type: 'test'
+  ...
+# Subtest: storyboard duration validation and total runtime
+ok 50 - storyboard duration validation and total runtime
+  ---
+  duration_ms: 0.337917
+  type: 'test'
+  ...
+# Subtest: quality always blocks publication and flags missing brand, hero and QR
+ok 51 - quality always blocks publication and flags missing brand, hero and QR
+  ---
+  duration_ms: 0.424157
+  type: 'test'
+  ...
+# Subtest: asset provenance is required even when a local image exists
+ok 52 - asset provenance is required even when a local image exists
+  ---
+  duration_ms: 0.396316
+  type: 'test'
+  ...
+# Subtest: AI brief is offline, uses actual composition, no release claims
+ok 53 - AI brief is offline, uses actual composition, no release claims
+  ---
+  duration_ms: 0.442815
+  type: 'test'
+  ...
+# Subtest: valid legacy v03 workspace gets new production defaults
+ok 54 - valid legacy v03 workspace gets new production defaults
+  ---
+  duration_ms: 1.510288
+  type: 'test'
+  ...
+# Subtest: backup accepts publication, output and storyboard snapshots
+ok 55 - backup accepts publication, output and storyboard snapshots
+  ---
+  duration_ms: 1.912834
+  type: 'test'
+  ...
+# Subtest: backup rejects missing current session, invalid references and duplicate keys
+ok 56 - backup rejects missing current session, invalid references and duplicate keys
+  ---
+  duration_ms: 0.831659
+  type: 'test'
+  ...
+# Subtest: backup rejects markup in export-sensitive colours, bad geometry and untrusted URL
+ok 57 - backup rejects markup in export-sensitive colours, bad geometry and untrusted URL
+  ---
+  duration_ms: 0.69211
+  type: 'test'
+  ...
+# Subtest: all product/family/format/locale combinations validate after creation
+ok 58 - all product/family/format/locale combinations validate after creation
+  ---
+  duration_ms: 10.077697
+  type: 'test'
+  ...
+# Subtest: backup rejects unsupported versions, too many pages, invalid scene lengths
+ok 59 - backup rejects unsupported versions, too many pages, invalid scene lengths
+  ---
+  duration_ms: 0.641063
+  type: 'test'
+  ...
+# Subtest: portable empty-image backup round trips with production data
+ok 60 - portable empty-image backup round trips with production data
+  ---
+  duration_ms: 1.436137
+  type: 'test'
+  ...
+# Subtest: portable restore rejects unsafe image data before decoding
+ok 61 - portable restore rejects unsafe image data before decoding
+  ---
+  duration_ms: 0.542074
+  type: 'test'
+  ...
+# Subtest: eight design families cover all products, dimensions and valid geometries
+ok 62 - eight design families cover all products, dimensions and valid geometries
+  ---
+  duration_ms: 18.330153
+  type: 'test'
+  ...
+# Subtest: layout families have differing hero and headline positions
+ok 63 - layout families have differing hero and headline positions
+  ---
+  duration_ms: 0.335664
+  type: 'test'
+  ...
+# Subtest: Arabic starter copy and mirrored RTL positions
+ok 64 - Arabic starter copy and mirrored RTL positions
+  ---
+  duration_ms: 0.380421
+  type: 'test'
+  ...
+# Subtest: Urdu uses RTL layout, manual copy remains editable
+ok 65 - Urdu uses RTL layout, manual copy remains editable
+  ---
+  duration_ms: 0.241973
+  type: 'test'
+  ...
+# Subtest: invalid family rejected and concept presets are valid
+ok 66 - invalid family rejected and concept presets are valid
+  ---
+  duration_ms: 0.338168
+  type: 'test'
+  ...
+# Subtest: QR preview only accepts configured candidate HTTPS host
+ok 67 - QR preview only accepts configured candidate HTTPS host
+  ---
+  duration_ms: 0.448103
+  type: 'test'
+  ...
+# Subtest: QR geometry deterministic with quiet zone and valid module path
+ok 68 - QR geometry deterministic with quiet zone and valid module path
+  ---
+  duration_ms: 25.55132
+  type: 'test'
+  ...
+# Subtest: 300 DPI leaflet and exact pixel media dimensions
+ok 69 - 300 DPI leaflet and exact pixel media dimensions
+  ---
+  duration_ms: 0.249565
+  type: 'test'
+  ...
+# Subtest: QR bounds and RTL alignment in every format
+ok 70 - QR bounds and RTL alignment in every format
+  ---
+  duration_ms: 0.541494
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 231.89937

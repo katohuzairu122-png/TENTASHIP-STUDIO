@@ -1,0 +1,1849 @@
+{
+  "format": "tidcs-p4c-formal-gate-register-v1",
+  "sourceSha256": "a680db36d5399454f46a12f67991a125b90ad0d2069f43a97845aa1fa99d8547",
+  "scope": "Not an acceptance disposition; evidence candidates require review; no formal gate PASS.",
+  "gates": [
+    {
+      "id": "07B.01/T01",
+      "requirement": "Legacy silent timeline and all inherited tests remain unchanged and passing.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T02",
+      "requirement": "Six-scene 60-second fixture produces exactly 1,800 frames and 1,323,000 ticks.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T03",
+      "requirement": "Correct half-open frame/scene boundaries and terminal selection.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T04",
+      "requirement": "Non-frame-aligned narration remains sample-exact; explicit extension required.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T05",
+      "requirement": "Reject empty, oversized, duplicate, overlapping, gapped, negative, fractional and coercible input.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T06",
+      "requirement": "Reject unknown keys, invalid locale, arbitrary URL, injected authority/provider/release fields.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T07",
+      "requirement": "Canonical digest stable across property ordering; changes for material edits.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T08",
+      "requirement": "Stale expected revision refused; original captured source preserved byte-for-byte.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T09",
+      "requirement": "Current confirmed exact narration contract accepted via a trusted fixture; stale, archived, foreign, malformed or tampered evidence refused. Fixture results are not native custody acceptance.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.01/T10",
+      "requirement": "Build/typecheck, package integrity, scoped tests and full regression evidence; no network or database writes for pure domain tests.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1-foundation.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Full unified source-bound editor, verified narration placement into same saved project and complete gate-specific evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C01",
+      "requirement": "Strict definition parser rejects extra keys, missing parts, duplicate IDs, bad types, cyclic/disconnected rig, invalid pivots and bounds.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C02",
+      "requirement": "Missing, unapproved, revoked, digest-mismatched, wrong institution or incompatible art is denied; synthetic fixture is not approved artwork.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C03",
+      "requirement": "Brand geometry and color protected; unauthorized recolor, mirroring, substitution and required-mark occlusion rejected; source bytes unchanged.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C04",
+      "requirement": "Neutral pose and explicit variants render deterministic transform values at exact first, intermediate and final frame; terminal frame absent.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C05",
+      "requirement": "Nested pivots, parent/child order, stable z-order, limits, integer interpolation and single-frame behavior verified.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C06",
+      "requirement": "Clip overlap, implicit trim/retime, unknown gesture, excessive resource demand rejected before allocation.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C07",
+      "requirement": "Reference six-scene fixture produces exact 1,800 frames and 1,323,000 ticks; scene boundaries and reuse work.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C08",
+      "requirement": "Revision conflict leaves original timeline/scene unchanged; digest stable under property reorder and sensitive to material changes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C09",
+      "requirement": "Narration source is current and exact; stale/archived/foreign data refused; no invented lip sync or silent substitution.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C10",
+      "requirement": "Guided/advanced presentation uses one contract; reduced-motion and RTL do not alter source; preserve captions and locked mark.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C11",
+      "requirement": "All legacy tests pass, typecheck, package hashes and executable domain regression evidence; no host, external provider or database writes in pure tests.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.02/C12",
+      "requirement": "After RC3H1-C final acceptance and 07B.01 implementation, native integration requires actual approved Tentabot asset pack and browser/renderer/rights acceptance. No synthetic or architecture-only evidence counted as native PASS.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1-foundation.test.mjs",
+      "remainingReview": "Approved Tentabot art, rights, actual instance composition and native character rendering. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M01",
+      "requirement": "Legacy design/scene/export behavior and prior regression tests unchanged; exact source captured bytes preserved.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M02",
+      "requirement": "Strict parser rejects unknown keys, malformed references, duplicate IDs, invalid bounds, nonfinite/coercible values and excessive counts.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M03",
+      "requirement": "Exact 1800 frames/1,323,000 ticks, half-open intervals and terminal rejection; no accumulated timing drift.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M04",
+      "requirement": "Golden transform values for identity, translation, pivoted rotation, scale, opacity and character parent/child; deterministic integer interpolation and negative tie rounding.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M05",
+      "requirement": "First/intermediate/final frames, single-frame clips, hold and linear interpolation; same-channel overlap rejected, disjoint channels accepted.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M06",
+      "requirement": "Scene duplicate remaps IDs; reorder and resize are atomic, preserve immutable source and flag audio alignment unresolved.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M07",
+      "requirement": "Revision conflict, failed command, cancellation and undo/redo preserve prior source and create no unauthorized revision.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M08",
+      "requirement": "Protected layers cannot be unlocked through motion commands; transformed bounds, visibility, conservative occlusion, required claims and brand rules fail closed.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M09",
+      "requirement": "Guided and advanced equivalent edits produce identical canonical content; property reordering stable, material edits change digest; UI state not part of digest.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M10",
+      "requirement": "Layout contain and explicit portrait/landscape/square profiles; zoom-independent pointer mapping, keyboard edits, mobile usability, RTL and reduced-motion preview.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M11",
+      "requirement": "Stale/foreign/revoked/tampered assets rejected before decoding; synthetic character never passes as approved Tentabot; no arbitrary provider, storage or publication paths.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M12",
+      "requirement": "Preview and evaluator agree at sampled frames, stale/cancelled frame requests do not replace current preview; bounded resource handling and diagnostics.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M13",
+      "requirement": "Build/typecheck, package integrity, pure domain and isolated browser tests, full regression results recorded. No native PASS implied by mock/architecture results.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.03/M14",
+      "requirement": "After prior gates, native host browser verifies actual source-bound scene editor and authorization, with approval and publication blocked. Formal audiovisual render acceptance remains 07B.12.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p1b-editing.test.mjs; tests/av-p1c-studio.test.mjs",
+      "remainingReview": "Native persistence, authorized assets, full interactive/mobile acceptance and single connected scene compositor. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S01",
+      "requirement": "Legacy narration, custody, silent video and all inherited regression tests pass; no prior manifest drift.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S02",
+      "requirement": "Exact 735-tick frame mapping, 60s and 120s bounds, half-open terminal and no cumulative drift.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S03",
+      "requirement": "Whole WAV unchanged; explicit extension/shortening proposal, no hidden crop/pad/stretch; edge S=22051 verified.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S04",
+      "requirement": "Cue offset exact, caption bytes unchanged, scene-crossing and sub-frame cue retained, gaps silent.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S05",
+      "requirement": "Reject unknown fields, NaN/fractional/negative/out-of-range values, invalid overlaps, duplicate IDs, bad limits and malicious refs before allocation.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S06",
+      "requirement": "Current confirmed exact production input accepted through trusted fixture; foreign, revoked, stale, archived, reserved, missing and tampered input rejected.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S07",
+      "requirement": "Validate WAV/cue/source/locale/origin consistency using existing digest rules; no browser authority or synthetic receipt elevation.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S08",
+      "requirement": "Mouth energy determinism and exact threshold, min/max PCM, silent gaps, interior silence, speaker boundaries, disabled/voiceover; no phoneme claims.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S09",
+      "requirement": "Scene-local speaker assignment and approved rig/variant only; reject absent targets, overlaps and conflicting mouth writers.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S10",
+      "requirement": "Gesture anchor ceil mapping and explicit offset/fit; conflict/scene overflow fails closed; source edit invalidates binding.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S11",
+      "requirement": "Expected revision conflicts and canonical digest changes; original source/WAV immutable, undo is new revision.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S12",
+      "requirement": "Real browser playback, pause/resume/seek, explicit gaps, terminal, throttling, rejected autoplay and interrupted audio; report measured foreground clock deviation and dropped frames.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S13",
+      "requirement": "Abort/epoch race, changed actor/head/asset state, stale fetch disposal, URL/buffer cleanup and cross-scope isolation; revalidate after asynchronous work.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S14",
+      "requirement": "Keyboard and mobile guided controls, RTL, captions and reduced-motion preview, no implicit locale/voice substitution.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S15",
+      "requirement": "Actual native trusted custody + approved rig integration following RC3H1-C and 07B.01–03 gates; exact project/audio/character provenance, zero publication writes, blocked flags preserved.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.04/S16",
+      "requirement": "Type/build, syntax, scoped and full regression, package hash, actual host evidence and cleanup; no release or provider activation claims.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2a-sync.test.mjs",
+      "remainingReview": "Actual current host WAV/cues into edited production, real speaker rig, gesture application and native playback measurements. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C01",
+      "requirement": "Legacy captions/narration/custody/silent video behavior and inherited regression unchanged.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C02",
+      "requirement": "Exact sample mapping and half-open selection, terminal and gaps, no overlap; 30fps visibility arithmetic verified.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C03",
+      "requirement": "Non-frame-aligned and minimum-length cues preserved in sidecars, zero-frame burn-in rejected without altering text/timing.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C04",
+      "requirement": "Current verified source and exact lineage accepted through trusted fixture; foreign/revoked/stale/archived/tampered denied.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C05",
+      "requirement": "Exact text preservation, composite IDs, duplicate/overlap/unknown keys/unsafe integer and malformed Unicode rejected.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C06",
+      "requirement": "All twelve locale fixtures, bidi mixed text and complex-script shaping validated by actual output inspection.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C07",
+      "requirement": "Grapheme-safe wrap, no dropped text, unsupported glyph/overflow hard errors; pinned font rights/version evidence.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C08",
+      "requirement": "All three aspect ratios, safe rectangle, actual ink bounds and protected layer collision checked; impossible fit blocks.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C09",
+      "requirement": "Approved style profiles only, actual contrast target check, revision conflict and non-destructive undo.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C10",
+      "requirement": "Exact reading-rate/dwell diagnostic rules and review state; no inferred word timing or auto-retime.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C11",
+      "requirement": "Deterministic SRT/VTT byte fixtures, floor-ms endpoints, literal text/ampersand handling, safe names and bounded bytes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C12",
+      "requirement": "Representative player parsing/readback, correct cue intervals and text; distinguish sidecar from burn-in.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C13",
+      "requirement": "Shared clock playback/seek/pause/terminal, mobile/RTL/keyboard/transcript and reduced-motion behavior tested in browser.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C14",
+      "requirement": "Abort, scope change, stale response, bounded work and cleanup, no cross-project data or network provider.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C15",
+      "requirement": "Preview and renderer consume same immutable caption layout and frame selection; rendered visual and encoded sync acceptance deferred to 07B.07.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C16",
+      "requirement": "Native integration after predecessor acceptance; authoritative source, real browser acceptance, blocked flags, zero publication writes, cleanup.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.05/C17",
+      "requirement": "Build/typecheck, targeted/full regression, package integrity and verified host evidence.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2b-captions.test.mjs",
+      "remainingReview": "Approved font inventory, complex-script shaping, real speech, native protected-layer layout and accessibility. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E01",
+      "requirement": "Legacy silent concept timeline/render tests and immutable captured designs unchanged.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E02",
+      "requirement": "Strict parser/closed preset versions reject malformed values, refs, unsupported effects, stale/unknown bindings.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E03",
+      "requirement": "Cut selection, half-open intervals, exact terminal behavior; no first-scene or phantom boundary.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E04",
+      "requirement": "Exact 30-frame and 2-frame weights/offsets, deterministic rounding, no cumulative drift; endpoint continuity.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E05",
+      "requirement": "60s reference remains 1800 frames and 1,323,000 ticks; no audio, cue or scene retiming.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E06",
+      "requirement": "Crossfade/slide synthetic fixture evaluates both planes at specified frames, clips safely, no uninitialized pixels.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E07",
+      "requirement": "Protected plane/source ordering and underlay invariance; equivalent context required, changed claims/rights/QR or layout blocked.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E08",
+      "requirement": "Speaking-character, material UI and stale-context persistence rejected; incoming character evaluated only at actual current frame.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E09",
+      "requirement": "Caption intervals and sidecar bytes preserved; transition-frame visibility and collision validated, zero-frame burn-in blocked.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E10",
+      "requirement": "Highlight/marker bounds, stroke and contrast checks; hidden/revoked target and protected overlaps rejected.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E11",
+      "requirement": "Closed nonoscillatory effect vocabulary; no arbitrary code, remote resources or unapproved color/flash presets. Combined frame QA required.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E12",
+      "requirement": "Atomic revision edits, undo/redo and reorder/rebind conflict tests; no silent cut conversion or stale overwrite.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E13",
+      "requirement": "Bounds and quotas including two-plane combined complexity, overlays, frame count, memory, cancellation and release of buffers.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E14",
+      "requirement": "Canonical effect/compatibility receipt changes when dependency changes; valid historical record cannot authorize new render.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E15",
+      "requirement": "Shared transport, seek/replay determinism, stale epoch discarded, revoked actor denied and buffers cleared.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E16",
+      "requirement": "Guided/advanced equivalence, mobile/keyboard, reduced-motion and accessible captions; actual native browser evidence required.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E17",
+      "requirement": "07B.07 uses same evaluated frame states; actual encoded video validation, policy and quality acceptance remain distinct.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.06/E18",
+      "requirement": "No external provider calls, publication, storage writes or weakened permissions; existing H1C acceptance preserved.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p2c-effects.test.mjs",
+      "remainingReview": "Actual edited scene/character composition, protected regions and native visual acceptance. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R01",
+      "requirement": "Verify exact accepted predecessor and legacy baseline; full inherited tests and prior 24 fps concept export unchanged; native integration gate satisfied separately.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R02",
+      "requirement": "Strict manifest/profile parser rejects unsupported values, malformed refs, user paths/flags/URLs, injected authority, invalid dimensions and over-limit inputs.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R03",
+      "requirement": "Trusted current confirmed narration and exact assets resolved; stale/archived/foreign/revoked/tampered inputs denied, synthetic receipts cannot grant authority.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R04",
+      "requirement": "60s fixture exact 1800 frames and 1323000 ticks; all three HD profiles decode at 30 CFR, correct dimensions/PTS, no extra terminal frame.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R05",
+      "requirement": "Exact PCM copy, whole-asset placement, silence, non-aligned 31-frame fit and no hidden trim/stretch; expected derivative 1600 samples/frame.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R06",
+      "requirement": "Real local MP4 H.264/AAC candidate encodes and fully decodes; closed stream map, intended SDR metadata, no unexpected stream, valid duration/size.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R07",
+      "requirement": "Encoder delay/padding and playable decoded length established; synthetic impulses align within proposed tolerance, no cumulative drift or unaccounted missing speech.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R08",
+      "requirement": "Shared evaluator output: scene/keyframe/gesture, compatible transition endpoints, protected planes and caption selection match exact frame rules.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R09",
+      "requirement": "Incompatible transitions, protected collisions, wrong QR, obscured required text/branding/mark, missing glyphs and incorrect layout block render or output verification.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R10",
+      "requirement": "Multilingual approved font and shaping fixtures, sidecar exact hashes/readback, burn-in zero-frame cue block; no hidden cue edits.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R11",
+      "requirement": "All source, environment, frame-stream, PCM and artifact digests verified; repeated pinned render comparison; explicit scope of reproducibility, no unsupported cross-platform claim.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R12",
+      "requirement": "Approved executable/capability, no shell injection or network, private filesystem scope, bounded stdout/diagnostics, process containment and dependency licensing evidence.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R13",
+      "requirement": "At-limit and over-limit resource tests with backpressure; enforce scratch/output/memory/time caps, no all-frame allocation, fail without silent downgrade.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R14",
+      "requirement": "Cancel/timeout/interrupt and owned-process cleanup; verified no live children or unowned deletion; interrupted attempts never succeed.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R15",
+      "requirement": "Source edit, archive/revocation mid-render or before promotion, stale async epoch and idempotence conflict rejected; no fresh current authority from prior output.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R16",
+      "requirement": "Encoder nonzero, zero-exit invalid media, truncation, extra stream, wrong PTS, corruption, probe failure, disk full and cleanup failure cannot produce success receipt.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R17",
+      "requirement": "Atomic no-overwrite local promotion, verified bytes and cleanup before final receipt; interrupted promotion reconciled; no arbitrary output path or public access.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R18",
+      "requirement": "Actual protected decoded quality and QR/legibility/readability evidence, approved safety checks and representative player playback; unresolved review stays blocked.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R19",
+      "requirement": "Guided/advanced parity, mobile readiness/review, keyboard controls, progress/cancel, safe error diagnostics; no browser screen recording or remote shell.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.07/R20",
+      "requirement": "Native isolated Windows end-to-end candidate using real authorized assets/narration; package/build/regression and recovery evidence; no production/publisher/provider writes; all output flags remain blocked.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3a-render.test.mjs; tests/p3a-aac-timeline-test.py; render receipt",
+      "remainingReview": "Arbitrary immutable production input; full 60/120-second workloads, resource and cancellation evidence, production compositor and fonts. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A01",
+      "requirement": "Default-off: no live adapter, external call or charge; existing local production still functional",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A02",
+      "requirement": "Unknown capability, model, fields, out-of-range values and invalid canonical inputs refused",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A03",
+      "requirement": "Trusted current role/project/source resolution; foreign scope and revoked staff denied",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A04",
+      "requirement": "Profile/model/policy change invalidates old approval and quote; no fallback",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A05",
+      "requirement": "Actual payload disclosure allowlist, data minimization and rights; sensitive/uncertain content rejected",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A06",
+      "requirement": "No secret, remote handle, prompt payload or signed URL leaks in client, logs, receipts or errors",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A07",
+      "requirement": "Closed endpoint/egress/redirect policy tested with synthetic transports; no live network exercised",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A08",
+      "requirement": "Exact quote binding, expiry, currency/unit arithmetic and unknown maximum rejection",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A09",
+      "requirement": "Atomic multi-limit reservation under concurrency; duplicate cannot overspend or dispatch twice",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A10",
+      "requirement": "Reconciliation idempotent; partial/failed/cancelled/unknown outcomes retain correct exposure",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A11",
+      "requirement": "Timeout after dispatch enters unknown; no resend or implicit budget release",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A12",
+      "requirement": "Monotonic state transitions and event dedupe; malformed/foreign/replayed status events rejected",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A13",
+      "requirement": "Kill switch and role/source revocation block new dispatch and import; in-flight outcome tracked",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A14",
+      "requirement": "Cancellation, unsupported cancel, late response and crash recovery preserve evidence",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A15",
+      "requirement": "Output byte/type/signature/size/dimension/count validation and bounded resource processing",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A16",
+      "requirement": "Quarantine cannot bypass preflight, rights, independent moderation and review; unavailable evidence blocks",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A17",
+      "requirement": "Immutable input/output lineage, derivative digests, stale/archive denial and scope rechecks",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A18",
+      "requirement": "External audio/video and arbitrary code/URL cannot enter unsupported current intake or renderer",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A19",
+      "requirement": "Brand, Tentabot, product claims, protected information and local rendering contract remain intact",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A20",
+      "requirement": "Accessible guided/advanced disabled/mock UI; truthful labels and explicit consent; no automatic requests",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A21",
+      "requirement": "Fault injection proves partials cleaned or explicitly quarantined; no success with unresolved cleanup",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.08/A22",
+      "requirement": "Exact package/test/build and isolated host regression after predecessor acceptance; no provider, billing, publication, production or migration writes; blocked flags verified",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p3b-mock-generation.test.mjs; domain report",
+      "remainingReview": "Durable accounting, actual host principal and isolated traffic/egress evidence; external provider withheld. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L01",
+      "requirement": "Exact inherited source/package/receipt chain verified; RC3H1-C supervised final receipt and combined browser regression plus all relevant predecessor acceptance present.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L02",
+      "requirement": "Existing raster and narration custody/limits/authority and official-media raster attachment contracts unchanged; no parallel authority or public storage.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L03",
+      "requirement": "Closed schemas reject foreign fields, malformed/duplicate JSON, invalid digests, paths, URLs, user role/state/approval spoof and unsupported components/origins.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L04",
+      "requirement": "Current active author and project-owner checks for all operations; foreign project/asset, unauthenticated/cashier/revoked actor, stale scope and CSRF rejected without metadata leakage.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L05",
+      "requirement": "Exact component inventory derived from selected caption mode; missing, extra, duplicate or altered component, sidecar/transcript and hash/length mismatches blocked.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L06",
+      "requirement": "Verified 07B.07 real MP4 candidate with correct environment, manifest, frame/PTS/audio/cue/protected evidence accepted only via trusted independent verification; forged local receipt cannot confirm.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L07",
+      "requirement": "Exact source lineage resolved from authoritative project and narration `productionInput`; stale, archived, foreign, corrupted or rights-withdrawn input cannot confirm.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L08",
+      "requirement": "Decode/scan isolation tests for malformed/unsupported container, spoofed MIME, excessive dimensions/frames, malformed captions, hostile metadata, verifier unavailable/timeout and resource exhaustion; no trust downgrade.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L09",
+      "requirement": "Bounded streamed transport and scratch: boundary sizes, chunk order, exact replay, conflicting duplicate, short/oversized/truncated input, cancel, stalled client; no whole-MP4 buffering.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L10",
+      "requirement": "Atomic per-project/actor/environment quotas under concurrent reservations; physical staging/retained counters and archived bytes counted; missing global cap fails closed.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L11",
+      "requirement": "Scoped idempotency and lease/epoch fencing: lost response, duplicate request, stale worker and cancellation race cannot create conflicting or multiple confirmations.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L12",
+      "requirement": "Conditional-create store collision and metadata/byte mismatch tests; immutable final keys; no overwrite of confirmed object or cross-environment lookup.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L13",
+      "requirement": "Fault after each component write, after all writes before DB confirmation and after DB commit before response; trusted exact reconciliation, no early exposure or duplicate audit.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L14",
+      "requirement": "Mid-flight source edit, rights withdrawal, role revocation and lease expiry prevent new confirmation; residual objects inaccessible, reservations retained until safe cleanup.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L15",
+      "requirement": "Confirmed immutable identity/origin/component digests and transactional audit; unauthorized update/delete/truncate blocked in disposable registry test; no new review authority.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L16",
+      "requirement": "Private retrieval only after verified component/segment integrity; missing/corrupt object and segment/manifest mismatch deny before response bytes; incident recorded.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L17",
+      "requirement": "Actual browser authenticated bounded MP4 range preview/seek and sidecar retrieval; correct range headers, caps, invalid/multi-range denial, no public URL/cache, safe download metadata.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L18",
+      "requirement": "Archive idempotence and authorized historical inspection; stale/archived assets labelled, never current production or attachment eligible; revoked owner denied history.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L19",
+      "requirement": "Currentness invalidation on project/timeline/asset/rights/policy change; historical digest preserved; new output must have new manifest/version; no source relabel.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L20",
+      "requirement": "No public sharing, attachment or publication routes; all candidate flags fixed, synthetic-only assets cannot escape test mode; external generated video/voice refused.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L21",
+      "requirement": "Accessible guided/advanced and mobile metadata/preview journeys, bounded filtering/pagination, localized status, accurate progress, safe audit/log redaction and no cross-scope enumeration.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L22",
+      "requirement": "Owned staging cleanup and recovery after interruption; storage/DB consistency and quota accounting; isolated restore verification; retained archive not deleted, no false cleanup receipt.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.09/L23",
+      "requirement": "Native isolated actual end-to-end candidate acceptance: render -> verify -> durable custody -> reload -> inspect provenance -> preview/seek -> stale/archive -> denial; package/build/host restoration evidence; no provider/billing/publication/production writes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/p3c-library-close-fix-test.py; custody lifecycle",
+      "remainingReview": "Authoritative scoped host private storage, chunked intake and range retrieval, recovery, security scan and rights evidence. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-01",
+      "requirement": "Existing six static templates, concept rendering, product metadata proposal and campaign planning regressions pass unchanged.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-02",
+      "requirement": "Installed schema, arbitrary evidence string and client availability claim cannot establish release. Product proposal still forced unverified.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-03",
+      "requirement": "Closed template and claim schemas reject malformed/unknown/oversized inputs, duplicate keys and unstable canonicalization; exact digest reproducibility across runtimes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-04",
+      "requirement": "Template revision/approval resolved independently; retired, forged or incompatible template rejected for new production; earlier revision remains intact.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-05",
+      "requirement": "Eight synthetic templates instantiate via existing project authority with all mandatory zones, explicit locale/profile and no hidden defaults.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-06",
+      "requirement": "Required source, qualifier, approved destination and UI evidence present; missing/expired/ambiguous or out-of-scope evidence fails closed.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-07",
+      "requirement": "Current source values and exact localized wording map to claim occurrences; price/minor unit, currency, eligibility and jurisdiction mismatch rejected.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-08",
+      "requirement": "Arbitrary creative text, implied visual claims and uncatalogued speech require independent review, not false automated accuracy.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-09",
+      "requirement": "Mandatory conditions cannot disappear from text, narration, captions or relevant active visual intervals; protect through motion/transitions and all output profiles.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-10",
+      "requirement": "Twelve preparation locales handled without claiming publisher/legal parity; missing approved translation blocked; RTL and complex-script rendering validated.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-11",
+      "requirement": "Copy reviewer distinct and currently authorized; old source or variant digest, unreviewed copy and forged approval rejected.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-12",
+      "requirement": "Exact immutable template/source/occurrence dependencies present in saved project revision, render manifest and AV origin; digest tampering or missing edge blocks.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-13",
+      "requirement": "Source revision, effective-time expiry, rights, destination, policy and template changes flag exact affected artifacts, not unrelated ones.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-14",
+      "requirement": "Textually identical new source revision still requires explicit rebind; source changes during render/intake/review block governed advancement.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-15",
+      "requirement": "Duplicate, delayed, out-of-order and missed events reconciled with authoritative source read; incomplete/stale index cannot give false currentness.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-16",
+      "requirement": "Concurrent project edits and template refresh reject stale expected revisions; no overwrite of original scene, audio or media.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-17",
+      "requirement": "Foreign project, unauthorized role, impersonation, revoked authority and cross-environment references denied at every route; no metadata leak.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-18",
+      "requirement": "Review queue deduplication, traceable assignment, audited disposition, retained history and failure recovery demonstrated.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-19",
+      "requirement": "Archived/stale AV output remains inspectable only within 07B.09 authorized historical rules; blocked as new production input.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-20",
+      "requirement": "Source changes after simulated publication flag review only; no mutation, deletion, retraction, public notification or republish of existing official content.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-21",
+      "requirement": "Both UI modes use same validator; mobile, keyboard, contrast and accessible evidence/reason presentation tested; no false claim of phone rendering.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-22",
+      "requirement": "Bounds enforced for graph, slot, cue, manifest, pagination and work queue; interrupted work resumes safely; no unchecked truncation.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-23",
+      "requirement": "No external requests, AI provider activation, paid calls, real customer data or unauthorized source writes; synthetic mode cannot escape isolated boundary.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.10/PI-24",
+      "requirement": "End-to-end reference fixture: current claim -> approved template candidate -> measured narration -> animated/rendered private candidate -> source change -> review flag -> revised artifact; old bytes retained, all candidate flags blocked, exact audit and clean host recovery.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4a-institutional-templates.test.mjs; domain report",
+      "remainingReview": "Authoritative host source, approved templates and occurrence coverage in actual rendered production; durable review queue. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-01",
+      "requirement": "Exact accepted predecessor source and H1C combined receipt chain; prior raster/copy/legacy behavior preserved; actual host capability matrix with unknowns.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-02",
+      "requirement": "Closed commands, scope, exact canonical digests and version checks; malformed/oversized/unknown fields denied; caller flags cannot grant authority.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-03",
+      "requirement": "Active authenticated author, owned current project and target draft required; cross-project/foreign/disabled/customer/cashier denied without leakage.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-04",
+      "requirement": "Only confirmed, current, independently verified 07B.09 AV origin and exact components eligible for scoped handoff; stale/archived/corrupt source rejected.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-05",
+      "requirement": "07B.10 occurrence coverage and current authoritative claim/rights/policy/locale checks; missing or unknown evidence blocks.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-06",
+      "requirement": "Existing copy review binds exact source/variant/title/body/locale and distinct current reviewer; modified/pending/foreign/revoked review refused.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-07",
+      "requirement": "Readiness inspection and composer navigation create no records; only explicit existing save creates private draft; exact readback.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-08",
+      "requirement": "Uncertain draft save reconciled without duplicate post; idempotency scoped to exact payload and actor; conflicts safe.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-09",
+      "requirement": "Unsupported/unknown/disabled video channel refuses actual attachment; synthetic simulation labeled; raster MIME and 3 MiB guard unchanged.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-10",
+      "requirement": "Verified actual compatible AV MEDIA adapter uses existing job and quota authority, never raster buffer or parallel job system; if unavailable gate remains pending.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-11",
+      "requirement": "Bounded private transfer, exact source/prepared/component digests and conditional storage; oversized/mismatched/partial input fails; no arbitrary URL/key.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-12",
+      "requirement": "Exact official revision/content and project/custody scope guarded at reservation and confirmation; concurrent source change/revocation/draft edit blocks.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-13",
+      "requirement": "Immutable provenance binds actual official job/attachment and original/prepared AV evidence; tamper/update/delete/truncate rejected by applicable controls.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-14",
+      "requirement": "Same-operation replay and timeout/queue-response-loss reconciliation do not create duplicate job or overwrite committed bytes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-15",
+      "requirement": "Existing processing/failure/status/recovery authority observed; synthetic screening never sets real moderation PASS or release readiness.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-16",
+      "requirement": "Cancellation/detachment uses existing host, revokes bound draft preview, preserves origin and AV library history; unknown result stays blocked.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-17",
+      "requirement": "Attached draft cannot silently change text/revision or replace media; explicit detach and fresh review required.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-18",
+      "requirement": "Authenticated same-origin preview and bounded range transport (if supported), no-store, revocation, cross-scope denial and no public bucket path.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-19",
+      "requirement": "Actual required captions/transcript/profile/locale support validated; unsupported delivery blocked, no silent text/timing/format changes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-20",
+      "requirement": "Visible candidate mark and blocked status retained; direct and alternate submit/publish/schedule/approval endpoints denied; no live revision writes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-21",
+      "requirement": "Exact official-reference dependency reconciliation in isolated fixture; changed product/rights/policy creates deduplicated internal review issue, never auto-edits/distributes.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-22",
+      "requirement": "Existing official composer desktop/mobile, navigation, accessibility, Arabic/Urdu direction and all twelve prior text journeys pass; no unverified linguistic claim.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-23",
+      "requirement": "Audit, least privilege, log redaction, bounded resources, cancellation and recovery verified; no external traffic, expenditure or real provider calls.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-24",
+      "requirement": "Real isolated native build/browser/DB/object-store evidence, prior regression chain, durable worker result and clean original host restoration; no actual submission/publication.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.11/PUB-25",
+      "requirement": "Final evidence reports actual vs simulated paths separately; unsupported video/failed/unknown gate stays pending; `publicationBlocked=true`, `providerAuthorized=false`, `releaseReady=false` unchanged.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "tests/av-p4b-governed-preview.test.mjs; domain report",
+      "remainingReview": "Existing composer actual reviewed-copy and typed AV MEDIA capability; authorization, real video attachment/detach and moderation. Match exact requirement to actual assertion and scope; no gate pass asserted."
+    },
+    {
+      "id": "07B.12/AV-01",
+      "requirement": "Baseline and accepted predecessor chain: verify exact source and candidate manifest, prior receipts, accepted H1C combined native regression, fresh isolated DB and approved journal; reject drift.",
+      "requiredEvidence": "Actual hash/ledger/receipt verification and host preflight log.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "P0 readback optional only in local development; no fresh native audiovisual ledger rehearsal."
+    },
+    {
+      "id": "07B.12/AV-02",
+      "requirement": "All predecessor gates map to actual evidence; reject missing IDs, duplicate C-series without namespace, mock masquerading as native, skipped required tests or unsupported host path.",
+      "requiredEvidence": "Independent matrix verifier results and complete namespaced gate report.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "All 227 IDs captured; no independent scope-matched gate dispositions yet."
+    },
+    {
+      "id": "07B.12/AV-03",
+      "requirement": "Create six-scene fixture from existing immutable source; exact 1800 frames, 1323000 ticks; guided and advanced edits agree; reject stale revision.",
+      "requiredEvidence": "Canonical source, commands, timeline/scene digests and independent frame arithmetic.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Six-scene editor fixture separate from the renderer; no connected source-bound 60-second production."
+    },
+    {
+      "id": "07B.12/AV-04",
+      "requirement": "Approved rig/reference resolution; real Tentabot only when exact approved art and rights exist; synthetic character remains labeled. Protect geometry, color and required mark.",
+      "requiredEvidence": "Rig/art digest, rights refs and actual rendered frame checks; denied incompatible assets.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Approved rig/art and rights not available."
+    },
+    {
+      "id": "07B.12/AV-05",
+      "requirement": "Motion, gesture and scene transforms deterministic at first/boundary/final frame; transitions do not retime; reject protected occlusion and incompatible scene blend.",
+      "requiredEvidence": "Golden state/frame comparisons and invalid transition/transform cases.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Synthetic decoration only; no actual character gestures or unified compositor."
+    },
+    {
+      "id": "07B.12/AV-06",
+      "requirement": "Actual trusted current confirmed WAV/cue/source retrieval and sample placement; reject tampered, stale, archived, revoked or foreign assets before render.",
+      "requiredEvidence": "Actual isolated auth/custody traces, original WAV digest, measured cue map.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "No actual host WAV-to-AV production seam."
+    },
+    {
+      "id": "07B.12/AV-07",
+      "requirement": "Native audio transport seek/pause/resume, autoplay failure, source invalidation and dropped-frame handling; animation uses shared clock; no false phoneme timing.",
+      "requiredEvidence": "Real browser playback measurements and denial logs.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Native AV audio transport not tested."
+    },
+    {
+      "id": "07B.12/AV-08",
+      "requirement": "Exact cue mapping, sub-frame and floor-ms edge handling, no invisible burn-in or silent word edits; real RTL/complex-script layout, fonts and accessibility.",
+      "requiredEvidence": "Frame/cue readback, actual sidecars, shaping and language-review evidence separately.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Synthetic English captions only in rendered file; font shaping and actual locale checks pending."
+    },
+    {
+      "id": "07B.12/AV-09",
+      "requirement": "Full HD render for each explicit aspect profile with real local FFmpeg/FFprobe, 30 fps exact frame count and independent decoding; candidate mark remains.",
+      "requiredEvidence": "Encoded files, output receipts, independent decoded PTS/frame checks and visual inspection.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Actual 20-second render is narrower than full 60/120-second production acceptance; all profiles not rerun by this runner."
+    },
+    {
+      "id": "07B.12/AV-10",
+      "requirement": "Audio assembly preserves source bytes and exact placements; derivative resampling and encoded presentation handle priming/padding; no hidden stretch, clipping or trim.",
+      "requiredEvidence": "PCM source/derived digest, sample count, decoded timing and documented measured alignment.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Synthetic tone PCM and AAC only; actual source-bound speech missing."
+    },
+    {
+      "id": "07B.12/AV-11",
+      "requirement": "Max-duration and bounded workload tests; resource ceiling and cancellation faults do not leave owned subprocesses, unbounded buffers or successful partial exports.",
+      "requiredEvidence": "Measured CPU/memory/scratch/time, process trace, cancellation/readback.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Maximum workload/cancellation/resource ceiling not demonstrated."
+    },
+    {
+      "id": "07B.12/AV-12",
+      "requirement": "Mock AI disabled/live-dispatch denied; local render works without network AI; simulate uncertain/cancelled cost and reconciliation without duplicate reservation.",
+      "requiredEvidence": "Traffic-denial evidence, mock events, zero actual calls/spend and valid local output.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Mock state machine checked; no independent network/egress enforcement test."
+    },
+    {
+      "id": "07B.12/AV-13",
+      "requirement": "Actual bounded private video intake confirms exact independently checked components; reject oversized, gaps, conflicting duplicate segments and forged receipt.",
+      "requiredEvidence": "Real local DB/store audit, byte/digest and bounded transfer measurements.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Local bounded filesystem import only; host chunk protocol unimplemented."
+    },
+    {
+      "id": "07B.12/AV-14",
+      "requirement": "Store-write/DB-confirm interruption and response loss reconcile exactly once; no public visibility for reserved/failed artifacts or lost capacity.",
+      "requiredEvidence": "Fault traces, conditional object state, quota/audit and committed readback.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Host object/DB reconciliation unimplemented."
+    },
+    {
+      "id": "07B.12/AV-15",
+      "requirement": "Private retrieval and historical archive enforce scope/live authority; revocation, corruption and expiry fail closed; no public object URL or overwrite.",
+      "requiredEvidence": "Real gateway status/headers/range behavior, audit and origin immutability evidence.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Single-user local retrieval, no live authorization or private range gateway."
+    },
+    {
+      "id": "07B.12/AV-16",
+      "requirement": "Use exact template revision and synthetic-authorized product evidence, occurrence-level bindings across copy, narration, captions, design and destinations; distinguish creative text.",
+      "requiredEvidence": "Dependency manifest, localized wording and independent reviewer/source checks.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Fixture product evidence is separate from rendered content; coverage/actual review absent."
+    },
+    {
+      "id": "07B.12/AV-17",
+      "requirement": "Change source between render, intake, review and handoff; re-resolve and block stale advancement; same text new revision requires rebind; no rewrite.",
+      "requiredEvidence": "Race traces, retained old bytes, deduplicated review queue and new candidate lineage.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Read-only same-wording revision change checked after custody; not all lifecycle races."
+    },
+    {
+      "id": "07B.12/AV-18",
+      "requirement": "Readiness inspection creates no record; explicit existing composer draft save and exact reviewed-copy import; unknown response reconciles without duplicate.",
+      "requiredEvidence": "Real browser, existing draft readback and audit; no publication records.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "No actual draft save or response-loss reconciliation in new AV path."
+    },
+    {
+      "id": "07B.12/AV-19",
+      "requirement": "Actual supported isolated AV MEDIA capability and typed attachment path verified against existing authority; preserve 3 MiB raster guard; unsupported video remains blocked and gate pending.",
+      "requiredEvidence": "Host capability matrix, real local synthetic video job/attachment provenance, raster regression.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Actual video-capable MEDIA adapter absent."
+    },
+    {
+      "id": "07B.12/AV-20",
+      "requirement": "Attachment exact revision/context and reviewed-copy binding; revoked actor/draft edit/source change denies; explicit cancellation/detach preserves origin and prevents draft preview.",
+      "requiredEvidence": "Real host API/browser denial, cancellation and detachment receipts; immutable origin.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "No actual AV attachment lifecycle."
+    },
+    {
+      "id": "07B.12/AV-21",
+      "requirement": "Candidate flag and mark enforcement: deny submit, approve, schedule, publish, alternate routes and client-forged flags; simulated moderation cannot promote.",
+      "requiredEvidence": "Direct API and browser denial; before/after authoritative publication/audit readback.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Local denial and sampled mark only; native AV routes and publication audit not verified."
+    },
+    {
+      "id": "07B.12/AV-22",
+      "requirement": "Source change after simulated publication produces internal review-only item; no external notification, deletion, automatic rewrite or republication.",
+      "requiredEvidence": "Isolated synthetic reference/event reconciliation, deduplication and unchanged official revision.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "No simulated published reference reconciliation."
+    },
+    {
+      "id": "07B.12/AV-23",
+      "requirement": "Actual mobile/desktop accessibility, guided/advanced parity, all required locale and supported-browser journeys; scoped CSP, cache and auth regression.",
+      "requiredEvidence": "Native test artifacts, screenshots where needed, actual language/layout evidence, prior browser regression.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Actual native AV multi-browser, locale, mobile and accessibility evidence missing."
+    },
+    {
+      "id": "07B.12/AV-24",
+      "requirement": "Full prior suite + new suite, build/typecheck, closed schemas, exact manifest and migration verification; no regressions to silent video, narration, raster, copy or official publisher.",
+      "requiredEvidence": "Reproducible commands and logs, package hashes, ledger, failure/skip counts.",
+      "status": "REVIEW_REQUIRED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "Local tests/typecheck/hash only; fresh native migration/host regression absent."
+    },
+    {
+      "id": "07B.12/AV-25",
+      "requirement": "Supervisor interruption and cleanup: primary error preserved, owned process tree and listeners stopped, database/storage resources reconciled, originals restored; success receipt only after readback.",
+      "requiredEvidence": "Durable checkpoints, exit status, before/after hashes and exact cleanup evidence.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "No native supervisor or fault injection in new runner; local logs and failure retention only."
+    },
+    {
+      "id": "07B.12/AV-26",
+      "requirement": "Independent final receipt reconciliation: all 201 + 26 gates PASS at required evidence scope; no unapproved expenditure, provider, real moderation approval or publication; blockers remain accurately reported.",
+      "requiredEvidence": "Final machine-readable receipt, human report, evidence digests, independent reviewer disposition; release flags remain blocked.",
+      "status": "BLOCKED",
+      "evidenceScope": "local-synthetic-candidate",
+      "evidenceCandidates": "P4C runner logs and earlier scope-limited P0/P1–P4B receipts; see report",
+      "remainingReview": "All formal gates remain unaccepted; no independent final approval."
+    }
+  ]
+}

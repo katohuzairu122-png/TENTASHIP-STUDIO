@@ -1,0 +1,42 @@
+{
+  "source": "Owner-provided terminal output; host tests not independently rerun in archive environment",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "apiTypecheck": "PASS",
+  "webTypecheck": "PASS",
+  "migrationDrift": "PASS",
+  "database": {
+    "status": "PASS",
+    "mode": "FRESH_LOCAL_RC3_DATABASE_ONLY",
+    "applied": 175,
+    "last": "0174_tidcs_projects",
+    "migrationSha256": "873bbdc4feb9e34c0354bd7aec2877584869cd2b408bc0045f6992ece7014c80",
+    "tables": [
+      "tidcs_project_revisions",
+      "tidcs_projects"
+    ]
+  },
+  "integration": {
+    "testsPassed": 9,
+    "suitesPassed": 1,
+    "scope": "local real Hono project subrouter, signed synthetic JWT, Drizzle and PostgreSQL",
+    "intentionalAuditFailure": "HTTP 500, rollback verified"
+  },
+  "correctedSourceHashes": {
+    "src/09-integration/project-contract.ts": "733968e95e5a94c4ca913565d0083c0115c2b805d2bae59c304d53c1a3b63bc1",
+    "integration/host-projects/projects.integration.test.ts": "6fb08a6467458fd3cd7a4518e8899ae5736a4e61930e4a510cea301e812a92b6"
+  },
+  "publicationBlocked": true,
+  "releaseReady": false,
+  "remaining": [
+    "preserve actual host-generated SQL, snapshot, journal and receipts",
+    "RC3B studio bridge host compilation and actual browser acceptance",
+    "database-level immutable history and production authorization"
+  ],
+  "hostRegression": {
+    "apiTests": 147,
+    "webTests": 50,
+    "suites": 13,
+    "migrationDrift": "PASS",
+    "workerBuild": "PASS (Wrangler dry run; no deployment)"
+  }
+}

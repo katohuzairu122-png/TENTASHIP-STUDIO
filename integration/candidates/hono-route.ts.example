@@ -1,0 +1,23 @@
+/** Candidate mounting pattern ONLY. Not imported, not mounted, not compiled here.
+ * Move to host after reconciling authoritative MEDIA and GOV-ENG models.
+ * Host imports below reflect main read-only inspection; adjust on approved target.
+ */
+import { Hono, type Context } from 'hono';
+import type { Bindings } from '../config/env';
+import { authenticate, type AuthVariables } from '../middleware/authenticate';
+import { requirePlatformRole, type PlatformVariables } from '../middleware/require-platform-role';
+// resolve path when shared domain modules are integrated:
+import { reviewEndpoint, type ReviewBoundary } from '../tidcs/09-integration/api-boundary';
+type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables };
+// Host must supply validated CSRF, a dedicated request connection, explicit owner-approved
+// grants, evidence resolvers and cleanup; do not infer grants from admin role.
+export function createPreparationRoutes(host: (c: Context<Env>) => Promise<ReviewBoundary>) {
+ const routes = new Hono<Env>();
+ routes.use('*', authenticate, requirePlatformRole(['admin']));
+ routes.post('/review', async c => {
+   // Disabled before host construction, DB/store opening, or command handling.
+   void host;
+   return reviewEndpoint(c.req.raw, {enabled: false, open: async () => {throw Error("NOT_FOUND");}});
+ });
+ return routes;
+}

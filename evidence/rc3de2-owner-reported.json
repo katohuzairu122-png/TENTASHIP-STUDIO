@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Owner terminal report, not independent host execution",
+  "baseline": "050d269a414fd70acb62f992273234fe847c555b",
+  "standaloneTargeted": 16,
+  "integrationTests": 11,
+  "applied": 177,
+  "migration": "0176_tidcs_campaign_intents",
+  "migrationSha256": "1003d8ee236bb4b9e381eabe8c6913c333ef14b05c6e68691422b6dcd1cf605b",
+  "publicationBlocked": true,
+  "releaseReady": false
+}

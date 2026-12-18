@@ -1,0 +1,15 @@
+/** Unnumbered Drizzle candidate. Do not register in schema index until reconciliation and approval. */
+import { pgTable, text, integer, jsonb, bigint, primaryKey, check } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+export const tidcsPreparationReviews = pgTable('tidcs_preparation_reviews', {
+ campaignId:text('campaign_id').primaryKey(), revision:integer('revision').notNull(), record:jsonb('record').notNull(),
+},t=>[check('tidcs_review_id_len',sql`length(${t.campaignId}) between 1 and 120`),check('tidcs_review_rev',sql`${t.revision} >= 1`),check('tidcs_review_record',sql`jsonb_typeof(${t.record}) = 'object' and (${t.record}->>'campaignId' = ${t.campaignId} and (${t.record}->>'revision')::integer = ${t.revision}) is true`)]);
+export const tidcsPreparationEvents=pgTable('tidcs_preparation_events',{
+ campaignId:text('campaign_id').notNull().references(()=>tidcsPreparationReviews.campaignId), revision:integer('revision').notNull(), event:jsonb('event').notNull(),
+},t=>[primaryKey({columns:[t.campaignId,t.revision]}),check('tidcs_event_rev',sql`${t.revision} >= 1`),check('tidcs_event_record',sql`jsonb_typeof(${t.event}) = 'object' and (${t.event}->>'campaignId' = ${t.campaignId} and (${t.event}->>'afterRevision')::integer = ${t.revision}) is true`)]);
+export const tidcsProductMetadataHeads=pgTable('tidcs_product_metadata_heads',{
+ productId:text('product_id').primaryKey(), revision:integer('revision').notNull(),
+},t=>[check('tidcs_product_id_len',sql`length(${t.productId}) between 1 and 120`),check('tidcs_product_head_rev',sql`${t.revision} >= 0`)]);
+export const tidcsProductMetadataVersions=pgTable('tidcs_product_metadata_versions',{
+ productId:text('product_id').notNull().references(()=>tidcsProductMetadataHeads.productId), revision:integer('revision').notNull(),record:jsonb('record').notNull(),actorId:text('actor_id').notNull(),recordedAtMs:bigint('recorded_at_ms',{mode:'number'}).notNull(),
+},t=>[primaryKey({columns:[t.productId,t.revision]}),check('tidcs_product_ver_rev',sql`${t.revision} >= 1`),check('tidcs_product_actor_len',sql`length(${t.actorId}) between 1 and 120`),check('tidcs_product_at',sql`${t.recordedAtMs} >= 0`),check('tidcs_product_record',sql`jsonb_typeof(${t.record}) = 'object' and (${t.record}->>'id' = ${t.productId} and (${t.record}->>'revision')::integer = ${t.revision} and ${t.record}->>'claim' = 'unverified' and ${t.record}->>'releaseEvidenceRef' = '') is true`)]);

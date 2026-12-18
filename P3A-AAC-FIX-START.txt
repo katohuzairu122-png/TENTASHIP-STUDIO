@@ -1,0 +1,3 @@
+P3A AAC timeline compatibility correction (synthetic local only).
+Use scripts/verify-p3a-aac-fix-package.mjs and scripts/p3a-render-aac-fix.py.
+Read docs/P3A-AAC-COMPATIBILITY-FIX.md. Preserve failed output; diagnose its incomplete/candidate.mp4, then render into a fresh directory only if the timing diagnostic passes. Run Python with -B to preserve immutable package files. No production acceptance or provider authorization.

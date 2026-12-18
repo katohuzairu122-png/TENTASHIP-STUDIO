@@ -1,0 +1,8 @@
+PASS: HTTP load and static relative ES module dependency walk (29 resources)
+PASS: v0.8.0 version header and offline connect-src policy
+PASS: blocked resource /package.json
+PASS: blocked resource /api/publish
+PASS: JavaScript syntax checks (all preview .mjs files)
+PASS: TypeScript build and 116 tests, including 13 new integrated tests (see v0.8.0-tests.txt)
+BLOCKED: Playwright Chromium navigation returned net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4173/. No interactive acceptance, visual screenshots or export fidelity verified.
+NOT RUN: live DB migrations, host build, hosted CI, telemetry collection, remote integration, publication. No PR, push or deploy.
