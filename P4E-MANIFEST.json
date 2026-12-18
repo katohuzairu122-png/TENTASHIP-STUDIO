@@ -1,7 +1,7 @@
 {
   "format": "tidcs-p4e-incremental-v1",
   "predecessor": "ca0c9d8e8a9dc2944a8968d574af4e65b6eaa62f",
-  "hostImplementation": "8521222b593ccf7d88a98c05050a10f025874975",
+  "hostImplementation": "4541f196c99bde9222727e38c8b73f0408eccd80",
   "formalAcceptance": "BLOCKED",
   "formalGatesPassed": 0,
   "publicationBlocked": true,
@@ -24,7 +24,7 @@
     },
     "P4E-START.md": {
       "mode": "100644",
-      "sha256": "6578fc9b96d5ff9cbf01218c636ed4c0bd196d0db35309feef0dba22c985c80f"
+      "sha256": "329227129c04bd099ab89db0044981ed9f481365105938d069d0b5cbe9ef67cd"
     },
     "evidence/P4E-LOCAL-COMPONENT-RESULT.json": {
       "mode": "100644",
@@ -44,7 +44,7 @@
     },
     "scripts/p4e/host-contract/network/tidcs-av-wire.ts": {
       "mode": "100644",
-      "sha256": "875dd8ce7cd65b70789e3b04e812831ec9f22c3deeaa480a0333b350f7072a58"
+      "sha256": "92967adb2f6e500bc27a191a2517bda37508be457a926161f172a5ebfe19b51e"
     },
     "scripts/p4e/verify.mjs": {
       "mode": "100644",
@@ -52,7 +52,7 @@
     }
   },
   "hostContractBlobs": {
-    "scripts/p4e/host-contract/network/tidcs-av-wire.ts": "7042e5aa82d1b44683197bd291b92be9f51bf1c5",
+    "scripts/p4e/host-contract/network/tidcs-av-wire.ts": "b095938a7bcbb8e3f3c694652087479194190e17",
     "scripts/p4e/host-contract/lib/errors.ts": "8571ab08bc2fe4cc873b24d38eda3b41e40bea73"
   }
 }

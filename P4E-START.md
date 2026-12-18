@@ -1,6 +1,6 @@
 # P4E.01–04 — Native MEDIA development candidate
 
-The actual host changes are in Tentaship host draft PR #986, branch `chatgpt/p4e-native-private-av`, pinned host implementation commit `8521222b593ccf7d88a98c05050a10f025874975`. The Studio branch is stacked on validated MIG-07 PR #1; merge in dependency order and do not enable the native capability before isolated acceptance.
+The actual host changes are in Tentaship host draft PR #986, branch `chatgpt/p4e-native-private-av`, pinned host implementation commit `4541f196c99bde9222727e38c8b73f0408eccd80`. The Studio branch is stacked on validated MIG-07 PR #1; merge in dependency order and do not enable the native capability before isolated acceptance.
 
 ## Export a previously verified local render
 
