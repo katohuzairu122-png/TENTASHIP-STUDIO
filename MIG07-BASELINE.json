@@ -24,6 +24,10 @@
     }
   },
   "files": {
+    ".circleci/config.yml": {
+      "mode": "100644",
+      "sha256": "27ec1cc36daecb2a6e379ac555a980d40512491ff57a57e7c40a66fdf60e2afe"
+    },
     ".gitattributes": {
       "mode": "100644",
       "sha256": "7ff72658a172229f9ccd6b583d2228bdd665298044e906ef5a2346366f2ad925"
@@ -327,6 +331,10 @@
     "assets/p4d-test-rig/mouth-open.png": {
       "mode": "100644",
       "sha256": "35b6fd1c6b4aabfa472220e02a98b43c53ea376e1f19c300ed289911b7bc3161"
+    },
+    "azure-pipelines.yml": {
+      "mode": "100644",
+      "sha256": "ffe2bfc63363ce4413493344b6e8801571630a49d792c24f5b83e7ccaa34e025"
     },
     "docs/ARCHITECTURE.md": {
       "mode": "100644",
@@ -683,6 +691,10 @@
     "docs/migration/ARCHIVE-SHA256SUMS.txt": {
       "mode": "100644",
       "sha256": "2fd45a47146333747f86bb5bbc0ad54cdb76eb5fdce23e2a8b26831e3a316ba7"
+    },
+    "docs/migration/CI-FEDERATION-01.md": {
+      "mode": "100644",
+      "sha256": "a9486de3d69ba2d70828f27be2bdc959db170d1de8c20cb1c362b8c483135864"
     },
     "docs/migration/MIG-07-BASELINE.md": {
       "mode": "100644",
@@ -1563,6 +1575,10 @@
     "scripts/browser-acceptance.mjs": {
       "mode": "100644",
       "sha256": "8fd6adf826f10d2628d83f4845f7526701baf4525e585dce7c3e250f1931aeb8"
+    },
+    "scripts/ci/supplemental-verify.sh": {
+      "mode": "100644",
+      "sha256": "2b753ed85d0ea0710d258a39cbc2175cb21d5f615c7a462ffe0bbf6b3f2ffced"
     },
     "scripts/db-rehearsal.mjs": {
       "mode": "100644",
